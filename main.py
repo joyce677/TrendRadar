@@ -15,6 +15,8 @@ import pytz
 import requests
 import yaml
 
+from radar import mark_related, previous_groups
+
 # API 功能为可选依赖，尝试导入 Flask
 try:
     from flask import Flask, jsonify, send_from_directory
@@ -32,7 +34,7 @@ except ImportError:
     PLAYWRIGHT_AVAILABLE = False
 
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 
 
 # === 配置管理 ===
@@ -659,48 +661,28 @@ def parse_file_titles(file_path: Path) -> Tuple[Dict, Dict]:
     return titles_by_id, id_to_name
 
 
-def read_all_today_titles(
-        current_platform_ids: Optional[List[str]] = None,
-) -> Tuple[Dict, Dict, Dict]:
-    """读取当天所有标题文件，支持按当前监控平台过滤"""
-    date_folder = format_date_folder()
-    txt_dir = Path("output") / date_folder / "txt"
+def snapshots(day: datetime, platform_ids: List[str], *, newest_first=False):
+    """按北京时间顺序读取快照，保留各批次的原始排名。"""
+    folder = Path("output") / day.strftime("%Y年%m月%d日") / "txt"
+    for file in sorted(folder.glob("*.txt"), reverse=newest_first):
+        records, names = parse_file_titles(file)
+        sources = records.keys() & set(platform_ids)
+        clock = datetime.strptime(file.stem, "%H时%M分").time()
+        stamp = datetime.combine(day.date(), clock, tzinfo=day.tzinfo)
+        yield (stamp, {key: records[key] for key in platform_ids if key in sources},
+               {key: names[key] for key in sources})
 
-    if not txt_dir.exists():
-        return {}, {}, {}
 
-    all_results = {}
-    final_id_to_name = {}
-    title_info = {}
-
-    files = sorted([f for f in txt_dir.iterdir() if f.suffix == ".txt"])
-
-    for file_path in files:
-        time_info = file_path.stem
-
-        titles_by_id, file_id_to_name = parse_file_titles(file_path)
-
-        if current_platform_ids is not None:
-            filtered_titles_by_id = {}
-            filtered_id_to_name = {}
-
-            for source_id, title_data in titles_by_id.items():
-                if source_id in current_platform_ids:
-                    filtered_titles_by_id[source_id] = title_data
-                    if source_id in file_id_to_name:
-                        filtered_id_to_name[source_id] = file_id_to_name[source_id]
-
-            titles_by_id = filtered_titles_by_id
-            file_id_to_name = filtered_id_to_name
-
-        final_id_to_name.update(file_id_to_name)
-
-        for source_id, title_data in titles_by_id.items():
-            process_source_data(
-                source_id, title_data, time_info, all_results, title_info
-            )
-
-    return all_results, final_id_to_name, title_info
+def read_all_today_titles(platform_ids: List[str], day: Optional[datetime] = None):
+    """汇总当日新闻，同时保存按批次排列的排名，避免从去重后的排名列表反推涨幅。"""
+    all_results, final_id_to_name, title_info = {}, {}, {}
+    timeline = []
+    for stamp, records, names in snapshots(day or get_beijing_time(), platform_ids):
+        final_id_to_name.update(names)
+        timeline.append((stamp, records))
+        for source_id, titles in records.items():
+            process_source_data(source_id, titles, stamp.strftime("%H时%M分"), all_results, title_info)
+    return all_results, final_id_to_name, title_info, timeline
 
 
 def process_source_data(
@@ -712,7 +694,7 @@ def process_source_data(
 ) -> None:
     """处理来源数据，合并重复标题"""
     if source_id not in all_results:
-        all_results[source_id] = title_data
+        all_results[source_id] = title_data.copy()
 
         if source_id not in title_info:
             title_info[source_id] = {}
@@ -1170,6 +1152,7 @@ def count_word_frequency(
                 word_stats[group_key]["titles"][source_id].append(
                     {
                         "title": title,
+                        "source_id": source_id,
                         "source_name": source_name,
                         "first_time": first_time,
                         "last_time": last_time,
@@ -3094,7 +3077,7 @@ class NewsAnalyzer:
 
             print(f"当前监控平台: {current_platform_ids}")
 
-            all_results, id_to_name, title_info = read_all_today_titles(
+            all_results, id_to_name, title_info, _ = read_all_today_titles(
                 current_platform_ids
             )
 
@@ -3339,6 +3322,7 @@ class NewsAnalyzer:
         )
 
         title_file = save_titles_to_file(results, id_to_name, failed_ids)
+        self.crawl_time = Path(title_file).stem
         print(f"标题已保存到: {title_file}")
 
         return results, id_to_name, failed_ids
@@ -3351,7 +3335,7 @@ class NewsAnalyzer:
         current_platform_ids = [platform["id"] for platform in CONFIG["PLATFORMS"]]
 
         new_titles = detect_latest_new_titles(current_platform_ids)
-        time_info = Path(save_titles_to_file(results, id_to_name, failed_ids)).stem
+        time_info = self.crawl_time
         word_groups, filter_words = load_frequency_words()
 
         # current模式下，实时推送需要使用完整的历史数据来保证统计信息的完整性
@@ -3480,66 +3464,96 @@ class NewsAnalyzer:
 
 # === API 功能部分 ===
 
+def ranking_snapshots(day: datetime, platforms: List[str], timeline):
+    """仅跨到前一自然日。任一快照缺席就中断连续上榜记录。"""
+    if not timeline:
+        return {}, {}, None, {}
+    stamp, current = timeline[-1]
+    runs = {(source, title): {"since": stamp.isoformat(), "samples": 1}
+            for source, rows in current.items() for title in rows}
+    active = set(runs)
+
+    def earlier():
+        yield from reversed(timeline[:-1])
+        for time, records, _ in snapshots(day - timedelta(days=1), platforms, newest_first=True):
+            yield time, records
+
+    previous, compared_at = {}, None
+    for time, records in earlier():
+        if compared_at is None:
+            previous, compared_at = records, time.isoformat()
+        active = {(source, title) for source, title in active if title in records.get(source, {})}
+        if not active:
+            break
+        for key in active:
+            runs[key]["since"] = time.isoformat()
+            runs[key]["samples"] += 1
+    return current, previous, compared_at, runs
+
+
 def generate_api_data(
     analyzer: "NewsAnalyzer",
     id_to_name: Dict[str, str],
     failed_ids: List[str],
+    generated_at: Optional[datetime] = None,
 ) -> Tuple[Dict, List, int, List, Dict]:
-    """
-    根据当前配置和当天已保存的数据生成趋势 API。
-    """
-    print("根据本轮抓取结果生成趋势 API...")
+    """保留原有关键词 API，未命中的新闻单独存放，每条报道只保存一次。"""
+    day = generated_at or get_beijing_time()
+    platforms = list(id_to_name)
+    all_results, names, title_info, timeline = read_all_today_titles(platforms, day)
+    names = {**id_to_name, **names}
+    current, previous, compared_at, runs = ranking_snapshots(day, platforms, timeline)
+    articles = {}
+    new_titles = {}
+    for source, titles in title_info.items():
+        for title, info in titles.items():
+            now = current.get(source, {}).get(title)
+            before = previous.get(source, {}).get(title)
+            # 无可比较的来源时不把整个平台标为新增。当日重回榜单也不算首次出现。
+            is_new = bool(now and previous.get(source) and not before and info["count"] == 1)
+            if is_new:
+                new_titles.setdefault(source, {})[title] = now
+            articles[source, title] = {
+                "title": title,
+                "url": info["mobileUrl"] or info["url"],
+                "source": names[source],
+                "ranks": info["ranks"],
+                "current_rank": min(now["ranks"]) if now else None,
+                "previous_rank": min(before["ranks"]) if before else None,
+                "is_new": is_new,
+                "appearance_count": info["count"],
+                "time_info": format_time_display(info["first_time"], info["last_time"]),
+            }
 
-    api_id_list = list(id_to_name)
-    all_results, final_id_to_name, title_info = read_all_today_titles(api_id_list)
-    final_id_to_name = {**id_to_name, **final_id_to_name}
+            if now and before and min(now["ranks"]) < min(before["ranks"]):
+                articles[source, title]["run"] = runs[source, title]
 
-    new_titles = detect_latest_new_titles(api_id_list)
+    mark_related(articles.values())
     word_groups, filter_words = load_frequency_words()
-
     stats, total_titles = count_word_frequency(
-        all_results,
-        word_groups,
-        filter_words,
-        final_id_to_name,
-        title_info,
-        analyzer.rank_threshold,
-        new_titles,
-        mode="daily",  # API通常提供当日汇总数据
+        all_results, word_groups, filter_words, names, title_info, analyzer.rank_threshold,
+        new_titles, mode="daily",
     )
+    trends = []
+    for stat in stats:
+        if stat["count"]:
+            trends.append({
+                "keyword_group": stat["word"],
+                "match_count": stat["count"],
+                "titles": [articles.pop((row["source_id"], row["title"])) for row in stat["titles"]],
+            })
 
-    # 4. 格式化为API响应结构
     api_response = {
-        "generated_at": get_beijing_time().isoformat(),
+        "generated_at": day.isoformat(),
+        "compared_at": compared_at,
         "total_titles_processed": total_titles,
         "total_new_titles": sum(len(titles) for titles in new_titles.values()),
         "failed_sources": failed_ids,
         "keyword_groups": [stat["word"] for stat in stats],
-        "trends": [],
+        "trends": trends,
+        "other_titles": list(articles.values()),
     }
-
-    for stat in stats:
-        if stat["count"] > 0:
-            trend_item = {
-                "keyword_group": stat["word"],
-                "match_count": stat["count"],
-                "titles": [],
-            }
-            for title_data in stat["titles"]:
-                trend_item["titles"].append(
-                    {
-                        "title": clean_title(title_data["title"]),
-                        "url": title_data.get("mobileUrl") or title_data.get("url"),
-                        "source": title_data.get("source_name"),
-                        "ranks": title_data.get("ranks", []),
-                        "is_new": title_data.get("is_new", False),
-                        "appearance_count": title_data.get("count", 1),
-                        "time_info": title_data.get("time_display", ""),
-                    }
-                )
-            api_response["trends"].append(trend_item)
-
-    return api_response, stats, total_titles, failed_ids, final_id_to_name
+    return api_response, stats, total_titles, failed_ids, names
 
 
 def update_history_data(
@@ -3548,58 +3562,39 @@ def update_history_data(
     failed_ids: List[str],
     generated_at: Optional[datetime] = None,
 ) -> Dict:
-    """按北京时间更新每日关键词匹配数，并保留最近 7 天。"""
-    generated_at = generated_at or get_beijing_time()
-    if generated_at.tzinfo is None:
-        generated_at = pytz.timezone("Asia/Shanghai").localize(generated_at)
-    else:
-        generated_at = generated_at.astimezone(pytz.timezone("Asia/Shanghai"))
-
-    today = generated_at.date()
-    cutoff = today - timedelta(days=6)
-    series_by_group = {}
-
-    for series in history_data.get("series", []):
-        group = series.get("keyword_group")
-        if not group:
-            continue
-        points = {
-            point.get("date"): point
-            for point in series.get("points", [])
-            if point.get("date")
-        }
-        series_by_group[group] = points
-
+    """保留七日数据与分组标识，更换别名不会中断趋势或改变浏览器中的选择。"""
+    zone = pytz.timezone("Asia/Shanghai")
+    moment = generated_at or get_beijing_time()
+    moment = zone.localize(moment) if moment.tzinfo is None else moment.astimezone(zone)
+    today = moment.date()
+    cutoff = (today - timedelta(days=6)).isoformat()
+    previous = {item["keyword_group"]: item for item in history_data.get("series", [])}
+    words = [stat["word"] for stat in stats]
+    matches = previous_groups(words, previous)
     failed_sources = sorted(set(failed_ids))
+    series = []
     for stat in stats:
-        group = stat["word"]
-        points = series_by_group.setdefault(group, {})
-        points[today.isoformat()] = {
+        name = stat["word"]
+        old_key = matches.get(name)
+        old = previous.get(old_key, {})
+        points = [pt for pt in old.get("points", []) if cutoff <= pt["date"] < today.isoformat()]
+        points.append({
             "date": today.isoformat(),
             "match_count": int(stat["count"]),
             "complete": not failed_sources,
             "failed_sources": failed_sources,
-        }
-
-    series = []
-    for group, points in sorted(series_by_group.items()):
-        recent_points = [
-            point
-            for date, point in points.items()
-            if cutoff.isoformat() <= date <= today.isoformat()
-        ]
-        if recent_points:
-            series.append(
-                {
-                    "keyword_group": group,
-                    "points": sorted(recent_points, key=lambda point: point["date"]),
-                }
-            )
+        })
+        series.append({
+            "keyword_group": name,
+            "id": old.get("id", old_key or name),
+            "points": points,
+        })
 
     return {
-        "generated_at": generated_at.isoformat(),
+        "generated_at": moment.isoformat(),
         "window_days": 7,
         "time_zone": "Asia/Shanghai",
+        "legacy_keywords": history_data.get("legacy_keywords", list(previous) or words),
         "series": series,
     }
 
@@ -3617,16 +3612,16 @@ def render_dashboard_html(api_data: Dict, history_data: Dict) -> str:
     trends_json = embed_json(api_data)
     history_json = embed_json(history_data)
 
-    template = (Path(__file__).resolve().parent / "templates" / "dashboard.html").read_text(
-        encoding="utf-8"
-    )
+    folder = Path(__file__).resolve().parent / "templates"
+    template = (folder / "dashboard.html").read_text(encoding="utf-8")
 
     replacements = {
         "TRENDS_DATA": trends_json,
         "HISTORY_DATA": history_json,
+        "DASHBOARD_SCRIPT": (folder / "dashboard.js").read_text(encoding="utf-8"),
     }
     return re.sub(
-        r"__(TRENDS_DATA|HISTORY_DATA)__",
+        r"__(TRENDS_DATA|HISTORY_DATA|DASHBOARD_SCRIPT)__",
         lambda match: replacements[match.group(1)],
         template,
     ).rstrip("\n") + "\n"
@@ -3693,7 +3688,7 @@ def generate_static_api_files(
     else:
         previous_history = {}
 
-    history_data = update_history_data(previous_history, stats, failed_ids)
+    history_data = update_history_data(previous_history, stats, failed_ids, datetime.fromisoformat(api_data["generated_at"]))
     with open(history_path, "w", encoding="utf-8") as f:
         json.dump(history_data, f, ensure_ascii=False, indent=2)
 

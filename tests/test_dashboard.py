@@ -70,52 +70,36 @@ class StaticGenerationTests(unittest.TestCase):
         class Analyzer:
             rank_threshold = 5
 
-        stats = [
-            {
-                "word": "人工智能",
-                "count": 1,
-                "titles": [
-                    {
-                        "title": "新模型发布",
-                        "source_name": "自定义来源",
-                        "mobileUrl": "",
-                        "url": "https://example.com/model",
-                        "ranks": [1],
-                        "is_new": True,
-                        "count": 1,
-                        "time_display": "20时00分",
-                    }
-                ],
-            }
-        ]
+        # 直接走解析、关键词匹配和 API 生成，避免手工模拟统计结果与真实输入不一致。
+        day = datetime.fromisoformat("2026-12-28T20:00:00+08:00")
+        with tempfile.TemporaryDirectory() as tmp:
+            original_cwd = os.getcwd()
+            try:
+                os.chdir(tmp)
+                folder = Path("output/2026年12月28日/txt")
+                folder.mkdir(parents=True)
+                (folder / "20时00分.txt").write_text(
+                    "custom-source | 自定义来源\n1. 新模型发布 [URL:https://example.com/model]\n2. 市场行情\n\n"
+                    "excluded | 未配置来源\n1. 新模型发布\n", encoding="utf-8",
+                )
+                Path("keywords.txt").write_text("新模型", encoding="utf-8")
+                with patch.dict(os.environ, {"FREQUENCY_WORDS_PATH": "keywords.txt"}):
+                    api_data, _, _, failed_ids, _ = generate_api_data(
+                        Analyzer(), {"custom-source": "自定义来源"}, ["other-source"], day
+                    )
+            finally:
+                os.chdir(original_cwd)
 
-        with (
-            patch("main.read_all_today_titles", return_value=({}, {}, {})) as read_titles,
-            patch("main.detect_latest_new_titles", return_value={}) as detect_new,
-            patch("main.load_frequency_words", return_value=([], [])),
-            patch("main.count_word_frequency", return_value=(stats, 1)),
-        ):
-            api_data, _, _, failed_ids, _ = generate_api_data(
-                Analyzer(), {"custom-source": "自定义来源"}, ["other-source"]
-            )
-
-        read_titles.assert_called_once_with(["custom-source"])
-        detect_new.assert_called_once_with(["custom-source"])
-        self.assertEqual(
-            set(api_data),
-            {
-                "generated_at",
-                "total_titles_processed",
-                "total_new_titles",
-                "keyword_groups",
-                "failed_sources",
-                "trends",
-            },
-        )
+        self.assertEqual(api_data["total_titles_processed"], 2)
         self.assertEqual(api_data["total_new_titles"], 0)
-        self.assertEqual(api_data["keyword_groups"], ["人工智能"])
+        self.assertIsNone(api_data["compared_at"])
+        self.assertEqual(api_data["keyword_groups"], ["新模型"])
         self.assertEqual(failed_ids, ["other-source"])
-        self.assertEqual(api_data["trends"][0]["keyword_group"], "人工智能")
+        self.assertEqual(api_data["trends"][0]["keyword_group"], "新模型")
+        article = api_data["trends"][0]["titles"][0]
+        self.assertEqual(article["url"], "https://example.com/model")
+        self.assertTrue({"title", "url", "source", "ranks", "is_new", "appearance_count", "time_info"} <= article.keys())
+        self.assertEqual([t["title"] for t in api_data["other_titles"]], ["市场行情"])
 
     def test_generates_page_and_history_from_one_crawl(self):
         class Analyzer:
@@ -288,6 +272,23 @@ class DashboardBrowserTests(unittest.TestCase):
             self.assertEqual(layout["scrollWidth"], layout["clientWidth"])
             browser.close()
 
+    def test_fire_uses_best_platform_rank_not_list_position(self):
+        titles = self.trends["trends"][0]["titles"]
+        titles[0]["ranks"] = [5, 1, 3]
+        titles[0]["current_rank"] = 3
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            page = browser.new_page()
+            page.set_content(render_dashboard_html(self.trends, self.history))
+            self.assertEqual(page.locator(".news-title .rank-fire").count(), 1)
+            top = page.locator(".news-title", has_text="新模型发布")
+            self.assertEqual(top.locator("a:last-of-type .rank-fire path").get_attribute("fill"), "#F4420A")
+            self.assertEqual(top.locator("a + .new-badge").count(), 1)
+            page.locator("#search").fill("行业观察")
+            self.assertEqual(page.locator(".news-rank").inner_text(), "1")
+            self.assertEqual(page.locator(".news-title .rank-fire").count(), 0)
+            browser.close()
+
     def test_keyword_selection_updates_news_and_overview(self):
         self.trends.update(total_titles_processed=12, total_new_titles=4)
         with tempfile.TemporaryDirectory() as temp_dir, sync_playwright() as playwright:
@@ -362,6 +363,11 @@ class DashboardBrowserTests(unittest.TestCase):
             page.set_viewport_size({"width": 390, "height": 844})
             self.assertTrue(scrollbar.is_hidden())
             self.assertTrue(nav.evaluate("el => el.scrollWidth > el.clientWidth"))
+            self.assertEqual(nav.evaluate("el => getComputedStyle(el).scrollbarWidth"), "none")
+            self.assertEqual(nav.evaluate("el => getComputedStyle(el).overflowX"), "auto")
+            nav.hover()
+            page.mouse.wheel(300, 0)
+            page.wait_for_function("document.getElementById('keyword-nav').scrollLeft > 0", timeout=3000)
             browser.close()
 
     def test_keyword_navigation_settings_filter_reset_and_stats(self):

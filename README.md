@@ -2,12 +2,12 @@
 
 # TrendRadar
 
-按关键词聚合多平台热点，查看本次新增新闻与近 7 天的变化。
+浏览各平台热点，按关键词关注新闻，查看排名涨幅和近 7 天趋势。
 
 [![GitHub Stars](https://img.shields.io/github/stars/joyce677/TrendRadar?style=flat-square&logo=github&color=yellow)](https://github.com/joyce677/TrendRadar/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/joyce677/TrendRadar?style=flat-square&logo=github&color=blue)](https://github.com/joyce677/TrendRadar/network/members)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue.svg?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v2.2.0-green.svg?style=flat-square)](main.py)
+[![Version](https://img.shields.io/badge/version-v2.3.0-green.svg?style=flat-square)](main.py)
 
 [![企业微信通知](https://img.shields.io/badge/企业微信-通知支持-00D4AA?style=flat-square)](https://work.weixin.qq.com/)
 [![Telegram通知](https://img.shields.io/badge/Telegram-通知支持-00D4AA?style=flat-square)](https://telegram.org/)
@@ -23,16 +23,20 @@
 
 ## 热门新闻榜
 
-![TrendRadar 桌面版：左侧自选关键词，中间为带 NEW 标识的分组榜单，右侧为今日概览](_image/github-pages.png)
+![TrendRadar 桌面版，左侧自选关键词，中间切换三个榜单，右侧查看今日概览和飙升速览](_image/github-pages.png)
 
 | 区域 | 怎么用 |
 | --- | --- |
-| 我的关键词 | 点击「自选」勾选关注的词，导航、榜单、来源选项和概览会同步更新。浏览器会记住选择。点击有新闻的关键词即可跳到对应分组，手机上可左右滑动导航。 |
-| 实时热点 | 搜索标题、关键词或来源，也可按平台筛选，按匹配数或最佳排名排序。勾选「仅看新增」只显示带 `NEW` 标识的新闻。 |
-| 今日概览 | 全选时显示所有监控平台的当日新闻总量和本次新增数；只选部分关键词时，两项数字只统计这些词匹配的新闻。同步时间为北京时间。 |
-| 近 7 天关键词趋势 | 展开榜单底部默认收起的折线图，选择关键词查看每日匹配数。缺失日期不连线，空心点表示当天有部分来源抓取失败。 |
+| [我的关注](https://news.fengpt.eu.org/#following) | 点击「自选」勾选关注词，选择保存在当前浏览器。全选后会自动包含新词。点击关键词跳到对应分组，窄屏上可左右滑动关键词栏。 |
+| [全部热点](https://news.fengpt.eu.org/#all) | 搜索当天各平台收录的全部标题，包括没有命中关注词的报道。可按来源筛选或只看新增。 |
+| [飙升榜](https://news.fengpt.eu.org/#rising) | 比较同一平台连续两批都出现的同名新闻，按上升名次或当前排名排序。当天首批与前一天末批比较。连续上榜次数统计今天和前一天的快照。 |
+| 合并相似 | 折叠来自不同平台、标题相同或高度相似的报道。点击「几家平台报道」可展开原文链接。需要逐条查看时，关闭「合并相似」。 |
+| 今日概览 | 显示各平台当日累计新闻和本次新增数。在「我的关注」中只选部分关键词时，这两项只统计所选词的匹配新闻。 |
+| 近 7 天关键词趋势 | 展开榜单底部的折线图，选择关键词查看每日匹配数。缺失日期不连线，空心点表示当天有部分来源抓取失败。 |
 
-**如何读懂新增数？** 截图中已全选关键词，各平台累计收录 379 条新闻，30 条匹配了关键词。本次同步新增 134 条，其中 11 条匹配，所以勾选「仅看新增」后榜单显示 11 条。
+标题末尾的火焰表示这条新闻当天在来源平台登过榜首。`NEW` 表示本次有新增报道。缺少上一批数据的平台不标新增。
+
+**怎样理解合并后的条数？** 截图中各平台累计收录 255 条新闻，41 条命中关注词。合并相似报道后，「我的关注」显示 38 条，概览仍按原始报道计数。
 
 网页上的「自选」只影响当前浏览器。要增加监控词或调整推送规则，请编辑 [config/frequency_words.txt](config/frequency_words.txt)。
 
@@ -120,9 +124,9 @@
 
 下载仓库后，直接用浏览器打开 [index.html](index.html) 即可查看上次同步的榜单，搜索、筛选和趋势图均可离线使用。需要在线查看时，可在自己的仓库启用 GitHub Actions 和 GitHub Pages。
 
-| 手机版 · 仅看新增 | 飞书推送示例 |
+| 手机版 · 我的关注 | 飞书推送示例 |
 | :---: | :---: |
-| <img src="_image/dashboard-mobile.png" width="232" alt="手机端的今日概览、横向关键词导航和新增新闻列表"> | <img src="_image/feishu.jpg" width="329" alt="飞书收到的热点新闻通知"> |
+| <img src="_image/dashboard-mobile.png" width="232" alt="手机端的今日概览、横向关键词导航和榜首火焰标记"> | <img src="_image/feishu.jpg" width="329" alt="飞书收到的热点新闻通知"> |
 
 ### **减少 APP 依赖**
 
@@ -167,6 +171,12 @@
 </details>
 
 ## 📝 更新日志
+
+### 2026/12/29 · v2.3.0
+
+- 新增「全部热点」和「飙升榜」，支持跨平台合并相似报道、跨日对比与榜首火焰标记。
+- 修复关键词更新后旧版全选遗漏新词的问题。新旧词组可通过共同的词唯一匹配时，保留自选记录和七日趋势。
+- 手动升级时请同步更新 [main.py](main.py)、[radar.py](radar.py) 和 [templates](templates) 目录。Docker 部署需重新构建镜像。
 
 ### 2026/12/28 · 热门新闻榜改版
 
@@ -629,7 +639,7 @@ frequency_words.txt 文件增加了一个【必须词】功能，使用 + 号
    | 站点路径 | 内容 |
    | --- | --- |
    | [index.html](index.html) | 内嵌当日数据和历史记录的热门新闻榜。 |
-   | [api/trends.json](api/trends.json) | 当日总量 `total_titles_processed`、本次新增量 `total_new_titles`、关键词组 `keyword_groups` 和匹配新闻 `trends`。新闻的 `is_new` 对应榜单中的 `NEW`。 |
+   | [api/trends.json](api/trends.json) | 当日总量 `total_titles_processed`、本次新增量 `total_new_titles`、关键词组 `keyword_groups` 和匹配新闻 `trends`。未匹配的新闻在 `other_titles` 中。每条的 `current_rank`、`previous_rank` 分别记录本批和上一批的名次，`is_new` 表示本次新增。 |
    | [api/history.json](api/history.json) | 按北京时间保留最近 7 天的关键词匹配数。同一天多次同步会更新当天记录。 |
    | [img/news.jpg](img/news.jpg) | 当日汇总报告图片，可通过 `report_image_url` 获取链接。 |
 

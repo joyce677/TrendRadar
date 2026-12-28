@@ -1,61 +1,23 @@
 {
-  "generated_at": "2026-12-29T00:04:02.844212+08:00",
+  "generated_at": "2026-12-29T00:04:02.080425+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
+  "legacy_keywords": [
+    "DeepSeek 梁文锋",
+    "chatgpt openai",
+    "伊朗",
+    "特朗普",
+    "美债",
+    "美元",
+    "美股",
+    "谷歌 google gemini",
+    "金价",
+    "黄金"
+  ],
   "series": [
     {
-      "keyword_group": "DeepSeek 梁文锋",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 3,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 3,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "chatgpt openai",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 1,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 3,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "伊朗",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 3,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 1,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
       "keyword_group": "特朗普",
+      "id": "特朗普",
       "points": [
         {
           "date": "2026-12-28",
@@ -72,34 +34,48 @@
       ]
     },
     {
-      "keyword_group": "美债",
+      "keyword_group": "DeepSeek 梁文锋",
+      "id": "DeepSeek 梁文锋",
       "points": [
         {
           "date": "2026-12-28",
-          "match_count": 0,
+          "match_count": 3,
           "complete": true,
           "failed_sources": []
         },
         {
           "date": "2026-12-29",
-          "match_count": 0,
+          "match_count": 3,
           "complete": true,
           "failed_sources": []
         }
       ]
     },
     {
-      "keyword_group": "美元",
+      "keyword_group": "openai gpt",
+      "id": "chatgpt openai",
       "points": [
         {
           "date": "2026-12-28",
-          "match_count": 0,
+          "match_count": 1,
           "complete": true,
           "failed_sources": []
         },
         {
           "date": "2026-12-29",
-          "match_count": 0,
+          "match_count": 3,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "anthropic claude",
+      "id": "anthropic claude",
+      "points": [
+        {
+          "date": "2026-12-29",
+          "match_count": 2,
           "complete": true,
           "failed_sources": []
         }
@@ -107,6 +83,7 @@
     },
     {
       "keyword_group": "美股",
+      "id": "美股",
       "points": [
         {
           "date": "2026-12-28",
@@ -124,6 +101,7 @@
     },
     {
       "keyword_group": "谷歌 google gemini",
+      "id": "谷歌 google gemini",
       "points": [
         {
           "date": "2026-12-28",
@@ -140,7 +118,20 @@
       ]
     },
     {
-      "keyword_group": "金价",
+      "keyword_group": "智驾",
+      "id": "智驾",
+      "points": [
+        {
+          "date": "2026-12-29",
+          "match_count": 1,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "伊朗",
+      "id": "伊朗",
       "points": [
         {
           "date": "2026-12-28",
@@ -158,6 +149,43 @@
     },
     {
       "keyword_group": "黄金",
+      "id": "黄金",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "美债",
+      "id": "美债",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "美元",
+      "id": "美元",
       "points": [
         {
           "date": "2026-12-28",
