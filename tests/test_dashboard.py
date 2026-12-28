@@ -10,6 +10,7 @@ import pytz
 from playwright.sync_api import sync_playwright
 
 from main import (
+    _report_image_area,
     generate_api_data,
     generate_static_api_files,
     render_dashboard_html,
@@ -101,7 +102,7 @@ class StaticGenerationTests(unittest.TestCase):
         self.assertTrue({"title", "url", "source", "ranks", "is_new", "appearance_count", "time_info"} <= article.keys())
         self.assertEqual([t["title"] for t in api_data["other_titles"]], ["市场行情"])
 
-    def test_generates_page_and_history_from_one_crawl(self):
+    def test_generates_page_history_and_image_from_one_crawl_without_matches(self):
         class Analyzer:
             def __init__(self):
                 self.crawl_count = 0
@@ -114,6 +115,8 @@ class StaticGenerationTests(unittest.TestCase):
         api_data = {
             "generated_at": "2026-12-28T20:00:00+08:00",
             "total_titles_processed": 0,
+            "total_new_titles": 0,
+            "keyword_groups": ["人工智能"],
             "failed_sources": [],
             "trends": [],
         }
@@ -129,8 +132,6 @@ class StaticGenerationTests(unittest.TestCase):
                         return_value=(api_data, stats, 0, [], {"custom-source": "自定义来源"}),
                     ) as generate_api_data,
                     patch("main.generate_html_report", return_value="report.html"),
-                    patch("main.generate_image_from_html"),
-                    patch("main.render_dashboard_html", return_value="dashboard"),
                 ):
                     generate_static_api_files(analyzer)
 
@@ -140,13 +141,15 @@ class StaticGenerationTests(unittest.TestCase):
                     saved_history = json.load(f)
                 with open(os.path.join(temp_dir, "index.html"), encoding="utf-8") as f:
                     saved_page = f.read()
+                self.assertTrue(Path("img/news.jpg").read_bytes().startswith(b"\xff\xd8\xff"))
             finally:
                 os.chdir(original_cwd)
 
             self.assertEqual(analyzer.crawl_count, 1)
             self.assertEqual(saved_api["total_titles_processed"], 0)
             self.assertEqual(saved_history["series"][0]["keyword_group"], "人工智能")
-            self.assertEqual(saved_page, "dashboard")
+            self.assertEqual(saved_page, render_dashboard_html(saved_api, saved_history))
+            self.assertTrue(saved_api["report_image_url"].endswith("/img/news.jpg"))
 
         generate_api_data.assert_called_once_with(
             analyzer, {"custom-source": "自定义来源"}, []
@@ -232,6 +235,34 @@ class DashboardBrowserTests(unittest.TestCase):
                 for group, count in (("人工智能", 10), ("财经", 2))
             ],
         }
+
+    def test_image_contains_overview_above_following_without_navigation_or_filters(self):
+        self.trends["other_titles"] = [
+            {"title": "未关注的热点", "source": "站点丙", "previous_rank": 8, "current_rank": 1}
+        ]
+        with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
+            path = Path(tmp) / "index.html"
+            path.write_text(render_dashboard_html(self.trends, self.history), encoding="utf-8")
+            browser = playwright.chromium.launch()
+            area = _report_image_area(browser, str(path))
+            overview = area.locator(".summary-card").bounding_box()
+            ranking = area.locator(".ranking-panel").bounding_box()
+            self.assertLess(overview["y"] + overview["height"], ranking["y"])
+            self.assertEqual(area.locator(".view:visible").all_inner_texts(), ["我的关注"])
+            self.assertCountEqual(area.locator(".trend-heading h3").all_inner_texts(), ["人工智能", "财经"])
+            text = area.inner_text()
+            for value in (
+                "今日概览", "本次新增新闻", "北京时间", "20:00:00", "2026.12.28",
+                "新模型发布", "NEW", "20时00分",
+            ):
+                self.assertIn(value, text)
+            self.assertNotIn("未关注的热点", text)
+            for selector in (
+                "#search", ".filter-row", ".results-toolbar", ".keyword-sidebar",
+                ".merge-control", "#history-panel", "#rise-preview",
+            ):
+                self.assertTrue(area.locator(selector).is_hidden(), selector)
+            browser.close()
 
     def test_search_source_new_filter_and_history_chart(self):
         with sync_playwright() as playwright:

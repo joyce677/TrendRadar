@@ -148,11 +148,28 @@ print(f"TrendRadar v{VERSION} 配置加载完成")
 print(f"监控平台数量: {len(CONFIG['PLATFORMS'])}")
 
 
-# === 新增功能：网页截图 ===
+# === API 图片 ===
+def _report_image_area(browser, html_file_path: str):
+    """使用首页的单栏布局，让今日概览排在关注列表上方。"""
+    page = browser.new_page(
+        viewport={"width": 888, "height": 1080}, device_scale_factor=2,
+        reduced_motion="reduce",
+    )
+    page.goto(Path(html_file_path).resolve().as_uri() + "#following")
+    page.locator("#trend-list .news-item, #empty-state").first.wait_for()
+    page.locator("#empty-state").evaluate("el => el.textContent = '今日暂无关注新闻。'")
+    # 仅调整截图页面，不改变网页的导航、筛选或吸顶行为。
+    page.add_style_tag(content="""
+        .site-header, .keyword-sidebar, .controls, .results-toolbar, .history-panel,
+        .view[aria-pressed="false"], .merge-control { display: none; }
+        .ranking-heading { position: relative; top: auto; }
+        #overview-title { display: flex; grid-column: 1 / -1; padding-bottom: 18px; }
+    """)
+    return page.locator(".dashboard-grid")
+
+
 def generate_image_from_html(html_file_path: str, output_image_path: str):
-    """
-    使用 Playwright 渲染 HTML 文件并截取指定元素的图片。
-    """
+    """将今日概览和完整的「我的关注」榜单截为一张长图。"""
     if not PLAYWRIGHT_AVAILABLE:
         print("Playwright 模块未安装，无法生成图片。请运行 'pip install playwright'。")
         return
@@ -164,17 +181,10 @@ def generate_image_from_html(html_file_path: str, output_image_path: str):
 
         with sync_playwright() as p:
             browser = p.chromium.launch()
-            page = browser.new_page(viewport={"width": 650, "height": 1080})
-            uri = Path(html_file_path).resolve().as_uri()
-            page.goto(uri)
-            # 截取包含热点新闻分析的 .container 元素
-            element = page.query_selector('.container')
-            if element:
-                element.screenshot(path=output_image_path)
-                print(f"图片成功保存至: {output_image_path}")
-            else:
-                print("错误: 在HTML报告中未找到 '.container' 元素，无法截图。")
+            area = _report_image_area(browser, html_file_path)
+            area.screenshot(path=output_image_path, quality=92)
             browser.close()
+            print(f"图片成功保存至: {output_image_path}")
     except Exception as e:
         print(f"生成图片时发生错误: {e}")
         print("请确保 Playwright 已正确安装 ('pip install playwright' 和 'playwright install')。")
@@ -3647,7 +3657,7 @@ def generate_static_api_files(
         id_to_name,
     ) = generate_api_data(analyzer, id_to_name, failed_ids)
 
-    # 生成与API数据关联的HTML报告
+    # 保留 output 目录下的当日汇总报告。
     api_html_report_path = generate_html_report(
         stats,
         total_titles,
@@ -3659,11 +3669,8 @@ def generate_static_api_files(
     )
     print(f"为API数据生成了HTML报告: {api_html_report_path}")
 
-    # 从该HTML报告生成图片
-    image_path = "img/news.jpg"
-    generate_image_from_html(api_html_report_path, image_path)
-
     # 将图片链接添加到API数据中
+    image_path = "img/news.jpg"
     base_url = CONFIG.get("BASE_URL", "").rstrip("/")
     if base_url:
         api_data["report_image_url"] = f"{base_url}/{image_path}"
@@ -3692,9 +3699,9 @@ def generate_static_api_files(
     with open(history_path, "w", encoding="utf-8") as f:
         json.dump(history_data, f, ensure_ascii=False, indent=2)
 
-    dashboard_html = render_dashboard_html(api_data, history_data)
-    with open("index.html", "w", encoding="utf-8") as f:
-        f.write(dashboard_html)
+    dashboard_path = "index.html"
+    Path(dashboard_path).write_text(render_dashboard_html(api_data, history_data), encoding="utf-8")
+    generate_image_from_html(dashboard_path, image_path)
 
 
 # --- Flask App (如果已安装) ---
