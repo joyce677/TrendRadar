@@ -3,6 +3,7 @@ import os
 import tempfile
 import unittest
 from datetime import datetime, timedelta
+from pathlib import Path
 from unittest.mock import patch
 
 import pytz
@@ -102,8 +103,17 @@ class StaticGenerationTests(unittest.TestCase):
         detect_new.assert_called_once_with(["custom-source"])
         self.assertEqual(
             set(api_data),
-            {"generated_at", "total_titles_processed", "failed_sources", "trends"},
+            {
+                "generated_at",
+                "total_titles_processed",
+                "total_new_titles",
+                "keyword_groups",
+                "failed_sources",
+                "trends",
+            },
         )
+        self.assertEqual(api_data["total_new_titles"], 0)
+        self.assertEqual(api_data["keyword_groups"], ["人工智能"])
         self.assertEqual(failed_ids, ["other-source"])
         self.assertEqual(api_data["trends"][0]["keyword_group"], "人工智能")
 
@@ -165,6 +175,8 @@ class DashboardBrowserTests(unittest.TestCase):
             "generated_at": "2026-12-28T20:00:00+08:00",
             "total_titles_processed": 3,
             "failed_sources": ["weibo"],
+            "keyword_groups": ["人工智能", "财经", "教育"],
+            "total_new_titles": 1,
             "trends": [
                 {
                     "keyword_group": "人工智能",
@@ -258,9 +270,14 @@ class DashboardBrowserTests(unittest.TestCase):
             page.locator("#new-only").check()
             self.assertEqual(page.locator("#trend-list .news-item").count(), 1)
 
-            self.assertEqual(page.locator("#history-chart circle").count(), 7)
+            self.assertFalse(page.locator("#history-panel").get_attribute("open"))
+            self.assertEqual(page.locator("#history-chart circle").count(), 0)
+            self.assertFalse(page.locator("#history-chart").is_visible())
+            page.locator("#history-panel summary").click()
             page.locator("#history-keyword").select_option(label="财经")
             self.assertEqual(page.locator("#history-chart circle").count(), 7)
+            self.assertTrue(page.locator("#history-panel").get_attribute("open") is not None)
+            self.assertIn("财经近七天", page.locator("#history-chart").get_attribute("aria-label"))
             self.assertIsNone(page.evaluate("window.xss"))
             self.assertNotIn("javascript:", page.locator("#trend-list").inner_html())
 
@@ -270,6 +287,97 @@ class DashboardBrowserTests(unittest.TestCase):
             )
             self.assertEqual(layout["scrollWidth"], layout["clientWidth"])
             browser.close()
+
+    def test_keyword_scrollbar_stays_outside_navigation(self):
+        self.trends["keyword_groups"].extend(["谷歌 google gemini", "黄金", "美股", "美债", "美元"])
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            page = browser.new_page(viewport={"width": 1024, "height": 900})
+            page.set_content(render_dashboard_html(self.trends, self.history))
+            nav = page.locator("#keyword-nav")
+            scrollbar = page.locator(".keyword-scrollbar")
+            width = nav.bounding_box()["width"]
+            self.assertTrue(scrollbar.is_hidden())
+
+            page.set_viewport_size({"width": 1024, "height": 540})
+            scrollbar.wait_for(state="visible")
+            bounds = nav.bounding_box()
+            bar = scrollbar.bounding_box()
+            self.assertEqual(bounds["width"], width)
+            self.assertGreaterEqual(bar["x"], bounds["x"] + width)
+            self.assertLessEqual(bar["x"] + bar["width"], page.locator(".news-column").bounding_box()["x"])
+
+            scrollbar.press("End")
+            area = page.locator("#keyword-scroll")
+            self.assertTrue(area.evaluate("el => el.scrollTop > 0 && el.scrollTop + el.clientHeight === el.scrollHeight"))
+            area.evaluate("el => el.scrollTop = 0")
+            page.wait_for_function("document.querySelector('.keyword-scrollbar').valueAsNumber === 0")
+
+            page.set_viewport_size({"width": 390, "height": 844})
+            self.assertTrue(scrollbar.is_hidden())
+            self.assertTrue(nav.evaluate("el => el.scrollWidth > el.clientWidth"))
+            browser.close()
+
+    def test_keyword_navigation_settings_filter_reset_and_stats(self):
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            page = browser.new_page(viewport={"width": 1440, "height": 920})
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            html_path = Path(tempfile.mktemp(suffix=".html"))
+            html_path.write_text(render_dashboard_html(self.trends, self.history), encoding="utf-8")
+            page.goto(html_path.as_uri())
+
+            self.assertEqual(page.locator("#keyword-nav .keyword-link").count(), 3)
+            self.assertEqual(page.locator("#total-titles").inner_text(), "3")
+            self.assertEqual(page.locator("#new-titles").inner_text(), "1")
+            self.assertEqual(page.locator("#generated-at").inner_text(), "20:00:00")
+            self.assertEqual(page.locator("#matched-keywords").inner_text(), "2 / 3")
+            self.assertTrue(page.locator("#trend-list .new-badge").is_visible())
+            self.assertEqual(page.locator(".keyword-sidebar").evaluate("el => getComputedStyle(el).position"), "sticky")
+            self.assertEqual(page.locator(".summary-sidebar").evaluate("el => getComputedStyle(el).position"), "sticky")
+            self.assertEqual(page.locator(".site-header").evaluate("el => getComputedStyle(el).position"), "fixed")
+            self.assertEqual(page.locator(".hero-art circle").count(), 0)
+            self.assertGreater(page.locator(".hero-art path").count(), 12)
+            self.assertEqual(page.locator(".ranking-panel").evaluate("el => getComputedStyle(el).borderTopLeftRadius"), "18px")
+
+            page.locator("#keyword-nav a", has_text="财经").click()
+            self.assertEqual(page.locator(".keyword-link[aria-current='location']").get_attribute("data-keyword"), "财经")
+
+            page.locator("#new-only").check()
+            self.assertFalse(page.locator("#trend-list [data-keyword='财经']").count())
+            page.locator("#keyword-nav a", has_text="财经").click()
+            self.assertTrue(page.locator("#trend-list [data-keyword='财经']").is_visible())
+            self.assertFalse(page.locator("#new-only").is_checked())
+            self.assertEqual(page.evaluate("location.hash"), "#keyword-1")
+
+            page.locator("#customize-keywords").click()
+            page.locator("#keyword-settings input").nth(2).uncheck()
+            self.assertEqual(page.locator("#keyword-nav .keyword-link").count(), 2)
+            self.assertNotIn("教育", page.evaluate("localStorage.getItem('trendradar.navigation-keywords')"))
+            page.reload()
+            self.assertEqual(page.locator("#keyword-nav .keyword-link").count(), 2)
+            page.set_viewport_size({"width": 390, "height": 844})
+            body = page.locator("body").evaluate("el => ({width: el.scrollWidth, viewport: document.documentElement.clientWidth})")
+            self.assertEqual(body["width"], body["viewport"])
+            self.assertEqual(page.locator(".keyword-sidebar").evaluate("el => getComputedStyle(el).position"), "static")
+            self.assertEqual(page.locator(".site-header").evaluate("el => getComputedStyle(el).position"), "fixed")
+            self.assertEqual(page.locator(".hero-description").evaluate("el => getComputedStyle(el).whiteSpace"), "normal")
+            self.assertLessEqual(
+                page.locator(".hero-description").evaluate(
+                    "el => el.scrollHeight / parseFloat(getComputedStyle(el).lineHeight)"
+                ),
+                1.1,
+            )
+            page.set_viewport_size({"width": 320, "height": 780})
+            narrow_layout = page.locator("body").evaluate(
+                "element => ({scrollWidth: element.scrollWidth, clientWidth: document.documentElement.clientWidth})"
+            )
+            self.assertEqual(narrow_layout["scrollWidth"], narrow_layout["clientWidth"])
+            self.assertTrue(page.locator(".sync-zone").is_hidden())
+            self.assertFalse(errors, errors)
+            browser.close()
+            html_path.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
