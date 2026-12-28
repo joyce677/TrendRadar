@@ -36,7 +36,7 @@
     h1 { display: flex; align-items: baseline; gap: 13px; margin: 0; font-size: clamp(38px, 4.5vw, 62px); font-weight: 850; letter-spacing: -2.5px; line-height: 1.35; }
     .title-dot { width: 16px; height: 16px; border: 5px solid var(--red); border-radius: 50%; }
     .hero-description { margin: 13px 0 0; color: var(--muted); font-size: 16px; letter-spacing: .2px; line-height: 1.75; }
-    .hero-art { position: absolute; z-index: -1; top: 1px; right: 0; width: min(548px, 48%); height: auto; pointer-events: none; }
+    .hero-art { position: absolute; z-index: -1; top: 0; right: 0; width: min(60%, 100% - 440px); height: 224px; overflow: hidden; border-bottom-right-radius: var(--panel-radius); pointer-events: none; }
     .dashboard-grid { display: grid; grid-template-columns: 212px minmax(0, 1fr) 244px; align-items: start; gap: 28px; }
     .keyword-sidebar, .summary-sidebar { position: sticky; top: var(--content-offset); min-width: 0; }
     .keyword-sidebar { display: grid; grid-template-rows: auto minmax(0, 1fr); max-height: calc(100dvh - var(--content-offset) - 16px); }
@@ -192,7 +192,7 @@
       :root { --header-height: 74px; }
       .shell { padding: 0 28px; }
       .hero { min-height: 224px; padding: 32px 0; }
-      .hero-art { top: 9px; right: -15px; width: min(415px, 57%); }
+      .hero-art { width: max(182px, 100% - 426px); height: auto; aspect-ratio: 1.6; max-height: 202px; }
       .dashboard-grid { display: flex; flex-direction: column; gap: 21px; }
       .keyword-sidebar, .summary-sidebar { position: static; width: 100%; }
       .keyword-sidebar { display: block; max-height: none; order: 1; }
@@ -232,7 +232,7 @@
       h1 { gap: 10px; font-size: 42px; letter-spacing: -2px; }
       .title-dot { width: 12px; height: 12px; border-width: 4px; }
       .hero-description { margin-top: 13px; font-size: clamp(11px, 3.35vw, 15px); letter-spacing: 0; }
-      .hero-art { top: -7px; right: -39px; width: min(286px, 70%); }
+      .hero-art { width: clamp(90px, 100% - 230px, 208px); max-height: 111px; }
       .dashboard-grid { gap: 22px; }
       .summary-card { grid-template-columns: 1fr 1fr 1.12fr; gap: 0 8px; padding: 18px 12px 13px; }
       .stat-label, .sync-label { font-size: 12px; }
@@ -309,43 +309,38 @@
       <p class="eyebrow">YOUR DAILY NEWS RADAR</p>
       <h1 id="page-title">热门新闻榜<span class="title-dot" aria-hidden="true"></span></h1>
       <p class="hero-description">一览今日最受关注的新闻，聚焦你在意的每一个关键词。</p>
-      <svg class="hero-art" viewBox="0 0 548 244" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="landscape-scarlet" x1="395" y1="20" x2="518" y2="194" gradientUnits="userSpaceOnUse"><stop stop-color="#ef4838"/><stop offset=".58" stop-color="#d52630"/><stop offset="1" stop-color="#a71f33"/></linearGradient>
-          <linearGradient id="landscape-ink" x1="371" y1="138" x2="444" y2="225" gradientUnits="userSpaceOnUse"><stop stop-color="#733744"/><stop offset="1" stop-color="#412d3d"/></linearGradient>
-          <linearGradient id="landscape-rock" x1="316" y1="169" x2="357" y2="225" gradientUnits="userSpaceOnUse"><stop stop-color="#b65649"/><stop offset="1" stop-color="#763344"/></linearGradient>
-          <linearGradient id="landscape-haze" x1="269" y1="71" x2="484" y2="174" gradientUnits="userSpaceOnUse"><stop stop-color="#f3e9dd" stop-opacity="0"/><stop offset=".7" stop-color="#f3e1d1"/><stop offset="1" stop-color="#f3e9dd" stop-opacity="0"/></linearGradient>
-          <mask id="landscape-silhouette" maskUnits="userSpaceOnUse" x="0" y="0" width="548" height="244"><path d="M0 0h548v138c-19 0-27 9-37 19-10 11-19 23-33 23-13 0-20-11-34-7-17 5-20 23-38 28-17 5-29-8-46-8-19 0-30 17-50 17-18 0-27-12-44-12-18 0-26 14-43 14-17 0-24-11-41-10-18 1-28 13-44 10-14-2-22-11-38-8-17 3-29 11-47 7L0 230z" fill="white"/></mask>
-          <pattern id="landscape-water" width="26" height="11" patternUnits="userSpaceOnUse">
-            <path d="M-13 11q13-15 26 0m-22 0q9-10 18 0m4 0q13-15 26 0m-22 0q9-10 18 0" stroke="#efd5b1" stroke-width=".8"/>
-          </pattern>
-        </defs>
-        <g mask="url(#landscape-silhouette)">
-        <path d="M213 165c47-29 69-42 105-39 28 2 44-14 74-18 36-5 74 18 112 5 16-5 28-15 44-22v129H213z" fill="url(#landscape-haze)"/>
-        <g stroke="#98725e" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M233 162c36-28 61-59 91-60 18-1 25 13 40 13 22 0 31-36 54-39 19-2 29 27 47 25 21-2 24-30 47-33 14-2 26 6 35 14" stroke-width="1.15" opacity=".52"/>
-          <path d="M275 173c28-18 42-34 64-35 19-1 24 12 42 12 17 0 27-21 43-22 16-1 25 16 40 15 12-1 22-13 37-14 14-1 25 7 38 5" stroke-width=".9" opacity=".46"/>
-          <path d="M18 194c30-10 51-12 73-5s34 14 52 8 32-8 49-3c17 4 28 3 47-5" stroke-width=".9" opacity=".56"/>
-          <path d="M42 207c21-5 37-4 54 1m154-1h39" stroke-width=".8" opacity=".42"/>
-        </g>
-        <path d="M384-9h164v153c-17-8-29-10-44-7-15 4-25 16-43 15-20-1-27-19-46-20-20-1-31 20-50 20-18 0-26-16-43-21-12-4-27-4-38-12 26-15 42-37 62-46 15-7 32-8 44-22 16-17 15-39-6-60z" fill="url(#landscape-scarlet)"/>
-        <path d="M386 2c13 17 13 36-3 54-12 13-28 20-35 34-7 14 2 26 16 33 16 8 31 9 42 19 14 13 22 25 40 24 18-1 29-15 43-18 20-5 41 4 62 18" stroke="#ffe4c5" stroke-width="1.25" opacity=".72"/>
-        <path d="M420 1c9 14 7 28-5 43m-12 12c-12 11-24 19-29 28m67 45c14 8 28 6 44 1 14-5 26-5 43 1" stroke="#ffcfad" stroke-width=".8" opacity=".55"/>
-        <path d="M224 220c27-16 37-36 58-39 15-2 24 11 40 7 19-4 24-34 43-38 16-4 26 16 42 10 13-4 19-23 36-27 15-3 22 10 37 7 15-2 24-21 45-20 9 1 16 4 23 10v114H224z" fill="#f0dccc"/>
-        <path d="M229 226c33-24 50-42 70-42 13 0 18 10 32 9 18-2 27-30 45-33 16-3 26 17 42 12 14-4 21-23 37-26 15-2 24 13 39 9 17-4 28-24 50-22v111H229z" fill="#c57662"/>
-        <path d="M230 233c31-17 51-13 72-28 15-11 30-22 42-18 14 5 18 16 34 15 17-1 25-15 42-15 14 0 22 11 39 6 14-4 24-19 42-17 15 1 23 13 47 7v61H230z" fill="url(#landscape-ink)"/>
-        <path d="M248 237c24-14 38-14 54-20 12-5 25-16 35-13 12 3 15 13 30 14 10 0 20-8 31-10 12-2 23 4 34 3 18-2 25-15 42-17 11-1 19 7 33 6" stroke="#f3d9b7" stroke-width="1.1" opacity=".8"/>
-        <path d="M231 240h289v10H231z" fill="url(#landscape-water)" opacity=".68"/>
-        <g stroke="#704139" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M332 185l13-25 11 16 12-29 13 30m-38-7h25m-15 4v11m42 7 12-22 11 13 9-18 12 22m-34-9h22m-12 4v10m51 4 9-17 10 13 9-19 12 24m-28-11h23m-13 3v9" stroke-width="1.1"/>
-          <path d="M354 156l4-5 4 5m55-6 3-4 3 4m44 13 4-5 4 5" stroke-width=".9"/>
-        </g>
-        <g transform="translate(483 112) rotate(4)">
-          <path d="M1 0h28l-2 43-13 9L1 43z" fill="#aa2632"/>
-          <path d="M5 4h20l-1 34-10 8-9-8z" stroke="#f3d8b1" stroke-width=".8"/>
-          <text x="15" y="17" fill="#fff3db" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, SimSun, serif" font-size="11"><tspan>观</tspan><tspan x="15" dy="14">澜</tspan></text>
-        </g>
-        </g>
+      <svg class="hero-art" fill="none" aria-hidden="true">
+        <!-- 山形横向适配，右侧印章保留原比例。 -->
+        <svg viewBox="0 0 820 224" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="landscape-scarlet" x1="390" y1="32" x2="806" y2="161" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f44c36"/><stop offset=".55" stop-color="#de2931"/><stop offset="1" stop-color="#b4172c"/>
+            </linearGradient>
+            <linearGradient id="landscape-haze">
+              <stop stop-color="#f8f8f6"/><stop offset=".43" stop-color="#f4dfcb"/><stop offset="1" stop-color="#f8e9d8"/>
+            </linearGradient>
+            <linearGradient id="landscape-rock" x1="70" y1="154" x2="798" y2="209" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#edbc9e"/><stop offset=".56" stop-color="#ce7059"/><stop offset="1" stop-color="#a74440"/>
+            </linearGradient>
+            <linearGradient id="landscape-ink" x1="220" y1="122" x2="246" y2="260" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a94b43"/><stop offset=".6" stop-color="#733541"/><stop offset="1" stop-color="#492e3b"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#landscape-scarlet)" d="M554 0H820V182H244C346 164 363 97 469 70C535 53 584 38 554 0Z"/>
+          <path fill="#ff9c68" opacity=".23" d="M554 0H602C629 47 487 67 481 96C476 122 575 132 591 182H244C346 164 363 97 469 70C535 53 584 38 554 0Z"/>
+          <path fill="url(#landscape-haze)" d="M0 204C87 197 102 130 177 133C225 135 250 159 303 142S375 99 420 100C481 101 510 146 555 142C605 138 633 101 683 109C724 116 740 135 775 122C792 115 804 108 820 110V224H0Z"/>
+          <path fill="#eac0a1" d="M0 224C95 203 108 156 181 154C232 153 270 179 320 152S374 125 402 130C481 145 496 107 549 124C598 140 623 163 689 146C741 133 788 111 820 129V224Z"/>
+          <path fill="url(#landscape-rock)" d="M75 224C157 185 203 157 259 165C349 178 358 135 416 139C459 142 473 163 518 159C569 155 606 129 648 140C691 151 702 176 751 155C788 139 803 132 820 138V224Z"/>
+          <path fill="url(#landscape-ink)" d="M140 224C254 213 333 160 420 171C489 180 524 200 584 186C637 174 684 146 730 159C768 170 791 187 820 175V224Z"/>
+          <path stroke="#efc697" stroke-opacity=".8" d="M204 224C292 206 354 172 420 181C489 190 524 210 584 196C637 184 684 156 730 169C768 180 791 197 820 185"/>
+        </svg>
+        <svg viewBox="0 0 820 224" preserveAspectRatio="xMaxYMin slice">
+          <g transform="translate(764 80)">
+            <rect width="27" height="48" rx="4" fill="#af2030"/>
+            <rect x="2" y="2" width="23" height="44" rx="2.5" stroke="#ffe1b3" stroke-width=".9"/>
+            <text x="13.5" y="19" fill="#fff1d3" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, SimSun, serif" font-size="13">观<tspan x="13.5" dy="16">澜</tspan></text>
+          </g>
+        </svg>
       </svg>
     </section>
 
@@ -359,12 +354,12 @@
         </div>
         <div id="keyword-scroll" class="keyword-scroll">
           <div id="keyword-settings" class="keyword-settings" hidden>
-            <p class="settings-caption">选择快捷导航中的关键词<br>选择会自动保存在当前浏览器</p>
-            <div id="keyword-options" class="keyword-options" role="group" aria-label="自选导航关键词"></div>
+            <p class="settings-caption">勾选后同步更新热点和概览<br>选择会自动保存在当前浏览器</p>
+            <div id="keyword-options" class="keyword-options" role="group" aria-label="自选关键词"></div>
             <div class="settings-actions"><button id="select-all-keywords" class="text-button" type="button">全选</button><button id="finish-keywords" class="text-button done" type="button">完成</button></div>
           </div>
           <nav id="keyword-nav" class="keyword-nav" aria-label="关键词新闻快捷定位"></nav>
-          <p id="keyword-empty" class="keyword-empty" hidden>点击「自选」，添加你的快捷关键词。</p>
+          <p id="keyword-empty" class="keyword-empty" hidden>点击「自选」，勾选你关注的关键词。</p>
           <p class="nav-note">点击关键词，直达对应新闻。<br>灰色关键词暂无匹配新闻。</p>
         </div>
         <input type="range" class="keyword-scrollbar" value="0" aria-label="滚动我的关键词" aria-controls="keyword-scroll" hidden>
@@ -390,7 +385,7 @@
           </div>
           <div class="results-toolbar"><p id="results-summary" class="results-summary" aria-live="polite"></p><button id="reset-filters" class="text-button" type="button" hidden>清除筛选 ×</button></div>
           <div id="trend-list"></div>
-          <div id="empty-state" class="empty" hidden>暂时没有符合条件的新闻。<br>试试调整关键词或清除筛选条件。</div>
+          <div id="empty-state" class="empty" hidden></div>
         </section>
 
         <details id="history-panel" class="history-panel">
@@ -411,8 +406,8 @@
       <aside class="summary-sidebar" aria-labelledby="overview-title">
         <section class="summary-card">
           <h2 id="overview-title" class="section-kicker">今日概览<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4M7 11h2M11 11h2M7 14h2"/></svg></h2>
-          <div class="stat"><p class="stat-label">今日新闻总量</p><p class="stat-number"><span id="total-titles">--</span><span class="unit">条</span></p><p class="stat-note">各平台当日累计新闻</p></div>
-          <div class="stat new-stat"><p class="stat-label">本次新增新闻</p><p class="stat-number"><span id="new-titles">--</span><span class="unit">条</span></p><p class="stat-note">相较上一次同步 · 全部来源</p></div>
+          <div class="stat"><p class="stat-label">今日新闻总量</p><p class="stat-number"><span id="total-titles">--</span><span class="unit">条</span></p><p class="stat-note" id="total-note"></p></div>
+          <div class="stat new-stat"><p class="stat-label">本次新增新闻</p><p class="stat-number"><span id="new-titles">--</span><span class="unit">条</span></p><p class="stat-note" id="new-note"></p></div>
           <div class="sync-block"><p class="sync-label"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M8 4.5V8l2.4 1.6"/></svg>最近同步<span class="sync-zone">· 北京时间</span></p><time id="generated-at" class="sync-value">--:--:--</time><p id="sync-date" class="sync-date">--</p></div>
           <dl class="summary-meta"><div><dt>命中关键词</dt><dd id="matched-keywords">--</dd></div><div><dt>匹配新闻</dt><dd id="matched-titles">--</dd></div></dl>
           <p id="data-status" class="status" aria-live="polite"></p>
@@ -457,6 +452,7 @@
     const preferenceKey = "trendradar.navigation-keywords";
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let selectedKeywords = new Set(configuredKeywords);
+    let selectedGroups = [];
     let pendingNavigation = null;
     try {
       const saved = JSON.parse(localStorage.getItem(preferenceKey));
@@ -561,12 +557,35 @@
         keywordNav.appendChild(link);
       }
       document.getElementById("keyword-empty").hidden = number > 0;
-      updateActiveKeyword();
+    }
+
+    function renderSelection() {
+      selectedGroups = newsGroups.filter((group) => selectedKeywords.has(group.keyword_group));
+      const titles = selectedGroups.flatMap((group) => group.titles);
+      const previousSource = sourceFilter.value;
+      const sources = [...new Set(titles.map((title) => title.source).filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh-CN"));
+      sourceFilter.replaceChildren(sourceFilter.options[0], ...sources.map((source) => new Option(source, source)));
+      if (sources.includes(previousSource)) sourceFilter.value = previousSource;
+
+      const all = selectedKeywords.size === configuredKeywords.length && selectedKeywords.size > 0;
+      const total = all ? trends.total_titles_processed : titles.length;
+      const added = all ? trends.total_new_titles : titles.filter((title) => title.is_new).length;
+      document.getElementById("total-titles").textContent = Number(total || 0).toLocaleString("zh-CN");
+      document.getElementById("new-titles").textContent = Number(added || 0).toLocaleString("zh-CN");
+      document.getElementById("total-note").textContent = all ? "各平台当日累计新闻" : "已选关键词的当日新闻";
+      document.getElementById("new-note").textContent = all ? "相较上一次同步 · 全部来源" : "已选关键词的本次新增";
+      document.getElementById("matched-keywords").textContent = `${selectedGroups.length} / ${selectedKeywords.size}`;
+      document.getElementById("matched-titles").textContent = `${titles.length} 条`;
+      emptyState.textContent = selectedKeywords.size
+        ? "暂时没有符合条件的新闻，试试调整关键词或清除筛选。"
+        : "还没有选择关键词。点击「自选」勾选你关注的关键词。";
+      renderNavigation();
+      renderResults();
     }
 
     function saveKeywords() {
       try { localStorage.setItem(preferenceKey, JSON.stringify([...selectedKeywords])); } catch { /* 选择仍在当前页面生效。 */ }
-      renderNavigation();
+      renderSelection();
     }
 
     for (const keyword of configuredKeywords) {
@@ -603,7 +622,7 @@
       const query = searchInput.value.trim().toLocaleLowerCase();
       const visibleGroups = [];
       let visibleTitles = 0;
-      for (const group of newsGroups) {
+      for (const group of selectedGroups) {
         const titles = group.titles.filter((title) => {
           if (sourceFilter.value && title.source !== sourceFilter.value) return false;
           if (newOnly.checked && !title.is_new) return false;
@@ -758,10 +777,6 @@
 
     const generatedAt = new Date(trends.generated_at);
     const validTime = !Number.isNaN(generatedAt.getTime());
-    document.getElementById("total-titles").textContent = Number(trends.total_titles_processed || 0).toLocaleString("zh-CN");
-    document.getElementById("new-titles").textContent = Number(trends.total_new_titles || 0).toLocaleString("zh-CN");
-    document.getElementById("matched-keywords").textContent = `${newsGroups.length} / ${configuredKeywords.length}`;
-    document.getElementById("matched-titles").textContent = `${newsGroups.reduce((sum, group) => sum + group.titles.length, 0)} 条`;
     const generatedTime = document.getElementById("generated-at");
     if (validTime) {
       generatedTime.dateTime = trends.generated_at;
@@ -779,11 +794,6 @@
     status.textContent = statusParts.length ? statusParts.join(" · ") : "所有配置来源均已更新";
     status.classList.toggle("warning", statusParts.length > 0);
 
-    const sources = [...new Set(newsGroups.flatMap((group) => group.titles.map((title) => title.source).filter(Boolean)))].sort((a, b) => a.localeCompare(b, "zh-CN"));
-    for (const source of sources) {
-      const option = addText(sourceFilter, "option", "", source);
-      option.value = source;
-    }
     for (const series of historySeries) {
       const option = addText(historySelect, "option", "", series.keyword_group);
       option.value = series.keyword_group;
@@ -800,8 +810,7 @@
       scrollQueued = true;
       requestAnimationFrame(() => { updateActiveKeyword(); scrollQueued = false; });
     }, { passive: true });
-    renderResults();
-    renderNavigation();
+    renderSelection();
     if (historyPanel.open) renderHistory();
   </script>
 </body>

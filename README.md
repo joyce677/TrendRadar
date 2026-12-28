@@ -1,37 +1,45 @@
 <div align="center">
 
-# 🎯TrendRadar
+# TrendRadar
 
-🚀 最快<strong>30秒</strong>部署的热点助手 —— 告别无效刷屏，只看真正关心的新闻资讯
+按关键词聚合多平台热点，查看本次新增新闻与近 7 天的变化。
 
-[![GitHub Stars](https://img.shields.io/github/stars/sansan0/TrendRadar?style=flat-square&logo=github&color=yellow)](https://github.com/sansan0/TrendRadar/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/sansan0/TrendRadar?style=flat-square&logo=github&color=blue)](https://github.com/sansan0/TrendRadar/network/members)
+[![GitHub Stars](https://img.shields.io/github/stars/joyce677/TrendRadar?style=flat-square&logo=github&color=yellow)](https://github.com/joyce677/TrendRadar/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/joyce677/TrendRadar?style=flat-square&logo=github&color=blue)](https://github.com/joyce677/TrendRadar/network/members)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue.svg?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v2.1.0-green.svg?style=flat-square)](https://github.com/sansan0/TrendRadar)
+[![Version](https://img.shields.io/badge/version-v2.2.0-green.svg?style=flat-square)](main.py)
 
 [![企业微信通知](https://img.shields.io/badge/企业微信-通知支持-00D4AA?style=flat-square)](https://work.weixin.qq.com/)
 [![Telegram通知](https://img.shields.io/badge/Telegram-通知支持-00D4AA?style=flat-square)](https://telegram.org/)
 [![dingtalk通知](https://img.shields.io/badge/钉钉-通知支持-00D4AA?style=flat-square)](#)
 [![飞书通知](https://img.shields.io/badge/飞书-通知支持-00D4AA?style=flat-square)](https://www.feishu.cn/)
-[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-自动化-2088FF?style=flat-square&logo=github-actions&logoColor=white)](https://github.com/sansan0/TrendRadar)
-[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-部署-4285F4?style=flat-square&logo=github&logoColor=white)](https://sansan0.github.io/TrendRadar)
+[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-自动化-2088FF?style=flat-square&logo=github-actions&logoColor=white)](https://github.com/joyce677/TrendRadar/actions)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-部署-4285F4?style=flat-square&logo=github&logoColor=white)](https://news.fengpt.eu.org/)
 [![Docker](https://img.shields.io/badge/Docker-部署-2496ED?style=flat-square&logo=docker&logoColor=white)](https://hub.docker.com/)
+
+**[打开热门新闻榜](https://news.fengpt.eu.org/)** · [当日数据](api/trends.json) · [七日趋势](api/history.json) · [图片报告](img/news.jpg)
 
 </div>
 
->**升级说明：TrendRadar的基础上增加 api 接口方便调用**
->
-> api：https://your_domain/api/trends.json
->
-> 图片版：https://your_domain/img/news.jpg
+## 热门新闻榜
 
+![TrendRadar 桌面版：左侧自选关键词，中间为带 NEW 标识的分组榜单，右侧为今日概览](_image/github-pages.png)
 
-> 本项目以轻量，易部署为目标，主要处理 issues
->
-> 遇到问题提 issues，或【硅基茶水间】公众号留言
+| 区域 | 怎么用 |
+| --- | --- |
+| 我的关键词 | 点击「自选」勾选关注的词，导航、榜单、来源选项和概览会同步更新。浏览器会记住选择。点击有新闻的关键词即可跳到对应分组，手机上可左右滑动导航。 |
+| 实时热点 | 搜索标题、关键词或来源，也可按平台筛选，按匹配数或最佳排名排序。勾选「仅看新增」只显示带 `NEW` 标识的新闻。 |
+| 今日概览 | 全选时显示所有监控平台的当日新闻总量和本次新增数；只选部分关键词时，两项数字只统计这些词匹配的新闻。同步时间为北京时间。 |
+| 近 7 天关键词趋势 | 展开榜单底部默认收起的折线图，选择关键词查看每日匹配数。缺失日期不连线，空心点表示当天有部分来源抓取失败。 |
+
+**如何读懂新增数？** 截图中已全选关键词，各平台累计收录 379 条新闻，30 条匹配了关键词。本次同步新增 134 条，其中 11 条匹配，所以勾选「仅看新增」后榜单显示 11 条。
+
+网页上的「自选」只影响当前浏览器。要增加监控词或调整推送规则，请编辑 [config/frequency_words.txt](config/frequency_words.txt)。
+
+本项目基于 [sansan0/TrendRadar](https://github.com/sansan0/TrendRadar) 扩展。欢迎通过 [Issues](https://github.com/joyce677/TrendRadar/issues) 反馈问题。
 
 <details>
-<summary>👉 点击查看致谢名单 (当前 <strong>13</strong> 个)</summary>
+<summary>查看原项目致谢名单</summary>
 
 ### 数据支持
 
@@ -39,9 +47,8 @@
 
 ### 推广助力
 
-> 感谢以下平台和个人的推荐(按时间排列)，以及各微信群，qq群等给到这个项目帮助的人
+感谢以下社区和个人推荐原项目：
 
-- [小众软件](https://mp.weixin.qq.com/s/fvutkJ_NPUelSW9OGK39aA) - 开源软件推荐平台
 - [LinuxDo 社区](https://linux.do/) - 技术爱好者的聚集地
 - [阮一峰周刊](https://github.com/ruanyf/weekly) - 技术圈有影响力的周刊
 
@@ -61,18 +68,6 @@
 |           *邪            |  5  | 2025.8.01 |            |
 |           *梦            |  0.1  | 2025.7.30 |            |
 |           **龙            |  10  | 2025.7.29 |      支持一下      |
-
-<details>
-<summary><strong>👉 "手机推送通知系列" 挖坑(暂时鸽)</strong></summary>
-<br>
-
-截图中只支持一个渠道，大家有什么好的建议和想法可以公众号留言，完善好后开源
-这个暂时没有人来和我讨论，我先鸽为敬嘿嘿
-
-<img src="_image/next.jpg" width="300" title="github"/>
-
-</details>
-
 
 </details>
 
@@ -121,15 +116,13 @@
 
 支持**企业微信**、**飞书**、**钉钉**、**Telegram**，消息直达手机
 
-### **零技术门槛部署**
+### 网页与手机通知
 
-GitHub 一键 Fork 即可使用，无需编程基础。
+下载仓库后，直接用浏览器打开 [index.html](index.html) 即可查看上次同步的榜单，搜索、筛选和趋势图均可离线使用。需要在线查看时，可在自己的仓库启用 GitHub Actions 和 GitHub Pages。
 
-> 30秒部署： GitHub Pages（网页浏览）
->
-> 1分钟部署： 企业微信（手机通知）
-
-**💡 提示：** 想要**实时更新**的网页版？fork 后，进入你的仓库 Settings → Pages，启用 GitHub Pages。[效果预览](https://sansan0.github.io/TrendRadar/)。
+| 手机版 · 仅看新增 | 飞书推送示例 |
+| :---: | :---: |
+| <img src="_image/dashboard-mobile.png" width="232" alt="手机端的今日概览、横向关键词导航和新增新闻列表"> | <img src="_image/feishu.jpg" width="329" alt="飞书收到的热点新闻通知"> |
 
 ### **减少 APP 依赖**
 
@@ -138,10 +131,6 @@ GitHub 一键 Fork 即可使用，无需编程基础。
 **适合人群：** 投资者、自媒体人、企业公关、关心时事的普通用户
 
 **典型场景：** 股市投资监控、品牌舆情追踪、行业动态关注、生活资讯获取
-
-| Github Pages效果 | 飞书推送效果 |
-|:---:|:---:|
-| ![Github Pages效果](_image/github-pages.png) | ![飞书推送效果](_image/feishu.jpg) |
 
 <details>
 <summary><strong>👉 推送格式说明</strong></summary>
@@ -179,14 +168,15 @@ GitHub 一键 Fork 即可使用，无需编程基础。
 
 ## 📝 更新日志
 
+### 2026/12/28 · 热门新闻榜改版
+
+- 桌面版采用三栏布局，顶栏固定，页头的山水图随页面宽度调整。关键词导航可独立滚动，自选结果同步到榜单和今日概览。手机版将概览和横向导航放在榜单上方。
+- 新增关键词快捷定位、来源筛选、排序、`NEW` 标识和默认折叠的七日趋势图。
+- 首页、当日数据和七日历史共用同一轮抓取结果。升级时请同时更新 [main.py](main.py) 和 [首页模板](templates/dashboard.html)；使用 Docker 时需重新构建镜像。
+
 <details>
 <summary><strong>👉 项目相关推荐</strong></summary>
 <br>
-
-> 附项目相关的两篇文章，欢迎留言交流
-
-- [2个月破 1000 star，我的GitHub项目推广实战经验](https://mp.weixin.qq.com/s/jzn0vLiQFX408opcfpPPxQ)
-- [基于本项目，如何开展公众号或者新闻资讯类文章写作](https://mp.weixin.qq.com/s/8ghyfDAtQZjLrnWTQabYOQ)
 
 >**AI 开发：**
 - 如果你有小众需求，完全可以基于我的项目自行开发，零编程基础的也可以试试
@@ -196,23 +186,7 @@ GitHub 一键 Fork 即可使用，无需编程基础。
 
 </details>
 
->**升级说明：** 
-- **注意**：请通过以下方式更新项目，不要通过 Sync fork 等方式更新
-- **小版本更新**：直接在 GitHub 网页编辑器中，用本项目的 `main.py` 代码替换你 fork 仓库中的对应文件 
-- **大版本升级**：从 v1.x 升级到 v2.0 建议删除现有 fork 后重新 fork，这样更省力且避免配置冲突
-- **或者**：根据更新日志的特别说明升级
-
 ### 2025/08/30 - v2.1.0
-
-> 感谢各位朋友的支持与厚爱，特别感谢：
-> 
-> **fork 并为项目点 star** 的观众们，你们的认可是我前进的动力
-> 
-> **关注公众号并积极互动** 的读者们，你们的留言和点赞让内容更有温度
-> 
-> **给予资金点赞支持** 的朋友们，你们的慷慨让项目得以持续发展
-> 
-> 下一次**新功能**，大概会是 ai 分析功能(大概(●'◡'●)
 
 **核心改进**：
 - **推送逻辑优化**：从"每次执行都推送"改为"时间窗口内可控推送"
@@ -287,8 +261,6 @@ https://github.com/sansan0/TrendRadar/blob/master/.github/workflows/crawler.yml
 
 ### 2025/06/18 - v1.1.0
 
-> **200 star⭐** 了, 继续给大伙儿助兴~近期，在我的"怂恿"下，挺多人在我公众号点赞分享推荐助力了我，我都在后台看见了具体账号的鼓励数据，很多都成了天使轮老粉（我玩公众号才一个多月，虽然注册是七八年前的事了哈哈，属于上车早，发车晚），但因为你们没有留言或私信我，所以我也无法一一回应并感谢支持，在此一并谢谢！
-
 1. 重要的更新，加了权重，你现在看到的新闻都是最热点最有关注度的出现在最上面
 2. 更新文档使用，因为近期更新了很多功能，而且之前的使用文档我偷懒写的简单（见下面的 ⚙️ frequency_words.txt 配置完整教程）
 
@@ -353,7 +325,7 @@ frequency_words.txt 文件增加了一个【必须词】功能，使用 + 号
 
    - 点击本页面右上角的"Fork"按钮
 
-2. **设置 GitHub Secrets（选择你需要的平台）**:
+2. **设置 GitHub Secrets（只看网页可跳过）**：
 
    在你 Fork 后的仓库中，进入 `Settings` > `Secrets and variables` > `Actions` > `New repository secret`，然后根据需要配置以下任一或多个通知平台：
 
@@ -644,14 +616,22 @@ frequency_words.txt 文件增加了一个【必须词】功能，使用 + 号
     </details>
 
 
-4. **自动运行**:
+4. **启动抓取并发布网页**：
 
-   - 项目已包含`.github/workflows/crawler.yml`配置文件，默认每小时运行一次
-   - 你也可以在 GitHub 仓库的 Actions 页面手动触发运行
+   - 在仓库的 **Actions** 页面启用工作流，选择 **Hot News Crawler → Run workflow** 手动运行一次。此后[工作流](.github/workflows/crawler.yml)默认每小时运行一次。
+   - 如需发布网页，在 **Settings → Pages** 选择 **Deploy from a branch**，将来源设为 `main` 分支的根目录 `/ (root)`。使用自己的域名时更新 [CNAME](CNAME)，使用默认 Pages 域名时移除该文件。
+   - 将 [config/config.yaml](config/config.yaml) 的 `app.base_url` 设为站点地址，例如 `https://用户名.github.io/TrendRadar`，以便生成正确的图片报告链接。
 
-5. **查看结果**:
-   - 运行结果将自动保存在仓库的`output`目录中
-   - 同时通过配置的机器人发送通知到你的群组
+5. **查看结果**：
+
+   打开 Pages 站点浏览榜单。每次抓取的原始记录和 HTML 报告保存在 `output/`，启用通知后会按所选模式推送。
+
+   | 站点路径 | 内容 |
+   | --- | --- |
+   | [index.html](index.html) | 内嵌当日数据和历史记录的热门新闻榜。 |
+   | [api/trends.json](api/trends.json) | 当日总量 `total_titles_processed`、本次新增量 `total_new_titles`、关键词组 `keyword_groups` 和匹配新闻 `trends`。新闻的 `is_new` 对应榜单中的 `NEW`。 |
+   | [api/history.json](api/history.json) | 按北京时间保留最近 7 天的关键词匹配数。同一天多次同步会更新当天记录。 |
+   | [img/news.jpg](img/news.jpg) | 当日汇总报告图片，可通过 `report_image_url` 获取链接。 |
 
 <details>
 <summary><strong>👉 自定义监控平台</strong></summary>
@@ -681,7 +661,7 @@ platforms:
 
 1. **克隆项目并进入目录**:
    ```bash
-   git clone https://github.com/sansan0/TrendRadar.git
+   git clone https://github.com/joyce677/TrendRadar.git
    cd TrendRadar
    ```
 
@@ -719,18 +699,6 @@ platforms:
    docker exec -it trend-radar python manage.py help
    ```
 </details>
-
-## ☕ 学习交流与1元点赞
-
-> 心意到就行，收到的点赞用于提高开发者开源的积极性
-
-<div align="center">
-
-|公众号关注 |微信点赞 | 支付宝点赞 |
-|:---:|:---:|:---:| 
-| <img src="_image/weixin.png" width="300" title="硅基茶水间"/> | <img src="https://cdn-1258574687.cos.ap-shanghai.myqcloud.com/img/%2F2025%2F07%2F17%2F2ae0a88d98079f7e876c2b4dc85233c6-9e8025.JPG" width="300" title="微信支付"/> | <img src="https://cdn-1258574687.cos.ap-shanghai.myqcloud.com/img/%2F2025%2F07%2F17%2Fed4f20ab8e35be51f8e84c94e6e239b4-fe4947.JPG" width="300" title="支付宝支付"/> |
-
-</div>
 
 <details>
 <summary><strong>👉 微信推送通知的折中方案</strong></summary>
@@ -773,9 +741,11 @@ flowchart TD
     
     I --> J[📊 爬取各大平台热点]
     J --> K[🔍 根据关键词筛选]
-    K --> L[📱 推送到你的手机]
+    K --> P[生成热门新闻榜、当日数据和七日趋势]
+    K --> L[📱 按配置推送到手机]
     
-    L --> M[📈 查看推送结果]
+    P --> M[查看榜单或推送结果]
+    L --> M
     M --> N{满意效果?}
     N -->|不满意| F
     N -->|满意| O[🎉 持续接收精准推送]
@@ -791,8 +761,15 @@ flowchart TD
 
 </details>
 
-[![Star History Chart](https://api.star-history.com/svg?repos=sansan0/TrendRadar&type=Date)](https://www.star-history.com/#sansan0/TrendRadar&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=joyce677/TrendRadar&type=Date)](https://www.star-history.com/#joyce677/TrendRadar&Date)
 
+## 微信赞赏
+
+<p align="center">
+  <a href="_image/wechat-support.png"><img src="_image/wechat-support.png" width="280" alt="Francis 的微信赞赏码，点击查看原图"></a>
+  <br>
+  感谢你对 TrendRadar 的支持！
+</p>
 
 ## 📄 许可证
 

@@ -288,6 +288,52 @@ class DashboardBrowserTests(unittest.TestCase):
             self.assertEqual(layout["scrollWidth"], layout["clientWidth"])
             browser.close()
 
+    def test_keyword_selection_updates_news_and_overview(self):
+        self.trends.update(total_titles_processed=12, total_new_titles=4)
+        with tempfile.TemporaryDirectory() as temp_dir, sync_playwright() as playwright:
+            path = Path(temp_dir) / "index.html"
+            path.write_text(render_dashboard_html(self.trends, self.history), encoding="utf-8")
+            browser = playwright.chromium.launch()
+            page = browser.new_page(reduced_motion="reduce")
+            page.goto(path.as_uri())
+
+            def overview():
+                return [page.locator(f"#{key}").inner_text() for key in (
+                    "total-titles", "new-titles", "matched-keywords", "matched-titles"
+                )]
+
+            page.locator("#source-filter").select_option(label="站点乙")
+            page.locator("#customize-keywords").click()
+            ai = page.locator('#keyword-options input[value="人工智能"]')
+            ai.uncheck()
+            self.assertEqual(page.locator("#source-filter").input_value(), "")
+            self.assertNotIn("站点乙", page.locator("#source-filter").inner_text())
+            self.assertEqual(page.locator("#trend-list h3").all_text_contents(), ["财经"])
+            self.assertEqual(page.locator("#results-summary").inner_text(), "共 2 条新闻 · 1 个关键词")
+            self.assertEqual(overview(), ["2", "0", "1 / 2", "2 条"])
+
+            page.locator("#new-only").check()
+            self.assertTrue(page.locator("#empty-state").is_visible())
+            page.locator("#reset-filters").click()
+            self.assertNotIn("新模型发布", page.locator("#trend-list").inner_text())
+            page.reload()
+            self.assertEqual(page.locator("#trend-list h3").all_text_contents(), ["财经"])
+            self.assertEqual(overview(), ["2", "0", "1 / 2", "2 条"])
+
+            page.locator("#customize-keywords").click()
+            page.locator('#keyword-options input[value="财经"]').uncheck()
+            self.assertEqual(overview(), ["0", "0", "0 / 1", "0 条"])
+            page.locator('#keyword-options input[value="教育"]').uncheck()
+            self.assertEqual(overview(), ["0", "0", "0 / 0", "0 条"])
+            self.assertIn("自选", page.locator("#empty-state").inner_text())
+            ai.check()
+            self.assertEqual(overview(), ["2", "1", "1 / 1", "2 条"])
+            self.assertEqual(page.locator("#trend-list h3").all_text_contents(), ["人工智能"])
+            page.locator("#select-all-keywords").click()
+            self.assertEqual(overview(), ["12", "4", "2 / 3", "4 条"])
+            self.assertEqual(page.locator("#trend-list .news-item").count(), 4)
+            browser.close()
+
     def test_keyword_scrollbar_stays_outside_navigation(self):
         self.trends["keyword_groups"].extend(["谷歌 google gemini", "黄金", "美股", "美债", "美元"])
         with sync_playwright() as playwright:
@@ -338,7 +384,16 @@ class DashboardBrowserTests(unittest.TestCase):
             self.assertEqual(page.locator(".summary-sidebar").evaluate("el => getComputedStyle(el).position"), "sticky")
             self.assertEqual(page.locator(".site-header").evaluate("el => getComputedStyle(el).position"), "fixed")
             self.assertEqual(page.locator(".hero-art circle").count(), 0)
-            self.assertGreater(page.locator(".hero-art path").count(), 12)
+            artwork = page.locator(".hero-art").bounding_box()
+            overview = page.locator(".summary-card").bounding_box()
+            self.assertLess(artwork["y"] + artwork["height"], overview["y"])
+            self.assertAlmostEqual(
+                artwork["x"] + artwork["width"], overview["x"] + overview["width"], delta=1
+            )
+            self.assertEqual(
+                page.locator(".hero-art").evaluate("el => getComputedStyle(el).borderBottomRightRadius"),
+                page.locator(".summary-card").evaluate("el => getComputedStyle(el).borderTopRightRadius"),
+            )
             self.assertEqual(page.locator(".ranking-panel").evaluate("el => getComputedStyle(el).borderTopLeftRadius"), "18px")
 
             page.locator("#keyword-nav a", has_text="财经").click()
