@@ -641,7 +641,7 @@ frequency_words.txt 文件增加了一个【必须词】功能，使用 + 号
    | [index.html](index.html) | 内嵌当日数据和历史记录的热门新闻榜。 |
    | [api/trends.json](api/trends.json) | 当日总量 `total_titles_processed`、本次新增量 `total_new_titles`、关键词组 `keyword_groups` 和匹配新闻 `trends`。未匹配的新闻在 `other_titles` 中。每条的 `current_rank`、`previous_rank` 分别记录本批和上一批的名次，`is_new` 表示本次新增。 |
    | [api/history.json](api/history.json) | 按北京时间保留最近 7 天的关键词匹配数。同一天多次同步会更新当天记录。 |
-   | [img/news.jpg](img/news.jpg) | 与网页同一批数据生成的长图。顶部「今日概览」显示各平台总量、本次新增数和最近同步时间（北京时间），下方是「我的关注」的全部分组，默认合并相似报道。图片链接见 `report_image_url`。 |
+   | [img/news.jpg](img/news.jpg) | 顶部「今日概览」显示各平台总量、本次新增数和最近同步时间（北京时间），下方是「我的关注」的全部分组，默认合并相似报道。读取图片时请使用 `api/trends.json` 中的完整 `report_image_url`，保留随同步时间更新的 `?v=` 参数，避免读到缓存的旧图。 |
 
 <details>
 <summary><strong>👉 自定义监控平台</strong></summary>

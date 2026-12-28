@@ -149,7 +149,7 @@ class StaticGenerationTests(unittest.TestCase):
             self.assertEqual(saved_api["total_titles_processed"], 0)
             self.assertEqual(saved_history["series"][0]["keyword_group"], "人工智能")
             self.assertEqual(saved_page, render_dashboard_html(saved_api, saved_history))
-            self.assertTrue(saved_api["report_image_url"].endswith("/img/news.jpg"))
+            self.assertTrue(saved_api["report_image_url"].endswith("/img/news.jpg?v=20261228200000"))
 
         generate_api_data.assert_called_once_with(
             analyzer, {"custom-source": "自定义来源"}, []

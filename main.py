@@ -3669,14 +3669,13 @@ def generate_static_api_files(
     )
     print(f"为API数据生成了HTML报告: {api_html_report_path}")
 
-    # 将图片链接添加到API数据中
+    # 图片路径固定，按同步时间区分缓存，避免新一批数据仍显示上一张图。
+    generated_at = datetime.fromisoformat(api_data["generated_at"])
     image_path = "img/news.jpg"
     base_url = CONFIG.get("BASE_URL", "").rstrip("/")
-    if base_url:
-        api_data["report_image_url"] = f"{base_url}/{image_path}"
-    else:
-        api_data["report_image_url"] = f"/{image_path}"
+    if not base_url:
         print("警告: config.yaml中未设置 'base_url'，在API中使用相对图片路径。")
+    api_data["report_image_url"] = f"{base_url}/{image_path}?v={generated_at:%Y%m%d%H%M%S}"
 
     # 确保API目录存在并将JSON文件保存到新路径
     output_path = "api/trends.json"
@@ -3695,7 +3694,7 @@ def generate_static_api_files(
     else:
         previous_history = {}
 
-    history_data = update_history_data(previous_history, stats, failed_ids, datetime.fromisoformat(api_data["generated_at"]))
+    history_data = update_history_data(previous_history, stats, failed_ids, generated_at)
     with open(history_path, "w", encoding="utf-8") as f:
         json.dump(history_data, f, ensure_ascii=False, indent=2)
 
