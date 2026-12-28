@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: trendradar-crawler
+  cancel-in-progress: false
+
 jobs:
   crawl:
     runs-on: ubuntu-latest
@@ -28,6 +32,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           playwright install --with-deps
+
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v
 
       - name: Verify required files
         run: |

@@ -7,7 +7,7 @@ import re
 import time
 import webbrowser
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Dict, List, Tuple, Optional, Union
 
@@ -1513,6 +1513,7 @@ def generate_html_report(
         id_to_name: Optional[Dict] = None,
         mode: str = "daily",
         is_daily_summary: bool = False,
+        write_root: bool = True,
 ) -> str:
     """生成HTML报告"""
     if is_daily_summary:
@@ -1536,7 +1537,7 @@ def generate_html_report(
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(html_content)
 
-    if is_daily_summary:
+    if is_daily_summary and write_root:
         root_file_path = Path("index.html")
         with open(root_file_path, "w", encoding="utf-8") as f:
             f.write(html_content)
@@ -3469,8 +3470,8 @@ class NewsAnalyzer:
                 mode_strategy, results, id_to_name, failed_ids
             )
 
-            # 运行结束后，生成静态API文件和关联的图片
-            generate_static_api_files(self)
+            # 运行结束后，复用本轮抓取结果生成静态页面和 API 数据
+            generate_static_api_files(self, id_to_name, failed_ids)
 
         except Exception as e:
             print(f"分析流程执行出错: {e}")
@@ -3479,45 +3480,19 @@ class NewsAnalyzer:
 
 # === API 功能部分 ===
 
-# 沿用旧版的固定ID列表用于API生成
-API_IDS = [
-    ("toutiao", "今日头条"), ("baidu", "百度热搜"), ("wallstreetcn-hot", "华尔街见闻"),
-    ("thepaper", "澎湃新闻"), ("bilibili-hot-search", "bilibili 热搜"), ("cls-hot", "财联社热门"),
-    ("ifeng", "凤凰网"), ("jin10", "金十数据"), ("wallstreetcn-quick", "华尔街见闻-快讯"),
-    ("tieba", "贴吧"), ("weibo", "微博"), ("douyin", "抖音"), ("zhihu", "知乎"),
-]
-
-
 def generate_api_data(
     analyzer: "NewsAnalyzer",
+    id_to_name: Dict[str, str],
+    failed_ids: List[str],
 ) -> Tuple[Dict, List, int, List, Dict]:
     """
-    获取并分析来自固定源的趋势数据，返回API所需的所有数据。
+    根据当前配置和当天已保存的数据生成趋势 API。
     """
-    print("为API生成数据：开始获取和分析...")
+    print("根据本轮抓取结果生成趋势 API...")
 
-    # 1. 爬取数据
-    results, id_to_name, failed_ids = analyzer.data_fetcher.crawl_websites(
-        API_IDS, analyzer.request_interval
-    )
-
-    # 2. 保存原始数据（可选，但保持与主流程一致）
-    save_titles_to_file(results, id_to_name, failed_ids)
-
-    # 3. 分析数据
-    api_id_list = [
-        item[0] if isinstance(item, tuple) else item for item in API_IDS
-    ]
+    api_id_list = list(id_to_name)
     all_results, final_id_to_name, title_info = read_all_today_titles(api_id_list)
-
-    if not all_results:
-        empty_response = {
-            "generated_at": get_beijing_time().isoformat(),
-            "total_titles_processed": 0,
-            "failed_sources": failed_ids,
-            "trends": [],
-        }
-        return empty_response, [], 0, failed_ids, {}
+    final_id_to_name = {**id_to_name, **final_id_to_name}
 
     new_titles = detect_latest_new_titles(api_id_list)
     word_groups, filter_words = load_frequency_words()
@@ -3565,17 +3540,463 @@ def generate_api_data(
     return api_response, stats, total_titles, failed_ids, final_id_to_name
 
 
-def generate_static_api_files(analyzer: "NewsAnalyzer"):
+def update_history_data(
+    history_data: Dict,
+    stats: List[Dict],
+    failed_ids: List[str],
+    generated_at: Optional[datetime] = None,
+) -> Dict:
+    """按北京时间更新每日关键词匹配数，并保留最近 7 天。"""
+    generated_at = generated_at or get_beijing_time()
+    if generated_at.tzinfo is None:
+        generated_at = pytz.timezone("Asia/Shanghai").localize(generated_at)
+    else:
+        generated_at = generated_at.astimezone(pytz.timezone("Asia/Shanghai"))
+
+    today = generated_at.date()
+    cutoff = today - timedelta(days=6)
+    series_by_group = {}
+
+    for series in history_data.get("series", []):
+        group = series.get("keyword_group")
+        if not group:
+            continue
+        points = {
+            point.get("date"): point
+            for point in series.get("points", [])
+            if point.get("date")
+        }
+        series_by_group[group] = points
+
+    failed_sources = sorted(set(failed_ids))
+    for stat in stats:
+        group = stat["word"]
+        points = series_by_group.setdefault(group, {})
+        points[today.isoformat()] = {
+            "date": today.isoformat(),
+            "match_count": int(stat["count"]),
+            "complete": not failed_sources,
+            "failed_sources": failed_sources,
+        }
+
+    series = []
+    for group, points in sorted(series_by_group.items()):
+        recent_points = [
+            point
+            for date, point in points.items()
+            if cutoff.isoformat() <= date <= today.isoformat()
+        ]
+        if recent_points:
+            series.append(
+                {
+                    "keyword_group": group,
+                    "points": sorted(recent_points, key=lambda point: point["date"]),
+                }
+            )
+
+    return {
+        "generated_at": generated_at.isoformat(),
+        "window_days": 7,
+        "time_zone": "Asia/Shanghai",
+        "series": series,
+    }
+
+
+def render_dashboard_html(api_data: Dict, history_data: Dict) -> str:
+    """生成 GitHub Pages 使用的静态热点浏览页。"""
+    def embed_json(data: Dict) -> str:
+        return (
+            json.dumps(data, ensure_ascii=False)
+            .replace("<", "\\u003c")
+            .replace(">", "\\u003e")
+            .replace("&", "\\u0026")
+        )
+
+    trends_json = embed_json(api_data)
+    history_json = embed_json(history_data)
+
+    template = r"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>TrendRadar 热点趋势</title>
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #1d2433; background: #f5f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; }
+    main { max-width: 980px; margin: 0 auto; }
+    header { padding: 28px; color: #fff; background: linear-gradient(130deg, #4f46e5, #7c3aed); border-radius: 18px; }
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); }
+    header p { margin: 0; color: #e5e7ff; }
+    .summary { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .summary span { padding: 8px 12px; background: #ffffff20; border-radius: 9px; font-size: 14px; }
+    .panel { margin-top: 18px; padding: 20px; background: #fff; border: 1px solid #e8eaf0; border-radius: 16px; box-shadow: 0 5px 20px #202b4a0a; }
+    h2 { margin: 0; font-size: 18px; }
+    .status { margin: 14px 0 0; color: #667085; font-size: 13px; }
+    .status.warning { color: #b45309; }
+    .controls { display: grid; grid-template-columns: minmax(220px, 1.5fr) minmax(160px, 1fr) minmax(150px, 1fr) auto; gap: 10px; margin: 16px 0; align-items: center; }
+    input[type="search"], select { min-height: 42px; width: 100%; padding: 9px 11px; border: 1px solid #d6dae5; border-radius: 9px; background: #fff; color: inherit; font: inherit; }
+    .check { display: flex; align-items: center; gap: 8px; min-height: 42px; color: #475467; white-space: nowrap; font-size: 14px; }
+    .results-summary { margin: 0 0 12px; color: #667085; font-size: 13px; }
+    .trend-group { padding: 16px 0; border-top: 1px solid #eef0f4; }
+    .trend-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .trend-heading h3 { margin: 0; font-size: 16px; }
+    .match-count { color: #667085; font-size: 13px; }
+    .news-list { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .news-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; padding: 11px 12px; background: #f8f9fc; border-radius: 10px; }
+    .news-title { min-width: 0; color: #25314b; line-height: 1.45; overflow-wrap: anywhere; }
+    .news-title a { color: #3157c8; text-decoration: none; }
+    .news-meta { display: flex; gap: 10px; grid-column: 1 / -1; flex-wrap: wrap; color: #737d91; font-size: 12px; }
+    .new-badge { padding: 1px 6px; color: #92400e; background: #fef3c7; border-radius: 99px; font-weight: 600; }
+    .empty { padding: 24px 10px; color: #667085; text-align: center; }
+    .history-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .history-select { width: min(280px, 55vw); }
+    .chart-wrap { width: 100%; overflow-x: auto; }
+    #history-chart { display: block; width: 100%; height: 270px; }
+    .chart-grid { stroke: #e9ecf3; stroke-width: 1; }
+    .chart-label { fill: #788196; font-size: 11px; }
+    .chart-line { fill: none; stroke: #5b5bd6; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-point { fill: #5b5bd6; stroke: #fff; stroke-width: 2; }
+    .chart-point.partial { fill: #fff; stroke: #d97706; }
+    .history-note { margin: 6px 0 0; color: #667085; font-size: 13px; }
+    footer { padding: 18px 4px; color: #7a8394; text-align: center; font-size: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 680px) {
+      body { padding: 12px; }
+      header { padding: 22px 18px; border-radius: 14px; }
+      .panel { padding: 16px; }
+      .controls { grid-template-columns: 1fr 1fr; }
+      .controls input[type="search"] { grid-column: 1 / -1; }
+      .check { grid-column: 1 / -1; }
+      .news-item { grid-template-columns: 1fr; }
+      .history-head { align-items: flex-start; flex-direction: column; }
+      .history-select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>TrendRadar 热点趋势</h1>
+      <p>从多平台热点中快速找到你关心的内容</p>
+      <div class="summary">
+        <span id="total-titles">新闻数：--</span>
+        <span id="generated-at">更新时间：--</span>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="history-title">
+      <div class="history-head">
+        <h2 id="history-title">近 7 天关键词趋势</h2>
+        <label>关键词组
+          <select id="history-keyword" class="history-select" aria-label="选择趋势关键词组"></select>
+        </label>
+      </div>
+      <p id="history-note" class="history-note" aria-live="polite"></p>
+      <div class="chart-wrap">
+        <svg id="history-chart" viewBox="0 0 760 270" role="img" aria-label="关键词每日匹配数量趋势"></svg>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="results-title">
+      <h2 id="results-title">当前热点</h2>
+      <p id="data-status" class="status" aria-live="polite"></p>
+      <div class="controls">
+        <label>
+          <span class="sr-only">搜索标题、关键词或来源</span>
+          <input id="search" type="search" placeholder="搜索标题、关键词或来源" autocomplete="off">
+        </label>
+        <label>
+          <span class="sr-only">按来源筛选</span>
+          <select id="source-filter"><option value="">全部来源</option></select>
+        </label>
+        <label>
+          <span class="sr-only">排序方式</span>
+          <select id="sort-order">
+            <option value="count">按匹配数排序</option>
+            <option value="rank">按最佳排名排序</option>
+          </select>
+        </label>
+        <label class="check"><input id="new-only" type="checkbox"> 仅看新增</label>
+      </div>
+      <p id="results-summary" class="results-summary" aria-live="polite"></p>
+      <div id="trend-list"></div>
+      <div id="empty-state" class="empty" hidden>没有符合条件的热点，试试调整搜索或筛选条件。</div>
+    </section>
+    <footer>TrendRadar · 数据由项目自动生成</footer>
+  </main>
+
+  <script type="application/json" id="trends-data">__TRENDS_DATA__</script>
+  <script type="application/json" id="history-data">__HISTORY_DATA__</script>
+  <script>
+    const trends = JSON.parse(document.getElementById("trends-data").textContent);
+    const history = JSON.parse(document.getElementById("history-data").textContent);
+    const searchInput = document.getElementById("search");
+    const sourceFilter = document.getElementById("source-filter");
+    const sortOrder = document.getElementById("sort-order");
+    const newOnly = document.getElementById("new-only");
+    const trendList = document.getElementById("trend-list");
+    const emptyState = document.getElementById("empty-state");
+    const svgNamespace = "http://www.w3.org/2000/svg";
+
+    function safeLink(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === "http:" || url.protocol === "https:" ? url.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function rankOf(title) {
+      const ranks = (title.ranks || []).map(Number).filter(Number.isFinite);
+      return ranks.length ? Math.min(...ranks) : 999;
+    }
+
+    function addText(parent, tag, className, value) {
+      const element = document.createElement(tag);
+      element.className = className;
+      element.textContent = value;
+      parent.appendChild(element);
+      return element;
+    }
+
+    function renderResults() {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      const selectedSource = sourceFilter.value;
+      const visibleGroups = [];
+      let visibleTitles = 0;
+
+      for (const group of trends.trends || []) {
+        const titles = (group.titles || []).filter((title) => {
+          if (selectedSource && title.source !== selectedSource) return false;
+          if (newOnly.checked && !title.is_new) return false;
+          if (!query) return true;
+          const searchable = `${group.keyword_group} ${title.title} ${title.source || ""}`.toLocaleLowerCase();
+          return searchable.includes(query);
+        });
+        if (titles.length) visibleGroups.push({ ...group, visibleTitles: titles });
+      }
+
+      visibleGroups.sort((a, b) => {
+        if (sortOrder.value === "rank") {
+          const bestA = Math.min(...a.visibleTitles.map(rankOf));
+          const bestB = Math.min(...b.visibleTitles.map(rankOf));
+          return bestA - bestB || b.match_count - a.match_count;
+        }
+        return b.match_count - a.match_count || a.keyword_group.localeCompare(b.keyword_group, "zh-CN");
+      });
+
+      trendList.replaceChildren();
+      for (const group of visibleGroups) {
+        visibleTitles += group.visibleTitles.length;
+        const section = document.createElement("section");
+        section.className = "trend-group";
+        const heading = document.createElement("div");
+        heading.className = "trend-heading";
+        addText(heading, "h3", "", group.keyword_group);
+        addText(heading, "span", "match-count", `显示 ${group.visibleTitles.length} 条 · 当日匹配 ${group.match_count} 条`);
+        section.appendChild(heading);
+
+        const list = document.createElement("ul");
+        list.className = "news-list";
+        for (const title of group.visibleTitles) {
+          const item = document.createElement("li");
+          item.className = "news-item";
+          const titleContainer = document.createElement("div");
+          titleContainer.className = "news-title";
+          const href = safeLink(title.url);
+          if (href) {
+            const link = document.createElement("a");
+            link.href = href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = title.title;
+            titleContainer.appendChild(link);
+          } else {
+            titleContainer.textContent = title.title;
+          }
+          item.appendChild(titleContainer);
+
+          const metadata = document.createElement("div");
+          metadata.className = "news-meta";
+          addText(metadata, "span", "", title.source || "未知来源");
+          const ranks = (title.ranks || []).map(Number).filter(Number.isFinite);
+          if (ranks.length) addText(metadata, "span", "", `排名 ${ranks.join(" / ")}`);
+          if (title.appearance_count) addText(metadata, "span", "", `出现 ${title.appearance_count} 次`);
+          if (title.time_info) addText(metadata, "span", "", title.time_info);
+          if (title.is_new) addText(metadata, "span", "new-badge", "新增");
+          item.appendChild(metadata);
+          list.appendChild(item);
+        }
+        section.appendChild(list);
+        trendList.appendChild(section);
+      }
+
+      emptyState.hidden = visibleTitles > 0;
+      document.getElementById("results-summary").textContent = `${visibleTitles} 条热点 · ${visibleGroups.length} 个关键词组`;
+    }
+
+    function svgElement(name, attributes = {}) {
+      const element = document.createElementNS(svgNamespace, name);
+      for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+      return element;
+    }
+
+    function dateWindow(endDate, days) {
+      const [year, month, day] = endDate.split("-").map(Number);
+      const end = Date.UTC(year, month - 1, day);
+      return Array.from({ length: days }, (_, index) => {
+        const date = new Date(end - (days - index - 1) * 86400000);
+        return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}-${String(date.getUTCDate()).padStart(2, "0")}`;
+      });
+    }
+
+    function renderHistory() {
+      const chart = document.getElementById("history-chart");
+      const note = document.getElementById("history-note");
+      chart.replaceChildren();
+      const series = (history.series || []).find((item) => item.keyword_group === document.getElementById("history-keyword").value);
+      if (!series || !series.points.length) {
+        note.textContent = "趋势数据将在抓取运行后开始积累。";
+        return;
+      }
+
+      const endDate = (history.generated_at || new Date().toISOString()).slice(0, 10);
+      const dates = dateWindow(endDate, 7);
+      const byDate = new Map(series.points.map((point) => [point.date, point]));
+      const points = dates.map((date) => byDate.get(date) || null);
+      const values = points.filter(Boolean).map((point) => point.match_count);
+      const maxValue = Math.max(1, ...values);
+      const width = Math.max(chart.clientWidth, 320);
+      const height = 270;
+      chart.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      const left = 44;
+      const right = 16;
+      const top = 18;
+      const bottom = 42;
+      const chartWidth = width - left - right;
+      const chartHeight = height - top - bottom;
+      const yFor = (value) => top + chartHeight - (value / maxValue) * chartHeight;
+
+      for (let step = 0; step <= 4; step++) {
+        const value = Math.round((maxValue * step) / 4);
+        const y = yFor(value);
+        chart.appendChild(svgElement("line", { x1: left, y1: y, x2: width - right, y2: y, class: "chart-grid" }));
+        const label = svgElement("text", { x: left - 8, y: y + 4, "text-anchor": "end", class: "chart-label" });
+        label.textContent = String(value);
+        chart.appendChild(label);
+      }
+
+      let segment = [];
+      points.forEach((point, index) => {
+        const x = left + (index * chartWidth) / (dates.length - 1);
+        const dateLabel = svgElement("text", { x, y: height - 12, "text-anchor": "middle", class: "chart-label" });
+        dateLabel.textContent = dates[index].slice(5).replace("-", "/");
+        chart.appendChild(dateLabel);
+        if (!point) {
+          if (segment.length > 1) chart.appendChild(svgElement("polyline", { points: segment.join(" "), class: "chart-line" }));
+          segment = [];
+          return;
+        }
+
+        const y = yFor(point.match_count);
+        segment.push(`${x},${y}`);
+        const marker = svgElement("circle", {
+          cx: x,
+          cy: y,
+          r: 5,
+          class: point.complete ? "chart-point" : "chart-point partial",
+        });
+        marker.appendChild(svgElement("title"));
+        marker.firstChild.textContent = `${point.date}: ${point.match_count} 条${point.complete ? "" : "（部分来源失败）"}`;
+        chart.appendChild(marker);
+        if (index === points.length - 1 && segment.length > 1) {
+          chart.appendChild(svgElement("polyline", { points: segment.join(" "), class: "chart-line" }));
+        }
+      });
+
+      const partialDays = points.filter((point) => point && !point.complete).length;
+      note.textContent = `${points.filter(Boolean).length}/7 天有数据${partialDays ? ` · ${partialDays} 天部分来源失败` : ""}`;
+    }
+
+    document.getElementById("total-titles").textContent = `新闻数：${trends.total_titles_processed || 0}`;
+    const generatedAt = new Date(trends.generated_at);
+    const generatedText = Number.isNaN(generatedAt.getTime())
+      ? "更新时间未知"
+      : `更新时间：${generatedAt.toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" })}`;
+    document.getElementById("generated-at").textContent = generatedText;
+
+    const status = document.getElementById("data-status");
+    const failedSources = trends.failed_sources || [];
+    const stale = !Number.isNaN(generatedAt.getTime()) && Date.now() - generatedAt.getTime() > 3 * 60 * 60 * 1000;
+    const statusParts = [];
+    if (stale) statusParts.push("数据可能已超过 3 小时未更新");
+    if (failedSources.length) statusParts.push(`部分来源失败：${failedSources.join("、")}`);
+    status.textContent = statusParts.length ? statusParts.join(" · ") : "所有配置来源均已更新";
+    status.classList.toggle("warning", statusParts.length > 0);
+
+    const sources = [...new Set((trends.trends || []).flatMap((group) => (group.titles || []).map((title) => title.source).filter(Boolean)))].sort((a, b) => a.localeCompare(b, "zh-CN"));
+    for (const source of sources) {
+      const option = document.createElement("option");
+      option.value = source;
+      option.textContent = source;
+      sourceFilter.appendChild(option);
+    }
+
+    const historySelect = document.getElementById("history-keyword");
+    const historySeries = (history.series || []).slice().sort((a, b) => {
+      const sum = (item) => item.points.reduce((total, point) => total + point.match_count, 0);
+      return sum(b) - sum(a) || a.keyword_group.localeCompare(b.keyword_group, "zh-CN");
+    });
+    for (const item of historySeries) {
+      const option = document.createElement("option");
+      option.value = item.keyword_group;
+      option.textContent = item.keyword_group;
+      historySelect.appendChild(option);
+    }
+
+    [searchInput, sourceFilter, sortOrder, newOnly].forEach((control) => control.addEventListener("input", renderResults));
+    historySelect.addEventListener("change", renderHistory);
+    window.addEventListener("resize", renderHistory);
+    renderResults();
+    renderHistory();
+  </script>
+</body>
+</html>"""
+
+    replacements = {
+        "TRENDS_DATA": trends_json,
+        "HISTORY_DATA": history_json,
+    }
+    return re.sub(
+        r"__(TRENDS_DATA|HISTORY_DATA)__",
+        lambda match: replacements[match.group(1)],
+        template,
+    ) + "\n"
+
+
+def generate_static_api_files(
+    analyzer: "NewsAnalyzer",
+    id_to_name: Optional[Dict[str, str]] = None,
+    failed_ids: Optional[List[str]] = None,
+):
     """
-    获取趋势数据，生成HTML报告和图片，并将其保存为静态的 JSON 文件。
+    复用一轮抓取结果生成报告、当前趋势 API、7 日历史和静态首页。
     """
+    if id_to_name is None:
+        _, id_to_name, failed_ids = analyzer._crawl_data()
+    failed_ids = failed_ids or []
+
     (
         api_data,
         stats,
         total_titles,
         failed_ids,
         id_to_name,
-    ) = generate_api_data(analyzer)
+    ) = generate_api_data(analyzer, id_to_name, failed_ids)
 
     # 生成与API数据关联的HTML报告
     api_html_report_path = generate_html_report(
@@ -3585,6 +4006,7 @@ def generate_static_api_files(analyzer: "NewsAnalyzer"):
         id_to_name=id_to_name,
         mode="daily",
         is_daily_summary=True,
+        write_root=False,
     )
     print(f"为API数据生成了HTML报告: {api_html_report_path}")
 
@@ -3609,6 +4031,21 @@ def generate_static_api_files(analyzer: "NewsAnalyzer"):
         json.dump(api_data, f, ensure_ascii=False, indent=2)
 
     print(f"静态API文件已成功生成: {output_path}")
+
+    history_path = Path("api/history.json")
+    if history_path.exists():
+        with open(history_path, "r", encoding="utf-8") as f:
+            previous_history = json.load(f)
+    else:
+        previous_history = {}
+
+    history_data = update_history_data(previous_history, stats, failed_ids)
+    with open(history_path, "w", encoding="utf-8") as f:
+        json.dump(history_data, f, ensure_ascii=False, indent=2)
+
+    dashboard_html = render_dashboard_html(api_data, history_data)
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(dashboard_html)
 
 
 # --- Flask App (如果已安装) ---
@@ -3653,7 +4090,7 @@ def main():
     parser.add_argument(
         '--generate-json',
         action='store_true',
-        help='仅生成静态的 trends.json, news.jpg 和相关HTML文件并退出'
+        help='生成静态趋势 API、7 日历史和 GitHub Pages 首页并退出'
     )
     args = parser.parse_args()
 
