@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:04:02.080425+08:00",
+  "generated_at": "2026-12-29T08:04:19.221220+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
   "legacy_keywords": [
@@ -27,7 +27,25 @@
         },
         {
           "date": "2026-12-29",
-          "match_count": 28,
+          "match_count": 31,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "美股",
+      "id": "美股",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 6,
           "complete": true,
           "failed_sources": []
         }
@@ -45,7 +63,7 @@
         },
         {
           "date": "2026-12-29",
-          "match_count": 3,
+          "match_count": 4,
           "complete": true,
           "failed_sources": []
         }
@@ -82,12 +100,12 @@
       ]
     },
     {
-      "keyword_group": "美股",
-      "id": "美股",
+      "keyword_group": "伊朗",
+      "id": "伊朗",
       "points": [
         {
           "date": "2026-12-28",
-          "match_count": 0,
+          "match_count": 3,
           "complete": true,
           "failed_sources": []
         },
@@ -121,24 +139,6 @@
       "keyword_group": "智驾",
       "id": "智驾",
       "points": [
-        {
-          "date": "2026-12-29",
-          "match_count": 1,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "伊朗",
-      "id": "伊朗",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 3,
-          "complete": true,
-          "failed_sources": []
-        },
         {
           "date": "2026-12-29",
           "match_count": 1,
