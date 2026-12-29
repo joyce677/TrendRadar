@@ -15,7 +15,7 @@ import pytz
 import requests
 import yaml
 
-from notifications import following_groups, send_following, wait_for_publication
+from notifications import following_groups, send_following, source_report, wait_for_publication
 from radar import mark_related, previous_groups
 
 # API 功能为可选依赖，尝试导入 Flask
@@ -2423,7 +2423,6 @@ def telegram_batches(
 
 def send_to_webhooks(
     api_data: Dict,
-    report_data: Optional[Dict],
     report_type: str,
     mode: str,
     update_info: Optional[Dict] = None,
@@ -2454,34 +2453,34 @@ def send_to_webhooks(
             else:
                 print(f"静默模式：今天首次推送")
 
+    groups = following_groups(api_data, mode)
+    if not groups:
+        print(f"跳过推送 [{report_type}]：没有匹配的新闻")
+        return results
+
     if not CONFIG["SHOW_VERSION_UPDATE"]:
         update_info = None
     channels = {
         "wework": CONFIG["WEWORK_WEBHOOK_URL"],
         "feishu": CONFIG["FEISHU_WEBHOOK_URL"],
     }
-    if any(channels.values()):
-        groups = following_groups(api_data, mode)
-        if groups:
-            if wait_for_pages and CONFIG["BASE_URL"] and not wait_for_publication(
-                CONFIG["BASE_URL"], api_data["generated_at"]
-            ):
-                api_data = dict(api_data, publication_pending=True)
-            for channel, url in channels.items():
-                if url:
-                    results[channel] = send_following(
-                        channel, url, api_data, groups, report_type, CONFIG, update_info, proxy_url
-                    )
-        else:
-            print(f"跳过企业微信和飞书推送 [{report_type}]：没有匹配的新闻")
+    if any(channels.values()) and wait_for_pages and CONFIG["BASE_URL"]:
+        if not wait_for_publication(CONFIG["BASE_URL"], api_data["generated_at"]):
+            api_data = dict(api_data, publication_pending=True)
+    for channel, url in channels.items():
+        if url:
+            results[channel] = send_following(
+                channel, url, api_data, groups, report_type, CONFIG, update_info, proxy_url
+            )
 
-    # 钉钉和 Telegram 沿用原有的独立报告格式。
-    if report_data:
+    telegram_enabled = bool(CONFIG["TELEGRAM_BOT_TOKEN"] and CONFIG["TELEGRAM_CHAT_ID"])
+    if CONFIG["DINGTALK_WEBHOOK_URL"] or telegram_enabled:
+        report_data = source_report(groups, api_data["failed_sources"], mode, CONFIG["RANK_THRESHOLD"])
         if CONFIG["DINGTALK_WEBHOOK_URL"]:
             results["dingtalk"] = send_to_dingtalk(
                 CONFIG["DINGTALK_WEBHOOK_URL"], report_data, report_type, update_info, proxy_url, mode
             )
-        if CONFIG["TELEGRAM_BOT_TOKEN"] and CONFIG["TELEGRAM_CHAT_ID"]:
+        if telegram_enabled:
             results["telegram"] = send_to_telegram(
                 CONFIG["TELEGRAM_BOT_TOKEN"], CONFIG["TELEGRAM_CHAT_ID"], report_data,
                 report_type, update_info, proxy_url, mode,
@@ -2695,21 +2694,6 @@ class NewsAnalyzer:
         """获取当前模式的策略配置"""
         return self.MODE_STRATEGIES.get(self.report_mode, self.MODE_STRATEGIES["daily"])
 
-    def _has_valid_content(
-            self, stats: List[Dict], new_titles: Optional[Dict] = None
-    ) -> bool:
-        """检查是否有有效的新闻内容"""
-        if self.report_mode in ["incremental", "current"]:
-            # 增量模式和current模式下，只要stats有内容就说明有匹配的新闻
-            return any(stat["count"] > 0 for stat in stats)
-        else:
-            # 当日汇总模式下，检查是否有匹配的频率词新闻或新增新闻
-            has_matched_news = any(stat["count"] > 0 for stat in stats)
-            has_new_news = bool(
-                new_titles and any(len(titles) > 0 for titles in new_titles.values())
-            )
-            return has_matched_news or has_new_news
-
     def _load_analysis_data(
             self,
     ) -> Optional[Tuple[Dict, Dict, Dict, Dict, List, List]]:
@@ -2779,7 +2763,7 @@ class NewsAnalyzer:
             id_to_name: Dict,
             failed_ids: Optional[List] = None,
             is_daily_summary: bool = False,
-    ) -> Tuple[List[Dict], str]:
+    ) -> str:
         """统一的分析流水线：数据处理 → 统计计算 → HTML生成"""
 
         # 统计计算
@@ -2795,7 +2779,7 @@ class NewsAnalyzer:
         )
 
         # HTML生成
-        html_file = generate_html_report(
+        return generate_html_report(
             stats,
             total_titles,
             failed_ids=failed_ids,
@@ -2804,8 +2788,6 @@ class NewsAnalyzer:
             mode=mode,
             is_daily_summary=is_daily_summary,
         )
-
-        return stats, html_file
 
     def _crawl_data(self) -> Tuple[Dict, Dict, List]:
         """执行数据爬取"""
@@ -2833,33 +2815,27 @@ class NewsAnalyzer:
         return results, id_to_name, failed_ids
 
     def _generate_reports(self, results, id_to_name, failed_ids, strategy):
-        """生成分时和汇总 HTML，保留钉钉和 Telegram 原有的推送范围。"""
+        """生成存档用的分时和汇总 HTML。"""
         analysis = self._load_analysis_data()
         if not analysis:
             return None
         all_results, names, title_info, new_titles, word_groups, filter_words = analysis
         names.update(id_to_name)
         current = self.report_mode == "current"
-        stats, html_file = self._run_analysis_pipeline(
+        html_file = self._run_analysis_pipeline(
             all_results if current else results,
             self.report_mode,
             title_info if current else self._prepare_current_title_info(results, self.crawl_time),
             new_titles, word_groups, filter_words, names, failed_ids=failed_ids,
         )
         print(f"HTML报告已生成: {html_file}")
-        summary_stats, summary_html = self._run_analysis_pipeline(
+        summary_html = self._run_analysis_pipeline(
             all_results, strategy["summary_mode"], title_info, new_titles, word_groups,
             filter_words, names, failed_ids=failed_ids, is_daily_summary=True,
         )
         print(f"汇总报告已生成: {summary_html}")
         if self._should_open_browser():
             webbrowser.open(Path(summary_html).resolve().as_uri())
-
-        if self.report_mode == "daily":
-            stats = summary_stats
-        if self._has_valid_content(stats, new_titles):
-            return prepare_report_data(stats, failed_ids, new_titles, names, self.report_mode)
-        return None
 
     def run(self, pending_path: Optional[Path] = None) -> None:
         if not CONFIG["ENABLE_CRAWLER"]:
@@ -2868,7 +2844,7 @@ class NewsAnalyzer:
         strategy = self._get_mode_strategy()
         print(f"运行模式: {strategy['description']}")
         results, names, failed = self._crawl_data()
-        report = self._generate_reports(results, names, failed, strategy)
+        self._generate_reports(results, names, failed, strategy)
         data, image_groups = generate_static_api_files(self, names, failed)
         # 使用截图的分组顺序。截图失败时仍发文本，不给群里发送上一批的图片。
         if image_groups is None:
@@ -2879,7 +2855,6 @@ class NewsAnalyzer:
         data.pop("other_titles")
         notification = {
             "api_data": data,
-            "report_data": report,
             "report_type": strategy["report_type"],
             "mode": self.report_mode,
             "update_info": self.update_info,

@@ -3,6 +3,7 @@ import os
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import datetime
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -56,7 +57,8 @@ class NotificationTests(unittest.TestCase):
         self.post.return_value = response(errcode=0, code=0)
 
     def send(self, mode="daily", **options):
-        return main.send_to_webhooks(self.data, None, "当日汇总", mode, **options)
+        report_type = main.NewsAnalyzer.MODE_STRATEGIES[mode]["report_type"]
+        return main.send_to_webhooks(self.data, report_type, mode, **options)
 
     def test_both_channels_use_same_overview_merged_headlines_and_versioned_links(self):
         self.assertEqual(self.send(), {"wework": True, "feishu": True})
@@ -92,6 +94,90 @@ class NotificationTests(unittest.TestCase):
         self.data["trends"][0]["titles"][1]["is_new"] = False
         self.assertEqual(self.send("incremental"), {})
         self.post.assert_not_called()
+
+    def test_all_channels_select_the_same_headlines_across_crawls(self):
+        main.CONFIG.update(
+            ENABLE_CRAWLER=True, PLATFORMS=[{"id": "a", "name": "甲"}], BASE_URL="",
+            DINGTALK_WEBHOOK_URL="https://example.org/dingtalk",
+            TELEGRAM_BOT_TOKEN="test-bot", TELEGRAM_CHAT_ID="test-chat",
+        )
+        self.post.return_value = response(errcode=0, code=0, ok=True)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        Path("words.txt").write_text("AI", encoding="utf-8")
+        headlines = {"AI 续榜", "AI 首轮新增", "AI 次轮新增", "AI 恢复后上榜"}
+
+        def check(at, titles, mode, expected, added=()):
+            main.CONFIG["REPORT_MODE"] = mode
+            rows = {title: {"ranks": [i]} for i, title in enumerate(titles, 1)}
+            crawl = ({"a": rows} if rows else {}, {"a": "甲"}, [] if rows else ["a"])
+            self.post.reset_mock()
+            with (
+                patch("main.get_beijing_time", return_value=datetime.fromisoformat(at + ":00+08:00")),
+                patch.object(main.DataFetcher, "crawl_websites", return_value=crawl) as fetch,
+                patch.object(sys, "argv", ["main.py", "--prepare-notifications", "pending.json"]),
+            ):
+                main.main()
+            fetch.assert_called_once()
+            self.post.assert_not_called()
+            with patch.object(sys, "argv", ["main.py", "--notify-published", "pending.json"]):
+                main.main()
+            if not expected:
+                self.post.assert_not_called()
+                return
+            self.assertEqual(self.post.call_count, 4)
+            wework, feishu, dingtalk, telegram = [call.kwargs["json"] for call in self.post.call_args_list]
+            for body, badge in [
+                (wework["markdown"]["content"], " NEW"), (feishu["content"]["text"], " NEW"),
+                (dingtalk["markdown"]["text"], "🆕 "), (telegram["text"], "🆕 "),
+            ]:
+                self.assertEqual({title for title in headlines if title in body}, set(expected))
+                self.assertEqual({title for title in headlines if any(
+                    title in line and badge in line for line in body.splitlines()
+                )}, set(added))
+                self.assertNotIn("无关内容", body)
+
+        with (
+            patch.dict(os.environ, FREQUENCY_WORDS_PATH="words.txt", GITHUB_ACTIONS="true"),
+            patch.object(main.NewsAnalyzer, "_check_version_update"),
+            patch("main.generate_image_from_html", return_value=None),
+            redirect_stdout(None),
+        ):
+            check("2026-12-28T23:45", ["AI 续榜"], "incremental", [])
+            first = ["AI 续榜", "AI 首轮新增"]
+            check("2026-12-29T00:10", first, "incremental", first[1:], first[1:])
+            check("2026-12-29T00:10", first, "daily", first, first[1:])
+            second = ["AI 续榜", "AI 次轮新增"]
+            check("2026-12-29T01:10", second, "daily", first + second[1:], second[1:])
+            check("2026-12-29T01:10", second, "current", second, second[1:])
+            check("2026-12-29T01:10", second, "incremental", second[1:], second[1:])
+            check("2026-12-29T02:10", first, "incremental", [])
+            check("2026-12-29T03:10", [], "current", [])
+            check("2026-12-29T04:10", ["AI 恢复后上榜"], "incremental", [])
+            check("2026-12-30T00:10", ["其他"], "daily", [])
+            check("2026-12-30T01:10", ["无关内容"], "daily", [])
+
+    @patch("main.wait_for_publication")
+    def test_dingtalk_and_telegram_keep_each_source_without_other_channels(self, wait):
+        main.CONFIG.update(
+            WEWORK_WEBHOOK_URL="", FEISHU_WEBHOOK_URL="",
+            DINGTALK_WEBHOOK_URL="https://example.org/dingtalk",
+            TELEGRAM_BOT_TOKEN="test-bot", TELEGRAM_CHAT_ID="test-chat",
+        )
+        self.post.return_value = response(errcode=0, ok=True)
+        for mode in ("current", "incremental"):
+            with self.subTest(mode=mode):
+                self.post.reset_mock()
+                self.assertEqual(self.send(mode, wait_for_pages=True), {"dingtalk": True, "telegram": True})
+                ding, telegram = [call.kwargs["json"] for call in self.post.call_args_list]
+                for body in (ding["markdown"]["text"], telegram["text"]):
+                    self.assertNotIn("旧报道", body)
+                    self.assertIn("同题的另一条报道", body)
+                    self.assertEqual("新模型发布" in body, mode == "current")
+                    self.assertEqual("本次新增热点新闻" in body, mode == "current")
+        wait.assert_not_called()
 
     def test_batches_preserve_each_news_once_and_include_headers_in_byte_limit(self):
         titles = [article(f"消息编号{i:03d}🚀", "甲", i) for i in range(1, 53)]

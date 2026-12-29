@@ -1,4 +1,4 @@
-"""企业微信与飞书使用同一份「我的关注」快照。"""
+"""四个通知渠道共用同一份「我的关注」快照和模式筛选结果。"""
 import re
 import time
 from datetime import datetime
@@ -29,6 +29,32 @@ def following_groups(data, mode):
             rows = list(clusters.values())
             groups.append((group["keyword_group"], sum(map(len, rows)), rows))
     return sorted(groups, key=lambda group: -group[1])
+
+
+def source_report(groups, failed_sources, mode, rank_threshold):
+    """钉钉和 Telegram 逐来源展示同一批报道，增量模式不重复列出新增区。"""
+    stats, added = [], {}
+    for word, count, rows in groups:
+        titles = []
+        for row in rows:
+            for article in row:
+                title = {
+                    "title": article["title"], "source_name": article["source"],
+                    "url": article["url"], "mobile_url": "",
+                    "time_display": article["time_info"], "count": article["appearance_count"],
+                    "ranks": article["ranks"], "rank_threshold": rank_threshold,
+                    "is_new": article["is_new"],
+                }
+                titles.append(title)
+                if mode != "incremental" and article["is_new"]:
+                    added.setdefault(article["source"], []).append(dict(title, time_display=""))
+        stats.append({"word": word, "count": count, "titles": titles})
+    return {
+        "stats": stats,
+        "new_titles": [{"source_name": source, "titles": titles} for source, titles in added.items()],
+        "total_new_count": sum(map(len, added.values())),
+        "failed_ids": failed_sources,
+    }
 
 
 def _text(value):
