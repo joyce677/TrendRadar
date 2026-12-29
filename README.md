@@ -7,7 +7,7 @@
 [![GitHub Stars](https://img.shields.io/github/stars/joyce677/TrendRadar?style=flat-square&logo=github&color=yellow)](https://github.com/joyce677/TrendRadar/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/joyce677/TrendRadar?style=flat-square&logo=github&color=blue)](https://github.com/joyce677/TrendRadar/network/members)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue.svg?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v2.3.0-green.svg?style=flat-square)](main.py)
+[![最新版本](https://img.shields.io/github/v/release/joyce677/TrendRadar?style=flat-square&label=version)](https://github.com/joyce677/TrendRadar/releases)
 
 [![企业微信通知](https://img.shields.io/badge/企业微信-通知支持-00D4AA?style=flat-square)](https://work.weixin.qq.com/)
 [![Telegram通知](https://img.shields.io/badge/Telegram-通知支持-00D4AA?style=flat-square)](https://telegram.org/)
@@ -17,7 +17,7 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-部署-4285F4?style=flat-square&logo=github&logoColor=white)](https://news.fengpt.eu.org/)
 [![Docker](https://img.shields.io/badge/Docker-部署-2496ED?style=flat-square&logo=docker&logoColor=white)](https://hub.docker.com/)
 
-**[打开热门新闻榜](https://news.fengpt.eu.org/)** · [当日数据](api/trends.json) · [七日趋势](api/history.json) · [图片报告](img/news.jpg)
+**[打开热门新闻榜](https://news.fengpt.eu.org/)** · [版本更新](https://github.com/joyce677/TrendRadar/releases) · [当日数据](api/trends.json) · [七日趋势](api/history.json) · [图片报告](img/news.jpg)
 
 </div>
 
@@ -126,7 +126,7 @@
 - **📰 自媒体人/内容创作者** → 选择 `current`，查看本轮仍在榜的匹配新闻
 - **📋 企业管理者/普通用户** → 选择 `daily`，查看当天截至本轮的全部匹配新闻
 
-四个渠道使用相同的筛选规则，没有匹配内容时都不推送。企业微信和飞书合并相似报道，钉钉和 Telegram 逐条列出各来源的报道。
+四个渠道使用相同的筛选规则，没有匹配内容时都不推送。飞书直发卡片、钉钉和 Telegram 逐条列出各来源的报道。企业微信和旧版飞书机器人助手流程会合并相似报道。
 
 **怎样判断新增？** 同一平台的标题须在本轮上榜、上轮未上榜且当天首次出现。跨天首轮会与昨天最后一轮比较。首次运行或某个平台缺少上轮数据时，该平台本轮不标新增。
 
@@ -153,9 +153,11 @@
 
 下载仓库后，直接用浏览器打开 [index.html](index.html) 即可查看上次同步的榜单，搜索、筛选和趋势图均可离线使用。需要在线查看时，可在自己的仓库启用 GitHub Actions 和 GitHub Pages。
 
-| 手机版 · 我的关注 | 飞书机器人助手旧版排版示例 |
-| :---: | :---: |
-| <img src="_image/dashboard-mobile.png" width="232" alt="手机端的今日概览、横向关键词导航和榜首火焰标记"> | <img src="_image/feishu.jpg" width="329" alt="飞书收到的热点新闻通知"> |
+| 手机版 · 我的关注 | 飞书卡片 · 第 1 批 | 飞书卡片 · 第 2 批 |
+| :---: | :---: | :---: |
+| <img src="_image/dashboard-mobile.png" width="309" alt="手机端的今日概览、横向关键词导航和榜首火焰标记"> | <img src="_image/feishu-card-1.png" width="241" alt="飞书热点速览卡片，展示本轮统计和第 01 至 10 条报道"> | <img src="_image/feishu-card-2.png" width="210" alt="飞书续卡从第 11 条开始，保留新闻来源、排名、关注和事件追踪入口"> |
+
+飞书卡片为真实榜单数据的本地渲染截图。12 月 30 日 05:53 这轮共收录 331 条新闻，新增 8 条，19 条匹配关注词。群聊和私聊都会收到相同的两张卡片，点击标题可读原文。
 
 ### **减少 APP 依赖**
 
@@ -168,7 +170,15 @@
 <details>
 <summary><strong>👉 推送格式说明</strong></summary>
 
-### 企业微信和飞书
+### 飞书群聊和私聊直发
+
+GitHub Actions 使用本轮抓取的结构化新闻生成飞书卡片 JSON 2.0，直接发给已配置的群自定义机器人和应用机器人。无需部署中转服务或发布 CardKit 模板。横幅使用飞书托管的图片，修改 CardKit 草稿不会自动修改项目版式。
+
+- 每张卡片最多 10 条。按完整请求体大小提前分卡，跨卡连续编号。每个平台命中的报道都有独立条目，标题可跳转到可用的原文链接。
+- 「今日收录」和「本次新增」统计所有平台。「我的关注」为本轮所选模式下匹配的总条数。每张卡片重复本轮统计，阅读时无需相加。
+- 「查看全部关注」和长图显示当日榜单。长图生成失败时隐藏长图链接，只有已生成事件页时才显示「事件追踪」。
+
+### 企业微信和旧版飞书机器人助手流程
 
 两端与 Web 和 API 使用同一批新闻。默认的 `daily` 模式会发送配置文件中所有匹配的关注分组，网页上个人勾选的关键词只影响当前浏览器。消息较长时会自动分批，首批包含概览和链接，续批保留分组标题与编号。
 
@@ -193,6 +203,16 @@
 </details>
 
 ## 📝 更新日志
+
+前往 [GitHub Releases](https://github.com/joyce677/TrendRadar/releases) 查看各版本说明和对应源码。发布新版时，在这里按下方标题格式写好更新内容，与根目录的 `version` 文件一起提交到 `main`。工作流会为对应提交创建版本标签和 Release。定时抓取新闻不会触发发版。
+
+### 2026/12/30 · v2.4.0 · 飞书卡片直发与 AI 事件追踪
+
+- GitHub Actions 可将新版山水卡片直发到**飞书群聊和私聊**。现有群自定义机器人沿用原 Webhook。要同时开启私聊，请配置飞书自建应用的 `FEISHU_APP_ID`、`FEISHU_APP_SECRET` 和收件人的 `FEISHU_OPEN_ID`。
+- 三种模式下，飞书卡片都会列出**所有匹配报道**。每张最多 10 条，过长自动分卡并连续编号。可以从卡片打开原文、当日榜单、长图和已启用的事件追踪页。
+- 新增可选的 **AI 事件追踪**。配置 Responses API 后，可查看最近 7 天的事件时间线和报道来源。模型请求失败不会中断普通新闻发布和通知。
+- 统一了跨天新增和在榜判断，修复了新一天重复推送、抓取失败时误发旧榜和没有关键词命中时发送空日报的问题。
+- 升级时请同步完整源码和根目录的 `version` 文件。Docker 用户需要重新构建镜像。旧版飞书机器人助手流程继续支持原有四个变量。
 
 ### 2026/12/29 · v2.3.0
 
@@ -333,20 +353,7 @@ frequency_words.txt 文件增加了一个【必须词】功能，使用 + 号
 
 ### 2025/05/26
 
-1. 飞书消息显示效果优化
-
-<table>
-<tr>
-<td align="center">
-优化前<br>
-<img src="_image/before.jpg" alt="飞书消息界面 - 优化前" width="400"/>
-</td>
-<td align="center">
-优化后<br>
-<img src="_image/after.jpg" alt="飞书消息界面 - 优化后" width="400"/>
-</td>
-</tr>
-</table>
+优化了飞书消息的显示效果。
 
 </details>
 
@@ -383,50 +390,32 @@ frequency_words.txt 文件增加了一个【必须词】功能，使用 + 号
    </details>
 
    <details>
-   <summary> <strong>👉 飞书机器人</strong>（消息显示最友好）</summary>
+   <summary> <strong>👉 飞书机器人</strong>（群聊、私聊，也可同时启用）</summary>
    <br>
 
-   **GitHub Secret 配置：**
-   - 名称：`FEISHU_WEBHOOK_URL`
-   - 值：你的飞书机器人 Webhook 地址
+   在 **Settings → Secrets and variables → Actions → Repository secrets** 中按需要添加以下配置。群聊和私聊共用同一份卡片内容，分别向飞书发送。
 
-   **群自定义机器人**可直接把含 `/open-apis/bot/` 的 Webhook 地址保存到上述 Secret，消息以卡片发送。若机器人使用自定义关键词校验，可设置为 `TrendRadar`。当前不支持需要额外签名的 Webhook。
+   | 发送到 | Repository secret | 填写内容 |
+   | --- | --- | --- |
+   | 群聊 | `FEISHU_WEBHOOK_URL` | [群自定义机器人](https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot) 的完整 HTTPS Webhook，路径含 `/open-apis/bot/`。已有此配置可直接升级。 |
+   | 私聊 | `FEISHU_APP_ID` | 飞书企业自建应用的 App ID。 |
+   | 私聊 | `FEISHU_APP_SECRET` | 同一应用的 App Secret。 |
+   | 私聊 | `FEISHU_OPEN_ID` | 收件人在该应用下的 Open ID，通常以 `ou_` 开头。 |
 
-   **飞书机器人助手**沿用现有流程的四个变量。新建流程时可只展示 `content.text`，其中已包含总量、时间和报告类型。
+   **只发群聊**时，添加群自定义机器人并填写第一项即可。群机器人只能发到所在群。使用自定义关键词校验时可设置 `TrendRadar`。当前不支持额外的 Webhook 签名校验。
 
-   1. 电脑浏览器打开 https://botbuilder.feishu.cn/home/my-app
+   **启用私聊**时，完成以下设置。
 
-   2. 点击"新建机器人应用"
+   1. 在 [飞书开发者后台](https://open.feishu.cn/app) 创建企业自建应用，启用机器人能力。申请应用身份权限「以应用的身份发消息」`im:message:send_as_bot`，将收件人加入应用可用范围，发布应用版本并按企业要求完成审批。
+   2. 在「凭证与基础信息」查看 App ID 和 App Secret。按[获取 Open ID 的说明](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-obtain-openid)在 API 调试台选择同一个应用和收件人，取得对应的 Open ID。不同应用下的 Open ID 不能混用。
+   3. 将私聊三项保存到 Repository secrets。保留群 Webhook 即可同时发群聊和私聊。只需私聊时可不配置 Webhook。
 
-   3. 进入创建的应用后，点击"流程涉及" > "创建流程" > "选择触发器"
+   **排查发送结果**时，查看 **Hot News Crawler → Send notifications from published reports** 的「飞书群」和「飞书私聊」记录。私聊配置不全时会提示缺少的变量名。某一路发送失败时，另一路仍会尝试发送。工作流最终会报告失败的通知。
 
-   4. 往下滑动，点击"Webhook 触发"
+   只有通知步骤能读取上述配置。应用机器人每轮获取一次[短期访问令牌](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/authentication-management/access-token/tenant_access_token)，用于调用[发送消息接口](https://open.feishu.cn/document/server-docs/im-v1/message/create)。无需配置回调服务器。请勿把凭据或收件人 ID 写入公开仓库。
 
-   5. 此时你会看到"Webhook 地址"，把这个链接先复制到本地记事本暂存，继续接下来的操作
+   **旧版机器人助手流程**仍支持不含 `/open-apis/bot/` 的流程 Webhook，继续发送 `content.text`、`content.total_titles`、`content.timestamp`、`content.report_type` 四个变量。
 
-   6. "参数"里面放上下面的内容，然后点击"完成"
-
-   ```json
-   {
-     "msg_type": "text",
-     "content": {
-       "total_titles": "{{内容}}",
-       "timestamp": "{{内容}}",
-       "report_type": "{{内容}}",
-       "text": "{{内容}}"
-     }
-   }
-   ```
-
-   7. 点击"选择操作" > "发送飞书消息"，勾选 "群消息"，然后点击下面的输入框，点击"我管理的群组"（如果没有群组，你可以在飞书 app 上创建群组）
-
-   8. 消息标题填写"TrendRadar 热点监控"
-
-   9. 点击 + 按钮，选择「Webhook 触发」，插入下图中的 `content.text`。图中其余三个变量可按需使用。
-
-   ![飞书机器人配置示例](_image/image.png)
-
-   10. 配置完成后，将第 5 步复制的 Webhook 地址配置到 GitHub Secrets 中的 `FEISHU_WEBHOOK_URL`
    </details>
 
    <details>
@@ -758,11 +747,11 @@ flowchart TD
     B --> C[⚙️ 选择通知方式]
     
     C --> D1[📱 企业微信群机器人<br/>最简单快速]
-    C --> D2[💬 飞书机器人<br/>显示效果最佳]
+    C --> D2[💬 飞书机器人<br/>群聊和私聊卡片]
     C --> D3[🔔 钉钉机器人<br/>]
     C --> D4[📟 Telegram Bot<br/>]
     
-    D1 --> E[🔑 配置 GitHub Secrets<br/>填入机器人 Webhook 地址]
+    D1 --> E[🔑 配置 GitHub Secrets<br/>按渠道填写机器人凭据]
     D2 --> E
     D3 --> E  
     D4 --> E

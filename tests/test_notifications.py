@@ -44,6 +44,7 @@ class NotificationTests(unittest.TestCase):
             "ENABLE_NOTIFICATION": True, "BASE_URL": self.base + "/",
             "WEWORK_WEBHOOK_URL": "https://example.org/wework",
             "FEISHU_WEBHOOK_URL": "https://example.org/flow",
+            "FEISHU_APP_ID": "", "FEISHU_APP_SECRET": "", "FEISHU_OPEN_ID": "",
             "DINGTALK_WEBHOOK_URL": "", "TELEGRAM_BOT_TOKEN": "", "TELEGRAM_CHAT_ID": "",
             "BATCH_SEND_INTERVAL": 0, "MESSAGE_BATCH_SIZE": 4000, "SHOW_VERSION_UPDATE": True,
             "SILENT_PUSH": {"ENABLED": False},
@@ -202,9 +203,10 @@ class NotificationTests(unittest.TestCase):
         main.CONFIG["FEISHU_WEBHOOK_URL"] = "https://example.org/open-apis/bot/v2/hook/test"
         self.post.side_effect = [response(errcode=93000), response(StatusCode=0)]
         self.assertEqual(self.send(), {"wework": False, "feishu": True})
-        payload = self.post.call_args.kwargs["json"]
+        payload = json.loads(self.post.call_args.kwargs["data"])
         self.assertEqual(payload["msg_type"], "interactive")
-        self.assertIn("新模型发布", payload["card"]["elements"][0]["content"])
+        self.assertEqual(payload["card"]["schema"], "2.0")
+        self.assertIn("新模型发布", json.dumps(payload["card"]["body"], ensure_ascii=False))
         self.post.side_effect = [response(errcode=0), response(code=19024)]
         self.assertEqual(self.send(), {"wework": True, "feishu": False})
 

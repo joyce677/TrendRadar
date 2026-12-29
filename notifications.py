@@ -3,7 +3,6 @@ import re
 import time
 from datetime import datetime
 from html import unescape
-from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 import requests
@@ -157,17 +156,9 @@ def message_batches(data, groups, report_type, base_url, update_info, max_bytes,
     return batches
 
 
-def _payload(channel, url, body, data, report_type):
+def _payload(channel, body, data, report_type):
     if channel == "wework":
         return {"msgtype": "markdown", "markdown": {"content": body}}
-    if "/open-apis/bot/" in urlsplit(url).path:
-        return {
-            "msg_type": "interactive",
-            "card": {
-                "header": {"template": "red", "title": {"tag": "plain_text", "content": "TrendRadar · 我的关注"}},
-                "elements": [{"tag": "markdown", "content": body}],
-            },
-        }
     # 飞书机器人助手（BotBuilder）的流程读取 content 下的四个变量。
     return {
         "msg_type": "text",
@@ -193,7 +184,7 @@ def send_following(channel, url, data, groups, report_type, config, update_info=
         for i, body in enumerate(batches, 1):
             if i > 1:
                 time.sleep(config["BATCH_SEND_INTERVAL"])
-            payload = _payload(channel, url, body, data, report_type)
+            payload = _payload(channel, body, data, report_type)
             response = requests.post(url, json=payload, proxies=proxies, timeout=30)
             response.raise_for_status()
             result = response.json()

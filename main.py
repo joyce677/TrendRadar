@@ -15,6 +15,7 @@ import pytz
 import requests
 import yaml
 
+from feishu import APP_KEYS as FEISHU_APP_KEYS, send_feishu
 from notifications import following_groups, send_following, source_report, wait_for_publication
 from radar import mark_related, previous_groups
 
@@ -35,7 +36,7 @@ except ImportError:
     PLAYWRIGHT_AVAILABLE = False
 
 
-VERSION = "2.3.0"
+VERSION = Path(__file__).with_name("version").read_text(encoding="utf-8").strip()
 
 
 # === 配置管理 ===
@@ -104,6 +105,8 @@ def load_config():
     config["FEISHU_WEBHOOK_URL"] = os.environ.get(
         "FEISHU_WEBHOOK_URL", ""
     ).strip() or webhooks.get("feishu_url", "")
+    for key in FEISHU_APP_KEYS:
+        config[key] = os.environ.get(key, "").strip()
     config["DINGTALK_WEBHOOK_URL"] = os.environ.get(
         "DINGTALK_WEBHOOK_URL", ""
     ).strip() or webhooks.get("dingtalk_url", "")
@@ -121,7 +124,9 @@ def load_config():
     webhook_sources = []
     if config["FEISHU_WEBHOOK_URL"]:
         source = "环境变量" if os.environ.get("FEISHU_WEBHOOK_URL") else "配置文件"
-        webhook_sources.append(f"飞书({source})")
+        webhook_sources.append(f"飞书 Webhook({source})")
+    if all(config[key] for key in FEISHU_APP_KEYS):
+        webhook_sources.append("飞书私聊(环境变量)")
     if config["DINGTALK_WEBHOOK_URL"]:
         source = "环境变量" if os.environ.get("DINGTALK_WEBHOOK_URL") else "配置文件"
         webhook_sources.append(f"钉钉({source})")
@@ -136,9 +141,9 @@ def load_config():
         webhook_sources.append(f"Telegram({token_source}/{chat_source})")
 
     if webhook_sources:
-        print(f"Webhook 配置来源: {', '.join(webhook_sources)}")
+        print(f"通知配置来源: {', '.join(webhook_sources)}")
     else:
-        print("未配置任何 Webhook")
+        print("未配置可用的通知渠道")
 
     return config
 
@@ -2460,18 +2465,16 @@ def send_to_webhooks(
 
     if not CONFIG["SHOW_VERSION_UPDATE"]:
         update_info = None
-    channels = {
-        "wework": CONFIG["WEWORK_WEBHOOK_URL"],
-        "feishu": CONFIG["FEISHU_WEBHOOK_URL"],
-    }
-    if any(channels.values()) and wait_for_pages and CONFIG["BASE_URL"]:
+    wework = CONFIG["WEWORK_WEBHOOK_URL"]
+    feishu_enabled = CONFIG["FEISHU_WEBHOOK_URL"] or all(CONFIG[key] for key in FEISHU_APP_KEYS)
+    if (wework or feishu_enabled) and wait_for_pages and CONFIG["BASE_URL"]:
         if not wait_for_publication(CONFIG["BASE_URL"], api_data["generated_at"]):
             api_data = dict(api_data, publication_pending=True)
-    for channel, url in channels.items():
-        if url:
-            results[channel] = send_following(
-                channel, url, api_data, groups, report_type, CONFIG, update_info, proxy_url
-            )
+    if wework:
+        results["wework"] = send_following(
+            "wework", wework, api_data, groups, report_type, CONFIG, update_info, proxy_url
+        )
+    results.update(send_feishu(api_data, groups, report_type, CONFIG, update_info, proxy_url))
 
     telegram_enabled = bool(CONFIG["TELEGRAM_BOT_TOKEN"] and CONFIG["TELEGRAM_CHAT_ID"])
     if CONFIG["DINGTALK_WEBHOOK_URL"] or telegram_enabled:

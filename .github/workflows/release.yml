@@ -1,0 +1,45 @@
+name: Publish release
+
+on:
+  push:
+    branches: [main]
+    paths: [version]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Publish the matching README changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$(cat version)"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::version 应为三段数字版本号"
+            exit 1
+          fi
+
+          # 读取形如「### 2026/12/30 · v2.4.0 · 飞书卡片直发」的更新日志。
+          title=$(awk -F ' · ' -v tag="$tag" '/^### / && $2 == tag { sub(/^### [^ ]+ · /, ""); print; exit }' README.md)
+          notes="$RUNNER_TEMP/notes.md"
+          awk -v tag="$tag" '/^##+ / { if (active) exit; active = ($1 == "###" && $4 == tag); next } active' README.md > "$notes"
+          if [[ -z "$title" ]] || ! grep -q '[^[:space:]]' "$notes"; then
+            echo "::error::请在 README 的更新日志中补充 $tag 的标题和说明"
+            exit 1
+          fi
+
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$tag 已发布，保持原版本不变"
+            exit 0
+          fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$title" --notes-file "$notes"
