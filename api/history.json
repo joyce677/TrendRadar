@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T16:00:59.438024+08:00",
+  "generated_at": "2026-12-30T00:27:29.324483+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
   "legacy_keywords": [
@@ -32,6 +32,32 @@
           "failed_sources": [
             "weibo"
           ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 9,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "anthropic claude",
+      "id": "anthropic claude",
+      "points": [
+        {
+          "date": "2026-12-29",
+          "match_count": 4,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 2,
+          "complete": true,
+          "failed_sources": []
         }
       ]
     },
@@ -52,6 +78,12 @@
           "failed_sources": [
             "weibo"
           ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 2,
+          "complete": true,
+          "failed_sources": []
         }
       ]
     },
@@ -72,6 +104,12 @@
           "failed_sources": [
             "weibo"
           ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 1,
+          "complete": true,
+          "failed_sources": []
         }
       ]
     },
@@ -92,94 +130,12 @@
           "failed_sources": [
             "weibo"
           ]
-        }
-      ]
-    },
-    {
-      "keyword_group": "anthropic claude",
-      "id": "anthropic claude",
-      "points": [
-        {
-          "date": "2026-12-29",
-          "match_count": 4,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        }
-      ]
-    },
-    {
-      "keyword_group": "谷歌 google gemini",
-      "id": "谷歌 google gemini",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 0,
-          "complete": true,
-          "failed_sources": []
         },
         {
-          "date": "2026-12-29",
-          "match_count": 3,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        }
-      ]
-    },
-    {
-      "keyword_group": "伊朗",
-      "id": "伊朗",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 3,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 2,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        }
-      ]
-    },
-    {
-      "keyword_group": "智驾",
-      "id": "智驾",
-      "points": [
-        {
-          "date": "2026-12-29",
+          "date": "2026-12-30",
           "match_count": 1,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        }
-      ]
-    },
-    {
-      "keyword_group": "黄金",
-      "id": "黄金",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 0,
           "complete": true,
           "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 0,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
         }
       ]
     },
@@ -200,6 +156,84 @@
           "failed_sources": [
             "weibo"
           ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 1,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "谷歌 google gemini",
+      "id": "谷歌 google gemini",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 3,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "智驾",
+      "id": "智驾",
+      "points": [
+        {
+          "date": "2026-12-29",
+          "match_count": 1,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "黄金",
+      "id": "黄金",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 0,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
         }
       ]
     },
@@ -220,6 +254,38 @@
           "failed_sources": [
             "weibo"
           ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "伊朗",
+      "id": "伊朗",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 3,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 2,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
         }
       ]
     }
