@@ -61,7 +61,7 @@ class EventTests(unittest.TestCase):
         self.home = Path("index.html")
         self.first = snapshot("28T23:15", item("京沪高铁可直达"), item("车次开通", "乙", 4),
                               item("旧闻", rank=None), item("无关标题", "丙"))
-        env = patch.dict(os.environ, CONFIG)
+        env = patch.dict(os.environ, CONFIG, GITHUB_ACTIONS="false")
         env.start()
         self.addCleanup(env.stop)
         post = patch("events.requests.Session.post", return_value=response(group([1, 2])))
@@ -72,15 +72,25 @@ class EventTests(unittest.TestCase):
         self.api.write_text(json.dumps(data))
         main.publish_events()
 
-    def test_workflow_scopes_key_to_single_step(self):
+    def test_workflow_scopes_all_three_secrets_to_single_step(self):
         steps = yaml.safe_load((ROOT / ".github/workflows/crawler.yml").read_text())["jobs"]["crawl"]["steps"]
-        update, = [step for step in steps if "EVENT_API_KEY" in str(step)]
-        self.assertEqual(update["env"]["EVENT_API_KEY"], "${{ secrets.EVENT_API_KEY }}")
-        self.assertEqual(update["env"]["EVENT_MODEL_ID"], "${{ vars.EVENT_MODEL_ID }}")
-        self.assertEqual(update["env"]["EVENT_API_URL"], "${{ vars.EVENT_API_URL }}")
+        update, = [step for step in steps if any(name in str(step) for name in CONFIG)]
+        self.assertEqual(update["env"], {name: "${{ secrets." + name + " }}" for name in CONFIG})
         self.assertEqual(update["run"], "python main.py --update-events")
         self.assertIn("default_branch", update["if"])
         self.assertIn("events.html", steps[steps.index(update) + 1]["run"])
+
+    def test_actions_warns_only_for_incomplete_configuration_without_values(self):
+        with patch.dict(os.environ, GITHUB_ACTIONS="true", EVENT_API_URL="", EVENT_MODEL_ID=" "):
+            with redirect_stdout(io.StringIO()) as logs:
+                self.publish(self.first)
+            self.assertIn("::warning title=事件追踪::", logs.getvalue())
+            self.assertIn("EVENT_API_URL、EVENT_MODEL_ID", logs.getvalue())
+            self.assertNotIn(CONFIG["EVENT_API_KEY"], logs.getvalue())
+            with patch.dict(os.environ, EVENT_API_KEY=""), redirect_stdout(io.StringIO()) as logs:
+                self.publish(self.first)
+            self.assertNotIn("::warning", logs.getvalue())
+        self.post.assert_not_called()
 
     def test_disable_and_delete_stale_page_when_one_field_missing(self):
         for key in CONFIG:
@@ -191,8 +201,9 @@ class EventTests(unittest.TestCase):
         old = ARCHIVE.read_bytes()
         data = snapshot("29T13:30",item("京沪高铁可直达",rank=9),item("新报道"))
         self.post.side_effect = requests.Timeout(CONFIG["EVENT_API_KEY"])
-        with redirect_stdout(io.StringIO()) as logs:
+        with patch.dict(os.environ, GITHUB_ACTIONS="true"), redirect_stdout(io.StringIO()) as logs:
             self.publish(data)
+        self.assertIn("::warning title=事件追踪::事件追踪未更新，模型服务请求超时", logs.getvalue())
         self.assertEqual(old,ARCHIVE.read_bytes())
         self.assertIn('"stale": true',self.page.read_text())
         self.assertNotIn("新报道",self.page.read_text())

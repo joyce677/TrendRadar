@@ -44,17 +44,19 @@
 
 默认仅显示原有三个榜单。启用后，首页右上角会出现「事件追踪」。打开后可以回看最近 7 天的采集快照，展开时间线核对原始报道，按平台筛选或给事件加星。星标只保存在当前浏览器。事件分组和进展摘要基于新闻标题，可能遗漏或误判，请通过「查看依据」核对原始来源。
 
-在仓库的 **Settings → Secrets and variables → Actions** 分别添加以下三项。请使用你信任且支持 [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) 的服务。
+在仓库的 **Settings → Secrets and variables → Actions → Secrets → New repository secret** 分别添加以下三项。三项均从 **Repository secrets** 读取。原先使用 Variables 的用户，请将地址和模型 ID 按相同名称添加到 Secrets。请使用你信任且支持 [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) 的服务。
 
-| 位置 | 名称 | 填写内容 |
-| --- | --- | --- |
-| Variables → New repository variable | `EVENT_API_URL` | HTTPS 接口基础地址，例如 `https://api.openai.com/v1`。也可直接填完整的 `https://api.openai.com/v1/responses`。 |
-| Variables → New repository variable | `EVENT_MODEL_ID` | 服务商提供的、支持非流式 Responses 请求的模型 ID。 |
-| Secrets → New repository secret | `EVENT_API_KEY` | API 密钥原值，省略 `Bearer` 前缀。仅放入 Secret，避免写入 Variables、网址、代码、配置文件和命令行。 |
+| Repository secret 名称 | 填写内容 |
+| --- | --- |
+| `EVENT_API_URL` | HTTPS 接口基础地址，例如 `https://api.openai.com/v1`。也可直接填完整的 `https://api.openai.com/v1/responses`。 |
+| `EVENT_MODEL_ID` | 服务商提供的、支持非流式 Responses 请求的模型 ID。 |
+| `EVENT_API_KEY` | API 密钥原值，省略 `Bearer` 前缀。避免写入网址、代码、配置文件和命令行。 |
 
 在默认分支运行 **Actions → Hot News Crawler → Run workflow**。工作流在抓取和截图完成后单独运行事件分析。第一次分析当前在榜标题，后续把待分组的标题、平台名和最近更新的最多 48 个事件的名称、编号与摘要交给模型。每轮至多请求一次，最多更新 12 个事件。同一平台的同一标题再次上榜时，只记录排名变化。时间表示收录时间，跨平台分开计数。
 
-密钥只在分析步骤通过环境变量注入，随 HTTPS 请求的授权头发送。请求设置 `store: false`，禁用重定向。请确认服务商的数据保留政策和计费规则。读者打开页面不会调用模型。公开产物包括 `events.html` 和用于跨轮追踪的 `api/events.json`，其中包含榜单标题、原始链接、排名和生成的摘要。
+在 **Hot News Crawler → crawl → Update optional event tracking** 中查看分析结果。配置不全或服务异常时，这个步骤会发出警告，普通新闻仍可发布，工作流整体可能显示成功。**pages build and deployment** 只负责部署静态文件。首次分析成功并部署后，首页才会显示入口。
+
+这三项配置只在分析步骤通过环境变量注入，密钥随 HTTPS 请求的授权头发送。请求设置 `store: false`，禁用重定向。请确认服务商的数据保留政策和计费规则。读者打开页面不会调用模型。公开产物包括 `events.html` 和用于跨轮追踪的 `api/events.json`，其中包含榜单标题、原始链接、排名和生成的摘要。
 
 - **暂时调用失败**时，普通榜单和通知照常更新。已有事件页保留上次成功的结果并提示延迟。首次调用失败时不显示入口。
 - **关闭追踪**时，删除任一配置项并重新运行默认分支工作流。页面、入口和当前事件归档会被移除，历史提交仍保留。再次启用后从当轮开始。

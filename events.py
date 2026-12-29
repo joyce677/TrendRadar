@@ -130,14 +130,24 @@ def advance(previous, trends, url, key, model):
     return {"scans": scans, "events": events, "ignored": sorted(current.keys() - known.keys())}
 
 
+def _warn(message):
+    prefix = "::warning title=事件追踪::" if os.environ.get("GITHUB_ACTIONS") == "true" else ""
+    print(f"{prefix}事件追踪未更新，{message}")
+
+
 def update_events(trends, archive_path=Path("api/events.json")):
     """不把凭据、原始响应、请求异常或供应商错误正文写入日志和发布物。"""
-    base, key, model = (os.environ.get(name, "").strip()
-                        for name in ("EVENT_API_URL", "EVENT_API_KEY", "EVENT_MODEL_ID"))
-    if not (base and key and model):
+    names = ("EVENT_API_URL", "EVENT_API_KEY", "EVENT_MODEL_ID")
+    values = [os.environ.get(name, "").strip() for name in names]
+    missing = [name for name, value in zip(names, values) if not value]
+    if missing:
         archive_path.unlink(missing_ok=True)
-        print("事件追踪未启用，需同时配置接口地址、密钥和模型 ID。")
+        if len(missing) == len(names):
+            print("事件追踪未启用。")
+        else:
+            _warn("请在 Repository secrets 中补充 " + "、".join(missing) + "。")
         return None
+    base, key, model = values
     previous = None
     try:
         if key in base or key in model:
@@ -147,7 +157,11 @@ def update_events(trends, archive_path=Path("api/events.json")):
             if (isinstance(saved, dict) and saved.get("scans") and isinstance(saved.get("events"), list)
                     and isinstance(saved["scans"][-1].get("at"), str)):
                 previous = saved
-        url = responses_url(base)
+        try:
+            url = responses_url(base)
+        except ValueError:
+            _warn("请检查 EVENT_API_URL，需使用不带凭据、查询参数或片段的 HTTPS 地址。")
+            return previous
         # 失败时不能让本轮的排名或半份模型输出进入上次成功快照。
         state = advance(deepcopy(previous) if previous else {}, trends, url, key, model)
         payload = json.dumps(state, ensure_ascii=False, indent=2)
@@ -155,10 +169,16 @@ def update_events(trends, archive_path=Path("api/events.json")):
             raise ValueError
         encoded = payload.encode("utf-8")
     except requests.HTTPError as exc:
-        print(f"事件追踪未更新，模型服务返回 HTTP {exc.response.status_code}。")
+        _warn(f"模型服务返回 HTTP {exc.response.status_code}。")
+        return previous
+    except requests.Timeout:
+        _warn("模型服务请求超时。")
+        return previous
+    except requests.ConnectionError:
+        _warn("无法连接模型服务，请检查接口地址和 HTTPS 证书。")
         return previous
     except (requests.RequestException, ValueError, TypeError, KeyError, AttributeError, RecursionError):
-        print("事件追踪未更新，请检查接口配置、服务状态与 Responses 输出格式。")
+        _warn("请检查接口配置、服务状态与 Responses 输出格式。")
         return previous
     archive_path.write_bytes(encoded)
     print(f"事件追踪已更新，共 {len(state['events'])} 个事件。")

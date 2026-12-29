@@ -60,9 +60,9 @@ jobs:
       - name: Update optional event tracking
         if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         env:
-          EVENT_API_URL: ${{ vars.EVENT_API_URL }}
+          EVENT_API_URL: ${{ secrets.EVENT_API_URL }}
           EVENT_API_KEY: ${{ secrets.EVENT_API_KEY }}
-          EVENT_MODEL_ID: ${{ vars.EVENT_MODEL_ID }}
+          EVENT_MODEL_ID: ${{ secrets.EVENT_MODEL_ID }}
         run: python main.py --update-events
 
       - name: Publish reports
