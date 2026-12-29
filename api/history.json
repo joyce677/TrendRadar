@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:53:29.326293+08:00",
+  "generated_at": "2026-12-30T07:27:33.837769+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
   "legacy_keywords": [
@@ -42,6 +42,32 @@
       ]
     },
     {
+      "keyword_group": "美股",
+      "id": "美股",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 6,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 4,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
       "keyword_group": "anthropic claude",
       "id": "anthropic claude",
       "points": [
@@ -62,8 +88,8 @@
       ]
     },
     {
-      "keyword_group": "美股",
-      "id": "美股",
+      "keyword_group": "美债",
+      "id": "美债",
       "points": [
         {
           "date": "2026-12-28",
@@ -73,7 +99,7 @@
         },
         {
           "date": "2026-12-29",
-          "match_count": 6,
+          "match_count": 0,
           "complete": false,
           "failed_sources": [
             "weibo"
@@ -81,7 +107,7 @@
         },
         {
           "date": "2026-12-30",
-          "match_count": 2,
+          "match_count": 3,
           "complete": true,
           "failed_sources": []
         }
@@ -126,32 +152,6 @@
         {
           "date": "2026-12-29",
           "match_count": 5,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 1,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "美债",
-      "id": "美债",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 0,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 0,
           "complete": false,
           "failed_sources": [
             "weibo"
