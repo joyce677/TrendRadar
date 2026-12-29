@@ -210,6 +210,19 @@ class NotificationTests(unittest.TestCase):
         self.post.side_effect = [response(errcode=0), response(code=19024)]
         self.assertEqual(self.send(), {"wework": True, "feishu": False})
 
+    def test_notify_cli_fails_with_a_summary_instead_of_a_traceback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pending = Path(tmp) / "pending.json"
+            pending.write_text('{"api_data": {}, "report_type": "当日汇总", "mode": "daily"}', encoding="utf-8")
+            with (
+                patch.dict(main.CONFIG, ENABLE_CRAWLER=True),
+                patch.object(sys, "argv", ["main.py", "--notify-published", str(pending)]),
+                patch("main.send_to_webhooks", return_value={"feishu": False}) as send,
+                self.assertRaisesRegex(SystemExit, "本轮有通知未送达"),
+            ):
+                main.main()
+            send.assert_called_once_with(api_data={}, report_type="当日汇总", mode="daily", wait_for_pages=True)
+
     @patch("main.PushRecordManager")
     def test_notifications_off_silent_window_and_record_only_success(self, manager):
         main.CONFIG["ENABLE_NOTIFICATION"] = False

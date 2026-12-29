@@ -3193,7 +3193,7 @@ def main():
             notification = json.loads(args.notify_published.read_text(encoding="utf-8"))
             results = send_to_webhooks(**notification, wait_for_pages=True)
             if not all(results.values()):
-                raise RuntimeError("部分消息发送失败，请查看对应渠道的日志")
+                raise SystemExit("本轮有通知未送达，请查看上方对应渠道和批次的日志。")
 
         elif args.generate_json:
             print("仅生成静态API文件...")

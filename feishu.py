@@ -1,5 +1,6 @@
 """用同一份卡片 JSON 2.0 直发飞书群和应用机器人单聊。"""
 import json
+import re
 import time
 from pathlib import Path
 
@@ -16,17 +17,34 @@ BANNER = "img_v3_0218s_b53b6c9d-f494-4735-a10d-92ec5c8e501g"
 GROUP_LIMIT = 20_000
 PRIVATE_LIMIT = 30_000
 ROWS_PER_CARD = 10
+BODY_TEXT = "normal_v2"
+ERROR_HINTS = {
+    9499: "请求格式或大小不符合飞书要求",
+    11246: "创建消息内容失败",
+    19021: "Webhook 签名或时间戳校验未通过",
+    19022: "请求 IP 不在群机器人的白名单中",
+    19024: "卡片未包含群机器人配置的安全关键词",
+    200570: "卡片图片不可用，请检查图片 Key",
+    200621: "卡片 JSON 格式有误",
+    200861: "卡片使用了 JSON 2.0 不支持的组件",
+    230013: "收件人不在应用机器人的可用范围",
+    230099: "创建卡片内容失败",
+}
 
 
-def _markdown(content, size="normal", align="left"):
+class FeishuError(Exception):
+    """可安全写入日志的飞书错误。"""
+
+
+def _markdown(content, size=BODY_TEXT, align="left"):
     return {"tag": "markdown", "content": content, "text_size": size, "text_align": align}
 
 
-def _column(*elements, weight=1, width=None):
+def _column(*elements, weight=1, width=None, **style):
     sizing = {"width": width, "vertical_align": "top"} if width else {
         "width": "weighted", "weight": weight, "vertical_align": "center"
     }
-    return {"tag": "column", "vertical_spacing": "2px", "elements": list(elements), **sizing}
+    return {"tag": "column", "vertical_spacing": "2px", "elements": list(elements), **sizing, **style}
 
 
 def _columns(*columns, **style):
@@ -39,7 +57,8 @@ def _metric(label, value, accent=False):
     if accent:
         number = f"<font color='red'>{number}</font>"
     return _column(_markdown(number, "heading", "center"),
-                   _markdown(f"<font color='grey'>{label}</font>", "notation", "center"))
+                   _markdown(f"<font color='grey'>{label}</font>", "notation", "center"),
+                   padding="10px 0px")
 
 
 def _button(label, url, kind="default"):
@@ -85,8 +104,7 @@ def build_cards(data, groups, report_type, base_url, *, open_id="", events_enabl
     date = f"<text_tag color='red'>{report_type}</text_tag>  <font color='grey'>{stamp:%m 月 %d 日  %H:%M}</font>"
     stats = _columns(_metric("今日收录", data["total_titles_processed"]),
                      _metric("本次新增", f"+{data['total_new_titles']}", True),
-                     _metric("我的关注", len(entries)), background_style="grey",
-                     padding="10px 0px 10px 0px", corner_radius="8px")
+                     _metric("我的关注", len(entries)), background_style="grey")
     section = [_column(_markdown("**关注新闻**", "heading"))]
     if base and data.get("report_image_url"):
         section.append(_column(_markdown(_link("查看长图 ↗", data["report_image_url"]), "notation", "right")))
@@ -109,14 +127,15 @@ def build_cards(data, groups, report_type, base_url, *, open_id="", events_enabl
 
     def card(rows, page, total):
         label = f"第 {page} / {total} 批"
-        top = _columns(_column(_markdown(date, "notation"), weight=7),
-                       _column(_markdown(f"<font color='grey'>{label}</font>", "notation", "right"), weight=3))
+        top = _columns(_column(_markdown(date, "notation"), weight=5),
+                       _column(_markdown(f"<font color='grey'>{label}</font>", "notation", "right"), weight=2))
         banner = {"tag": "img", "img_key": BANNER, "scale_type": "fit_horizontal",
+                  "alt": {"tag": "plain_text", "content": "TrendRadar 热点速览"},
                   "corner_radius": "8px", "preview": False}
         return {
             "schema": "2.0",
             "config": {"update_multi": True, "summary": {"content": f"TrendRadar · {report_type} · {label}"},
-                       "style": {"text_size": {"normal": {"default": "normal", "pc": "normal", "mobile": "heading"}}}},
+                       "style": {"text_size": {BODY_TEXT: {"default": "normal", "pc": "normal", "mobile": "heading"}}}},
             "body": {"direction": "vertical", "vertical_spacing": "12px", "padding": "12px 12px 12px 12px",
                      "elements": [banner, top, *header, *rows, *footer]},
         }
@@ -147,17 +166,26 @@ def build_cards(data, groups, report_type, base_url, *, open_id="", events_enabl
 
 def _post(url, **options):
     response = requests.post(url, timeout=30, allow_redirects=False, **options)
-    if response.status_code != 200:
-        raise ValueError("飞书 HTTP 请求失败")
-    result = response.json()
+    status = response.status_code
+    try:
+        result = response.json()
+    except ValueError:
+        result = None
     if not isinstance(result, dict):
-        raise ValueError("飞书返回格式不正确")
-    code = result.get("code", result.get("StatusCode"))
-    if str(code) != "0":
-        if type(code) is int:
-            print(f"飞书接口返回错误码 {code}")
-        raise ValueError("飞书接口未确认成功")
-    return result
+        raise FeishuError(f"HTTP {status}，飞书未返回有效的 JSON 对象")
+    raw_code = result.get("code", result.get("StatusCode"))
+    code = int(raw_code) if re.fullmatch(r"[0-9]{1,8}", str(raw_code)) else None
+    if status == 200 and code == 0:
+        return result
+    detail = f"HTTP {status}，错误码 {code}" if code is not None else f"HTTP {status}，未提供有效错误码"
+    hint = ERROR_HINTS.get(code)
+    if code in (11246, 230099):
+        message = result.get("msg") or result.get("StatusMessage")
+        subcode = re.search(r"\bErrCode:\s*([0-9]{1,8})\b", message) if isinstance(message, str) else None
+        if subcode:
+            detail += f"，子错误码 {subcode[1]}"
+            hint = ERROR_HINTS.get(int(subcode[1]), hint)
+    raise FeishuError(f"{detail}，{hint}" if hint else detail)
 
 
 def _deliver(cards, config, proxies, *, private=False):
@@ -174,7 +202,7 @@ def _deliver(cards, config, proxies, *, private=False):
             })
             token = result.get("access_token")
             if not isinstance(token, str) or not token.strip():
-                raise ValueError("缺少访问令牌")
+                raise FeishuError("缺少访问令牌")
             headers["Authorization"] = "Bearer " + token
             url, open_id = MESSAGE_URL, config["FEISHU_OPEN_ID"]
         for i, card in enumerate(cards, 1):
@@ -184,9 +212,12 @@ def _deliver(cards, config, proxies, *, private=False):
             _post(url, proxies=proxies, headers=headers, data=_payload(card, open_id))
             print(f"{name}{stage}发送成功")
         return bool(cards)
-    except (requests.RequestException, ValueError) as exc:
-        # 异常和服务端原文可能包含请求地址、用户 ID 或凭据。
-        print(f"{name}{stage}失败 [{type(exc).__name__}]")
+    except FeishuError as exc:
+        print(f"{name}{stage}失败：{exc}")
+        return False
+    except requests.RequestException as exc:
+        # 网络异常可能包含请求地址或凭据。
+        print(f"{name}{stage}失败：网络请求未完成 [{type(exc).__name__}]")
         return False
 
 

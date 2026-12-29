@@ -89,7 +89,33 @@ class FeishuTests(unittest.TestCase):
         self.assertEqual(tokens, [{"grant_type": "client_credentials", "client_id": APP["FEISHU_APP_ID"],
                                    "client_secret": APP["FEISHU_APP_SECRET"], "scope": "im:message:send_as_bot"}])
         self.assertEqual(webhook, direct)
+        for card in direct:
+            self.assert_card_layout(card)
         return direct
+
+    def assert_card_layout(self, card):
+        # 参考飞书 JSON 2.0 的图片、分栏和富文本组件规范。
+        blocks = card["body"]["elements"]
+        image = blocks[0]
+        self.assertEqual(image["tag"], "img")
+        self.assertEqual(image["alt"]["tag"], "plain_text")
+        self.assertTrue(image["alt"]["content"])
+        for block in blocks:
+            if block["tag"] != "column_set":
+                continue
+            self.assertNotIn("padding", block)
+            self.assertNotIn("corner_radius", block)
+            for column in block["columns"]:
+                if column["width"] == "weighted":
+                    self.assertIn(column["weight"], range(1, 6))
+        sizes = card["config"]["style"]["text_size"]
+        self.assertNotIn("normal", sizes)
+        self.assertIn("normal_v2", sizes)
+        for block in blocks:
+            for column in block.get("columns", []):
+                for element in column["elements"]:
+                    if element["tag"] == "markdown":
+                        self.assertIn(element["text_size"], {"heading", "notation", *sizes})
 
     def test_same_card_in_both_chats_all_modes_and_each_source(self):
         data = snapshot()
@@ -173,6 +199,39 @@ class FeishuTests(unittest.TestCase):
         self.assertEqual(self.send(snapshot()), {"feishu": True})
         self.post.assert_called_once()
         self.assertEqual(self.post.call_args.args[0], WEBHOOK)
+
+    def test_only_configured_group_is_sent_and_logged(self):
+        main.CONFIG.update(dict.fromkeys(APP, ""))
+        with redirect_stdout(io.StringIO()) as log:
+            self.assertEqual(self.send(snapshot(23)), {"feishu": True})
+        self.assertEqual([call.args[0] for call in self.post.call_args_list], [WEBHOOK] * 3)
+        for call in self.post.call_args_list:
+            self.assert_card_layout(json.loads(call.kwargs["data"])["card"])
+        self.assertEqual(log.getvalue().splitlines(), [f"飞书群第 {i}/3 批发送成功" for i in range(1, 4)])
+
+    def test_card_rejection_logs_code_and_hint_without_response_text(self):
+        main.CONFIG.update(dict.fromkeys(APP, ""))
+        secret = " ".join([*APP.values(), TOKEN, WEBHOOK])
+        for reply, hint in [
+            (ok(code=11246, msg=secret), "错误码 11246，创建消息内容失败"),
+            (ok(code="11246", msg=f"ErrCode: 200570; ErrMsg: {secret}"),
+             "错误码 11246，子错误码 200570，卡片图片不可用"),
+            (ok(code=19024, msg=secret), "错误码 19024，卡片未包含群机器人配置的安全关键词"),
+            (Mock(status_code=400, json=Mock(return_value={"code": 230099,
+                   "msg": f"ErrCode: 200621; {secret}"})),
+             "HTTP 400，错误码 230099，子错误码 200621，卡片 JSON 格式有误"),
+        ]:
+            with self.subTest(hint=hint), redirect_stdout(io.StringIO()) as log:
+                self.post.reset_mock()
+                self.post.side_effect = [reply]
+                self.assertEqual(self.send(snapshot(23)), {"feishu": False})
+                self.post.assert_called_once()
+                output = log.getvalue()
+                self.assertIn("飞书群第 1/3 批失败", output)
+                self.assertIn(hint, output)
+                self.assertNotIn("发送成功", output)
+                for private in [*APP.values(), TOKEN, WEBHOOK]:
+                    self.assertNotIn(private, output)
 
     def test_channel_failures_are_isolated_and_redacted(self):
         secret = " ".join([*APP.values(), TOKEN, WEBHOOK])

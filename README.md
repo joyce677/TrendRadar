@@ -206,10 +206,12 @@ GitHub Actions 使用本轮抓取的结构化新闻生成飞书卡片 JSON 2.0�
 
 前往 [GitHub Releases](https://github.com/joyce677/TrendRadar/releases) 查看各版本说明和对应源码。发布新版时，在这里按下方标题格式写好更新内容，与根目录的 `version` 文件一起提交到 `main`。工作流会为对应提交创建版本标签和 Release。定时抓取新闻不会触发发版。
 
-### 2026/12/30 · v2.4.1 · 修复定时抓取在测试阶段偶发中断的问题
+### 2026/12/30 · v2.4.1 · 修复飞书卡片发送和定时抓取测试
 
 - 修复事件追踪页加载较慢时，浏览器测试过早读取空标题，导致 GitHub Actions 跳过本轮抓取、网页更新和消息推送的问题。
 - 测试会等待标题和时间线渲染完成，仍会逐字检查标题并验证特殊字符转义。已有部署无需修改模型或通知配置。
+- 修正飞书卡片的分栏权重和图片组件参数，保留原版式及全量分卡。飞书拒收时会记录对应渠道、批次和错误码，网页发布结果仍然保留。
+- Actions 的离线测试通过时会收起模拟发送日志。实际发送记录集中在通知步骤，仅针对已配置的渠道。
 
 ### 2026/12/30 · v2.4.0 · 飞书卡片直发与 AI 事件追踪
 
@@ -407,7 +409,7 @@ frequency_words.txt 文件增加了一个【必须词】功能，使用 + 号
    | 私聊 | `FEISHU_APP_SECRET` | 同一应用的 App Secret。 |
    | 私聊 | `FEISHU_OPEN_ID` | 收件人在该应用下的 Open ID，通常以 `ou_` 开头。 |
 
-   **只发群聊**时，添加群自定义机器人并填写第一项即可。群机器人只能发到所在群。使用自定义关键词校验时可设置 `TrendRadar`。当前不支持额外的 Webhook 签名校验。
+   **只发群聊**时，添加群自定义机器人并填写第一项即可。群机器人只能发到所在群。若启用了关键词校验，请使用每批消息都包含的关键词，例如「关注新闻」。当前不支持额外的 Webhook 签名校验。
 
    **启用私聊**时，完成以下设置。
 
@@ -415,7 +417,7 @@ frequency_words.txt 文件增加了一个【必须词】功能，使用 + 号
    2. 在「凭证与基础信息」查看 App ID 和 App Secret。按[获取 Open ID 的说明](https://open.feishu.cn/document/uAjLw4CM/ugTN1YjL4UTN24CO1UjN/trouble-shooting/how-to-obtain-openid)在 API 调试台选择同一个应用和收件人，取得对应的 Open ID。不同应用下的 Open ID 不能混用。
    3. 将私聊三项保存到 Repository secrets。保留群 Webhook 即可同时发群聊和私聊。只需私聊时可不配置 Webhook。
 
-   **排查发送结果**时，查看 **Hot News Crawler → Send notifications from published reports** 的「飞书群」和「飞书私聊」记录。私聊配置不全时会提示缺少的变量名。某一路发送失败时，另一路仍会尝试发送。工作流最终会报告失败的通知。
+   **排查发送结果**时，查看 **Hot News Crawler → Send notifications from published reports** 的「飞书群」和「飞书私聊」记录。离线测试会模拟各渠道和收发故障，测试通过时只显示测试结果。私聊配置不全时会提示缺少的变量名。某一路发送失败时，另一路仍会尝试发送。失败的通知会保留错误状态，已发布的网页仍可访问。
 
    只有通知步骤能读取上述配置。应用机器人每轮获取一次[短期访问令牌](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/authentication-management/access-token/tenant_access_token)，用于调用[发送消息接口](https://open.feishu.cn/document/server-docs/im-v1/message/create)。无需配置回调服务器。请勿把凭据或收件人 ID 写入公开仓库。
 

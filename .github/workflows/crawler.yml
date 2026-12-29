@@ -33,8 +33,8 @@ jobs:
           pip install -r requirements.txt
           playwright install --with-deps
 
-      - name: Run offline tests
-        run: python -m unittest discover -s tests -v
+      - name: Run offline tests without sending notifications
+        run: python -m unittest discover -s tests -v --buffer
 
       - name: Verify required files
         run: |
@@ -91,7 +91,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DINGTALK_WEBHOOK_URL: ${{ secrets.DINGTALK_WEBHOOK_URL }}
           WEWORK_WEBHOOK_URL: ${{ secrets.WEWORK_WEBHOOK_URL }}
-        run: python main.py --notify-published "$RUNNER_TEMP/report.json"
+        run: python -u main.py --notify-published "$RUNNER_TEMP/report.json"
 
       - name: Save daily notification record
         if: always() && steps.notify.outcome != 'skipped'
