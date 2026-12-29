@@ -72,13 +72,19 @@ class EventTests(unittest.TestCase):
         self.api.write_text(json.dumps(data))
         main.publish_events()
 
-    def test_workflow_scopes_all_three_secrets_to_single_step(self):
+    def test_workflow_isolates_event_failures_and_secrets(self):
         steps = yaml.safe_load((ROOT / ".github/workflows/crawler.yml").read_text())["jobs"]["crawl"]["steps"]
         update, = [step for step in steps if any(name in str(step) for name in CONFIG)]
         self.assertEqual(update["env"], {name: "${{ secrets." + name + " }}" for name in CONFIG})
         self.assertEqual(update["run"], "python main.py --update-events")
         self.assertIn("default_branch", update["if"])
-        self.assertIn("events.html", steps[steps.index(update) + 1]["run"])
+        self.assertEqual([step for step in steps if step.get("continue-on-error")], [update])
+        self.assertEqual(update["timeout-minutes"], 3)
+        publish, notify, *_ = steps[steps.index(update) + 1:]
+        self.assertIn("events.html", publish["run"])
+        self.assertIn("--notify-published", notify["run"])
+        self.assertNotIn("if", publish)
+        self.assertNotIn("if", notify)
 
     def test_actions_warns_only_for_incomplete_configuration_without_values(self):
         with patch.dict(os.environ, GITHUB_ACTIONS="true", EVENT_API_URL="", EVENT_MODEL_ID=" "):
@@ -199,16 +205,26 @@ class EventTests(unittest.TestCase):
     def test_outage_keeps_only_last_successful_snapshot(self):
         self.publish(self.first)
         old = ARCHIVE.read_bytes()
-        data = snapshot("29T13:30",item("京沪高铁可直达",rank=9),item("新报道"))
-        self.post.side_effect = requests.Timeout(CONFIG["EVENT_API_KEY"])
-        with patch.dict(os.environ, GITHUB_ACTIONS="true"), redirect_stdout(io.StringIO()) as logs:
-            self.publish(data)
-        self.assertIn("::warning title=事件追踪::事件追踪未更新，模型服务请求超时", logs.getvalue())
-        self.assertEqual(old,ARCHIVE.read_bytes())
-        self.assertIn('"stale": true',self.page.read_text())
-        self.assertNotIn("新报道",self.page.read_text())
-        self.assertIn("新报道",self.home.read_text())
-        self.assertNotIn(CONFIG["EVENT_API_KEY"],logs.getvalue()+self.page.read_text()+self.home.read_text())
+        data = snapshot("29T13:30", item("京沪高铁可直达", rank=9), item("新报道"))
+        key = CONFIG["EVENT_API_KEY"]
+        for failure, warning in [
+            (requests.Timeout(key), "模型服务请求超时"),
+            (requests.ConnectionError(key), "无法连接模型服务"),
+            (Mock(status_code=429, text=key), "模型服务返回 HTTP 429"),
+            (Mock(status_code=503, text=key), "模型服务返回 HTTP 503"),
+            (Mock(status_code=200, json=Mock(side_effect=ValueError(key))), "请检查接口配置"),
+        ]:
+            with self.subTest(warning=warning), patch.dict(os.environ, GITHUB_ACTIONS="true"):
+                self.post.side_effect = [failure]
+                with redirect_stdout(io.StringIO()) as logs:
+                    self.publish(data)
+                self.assertIn("::warning title=事件追踪::事件追踪未更新，" + warning, logs.getvalue())
+                self.assertEqual(old, ARCHIVE.read_bytes())
+                self.assertIn('"stale": true', self.page.read_text())
+                self.assertNotIn("新报道", self.page.read_text())
+                self.assertIn("新报道", self.home.read_text())
+                self.assertIn('href="events.html"', self.home.read_text())
+                self.assertNotIn(key, logs.getvalue() + self.page.read_text() + self.home.read_text())
 
     def test_browser_views_and_escaping(self):
         shutil.copytree(ROOT / "templates", "templates")

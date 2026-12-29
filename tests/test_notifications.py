@@ -170,7 +170,7 @@ class NotificationTests(unittest.TestCase):
         self.assertIn("#following", body)
         self.assertNotIn("img/news.jpg", body)
 
-    def test_actions_prepare_publish_notify_only_crawls_once(self):
+    def test_actions_crawls_once_and_notifies_despite_model_outage(self):
         stamp = datetime.fromisoformat("2026-12-29T08:54:08+08:00")
         main.CONFIG.update(ENABLE_CRAWLER=True, REPORT_MODE="daily", PLATFORMS=[{"id": "a"}, {"id": "b"}])
         previous = "a | 甲\n3. AI 旧报道\n\nb | 乙\n2. 其他新闻\n"
@@ -199,6 +199,18 @@ class NotificationTests(unittest.TestCase):
                 self.assertNotIn(main.CONFIG["WEWORK_WEBHOOK_URL"], pending)
                 data = json.loads(Path("api/trends.json").read_text(encoding="utf-8"))
                 self.assertEqual(data["total_new_titles"], 1)
+                with (
+                    patch.dict(os.environ, EVENT_API_URL="https://example.org/v1",
+                               EVENT_API_KEY="test-only", EVENT_MODEL_ID="test-model"),
+                    patch("events.requests.Session.post", return_value=Mock(status_code=503)) as model,
+                    patch("events._warn") as warn,
+                    patch.object(sys, "argv", ["main.py", "--update-events"]),
+                ):
+                    main.main()
+                model.assert_called_once()
+                warn.assert_called_once_with("模型服务返回 HTTP 503。")
+                self.assertIn("AI 新报道", Path("index.html").read_text(encoding="utf-8"))
+                self.assertEqual(pending, Path("pending.json").read_text(encoding="utf-8"))
                 with patch.object(sys, "argv", ["main.py", "--notify-published", "pending.json"]):
                     main.main()
                 crawl.assert_called_once()
