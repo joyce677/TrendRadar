@@ -1,0 +1,243 @@
+import io
+import json
+import os
+import shutil
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+import requests
+import yaml
+from playwright.sync_api import sync_playwright
+
+import events
+import main
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = {
+    "EVENT_API_KEY": "test-only-private-value",
+    "EVENT_API_URL": "https://relay.example/v1/",
+    "EVENT_MODEL_ID": "test-model",
+}
+ARCHIVE = Path("api/events.json")
+
+
+def item(title, source="甲", rank=1, url="https://example.org/a?a=1&amp;b=2"):
+    return dict(source=source, title=title, current_rank=rank, url=url, ranks=[rank])
+
+
+def snapshot(at, *rows):
+    return {"generated_at": "2026-12-" + at + ":00+08:00", "failed_sources": [],
+            "keyword_groups": ["交通"], "total_new_titles": 0, "total_titles_processed": len(rows),
+            "trends": [{"keyword_group": "交通", "match_count": 1, "titles": list(rows[:1])}],
+            "other_titles": list(rows[1:])}
+
+
+def group(numbers, event_id="", title="京沪高铁一站直达", label="新车次公布", brief="京沪高铁开通一站直达车次"):
+    return dict(id=event_id, title=title, label=label, brief=brief, articles=numbers)
+
+
+def response(*groups):
+    result = {"status": "completed", "output": [
+        {"type": "reasoning"}, {"type": "message", "content": [
+            {"type": "output_text", "text": json.dumps({"events": groups}, ensure_ascii=False)}
+        ]},
+    ]}
+    return Mock(status_code=200, json=Mock(return_value=result))
+
+
+class EventTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        Path("api").mkdir()
+        Path("api/history.json").write_text('{"series":[]}')
+        self.api = Path("api/trends.json")
+        self.page = Path("events.html")
+        self.home = Path("index.html")
+        self.first = snapshot("28T23:15", item("京沪高铁可直达"), item("车次开通", "乙", 4),
+                              item("旧闻", rank=None), item("无关标题", "丙"))
+        env = patch.dict(os.environ, CONFIG)
+        env.start()
+        self.addCleanup(env.stop)
+        post = patch("events.requests.Session.post", return_value=response(group([1, 2])))
+        self.post = post.start()
+        self.addCleanup(post.stop)
+
+    def publish(self, data):
+        self.api.write_text(json.dumps(data))
+        main.publish_events()
+
+    def test_workflow_scopes_key_to_single_step(self):
+        steps = yaml.safe_load((ROOT / ".github/workflows/crawler.yml").read_text())["jobs"]["crawl"]["steps"]
+        update, = [step for step in steps if "EVENT_API_KEY" in str(step)]
+        self.assertEqual(update["env"]["EVENT_API_KEY"], "${{ secrets.EVENT_API_KEY }}")
+        self.assertEqual(update["env"]["EVENT_MODEL_ID"], "${{ vars.EVENT_MODEL_ID }}")
+        self.assertEqual(update["env"]["EVENT_API_URL"], "${{ vars.EVENT_API_URL }}")
+        self.assertEqual(update["run"], "python main.py --update-events")
+        self.assertIn("default_branch", update["if"])
+        self.assertIn("events.html", steps[steps.index(update) + 1]["run"])
+
+    def test_disable_and_delete_stale_page_when_one_field_missing(self):
+        for key in CONFIG:
+            with self.subTest(key=key), patch.dict(os.environ, {key: "  "}):
+                ARCHIVE.write_text("old")
+                self.page.write_text("old")
+                self.publish(self.first)
+                self.assertFalse(ARCHIVE.exists())
+                self.assertFalse(self.page.exists())
+                self.assertNotIn('href="events.html"', self.home.read_text())
+                self.assertEqual(self.home.read_text(), main.render_dashboard_html(self.first, {"series":[]}))
+        self.post.assert_not_called()
+
+    def test_responses_request_and_public_artifacts(self):
+        self.post.return_value = response({**group([2, 1]), "url":"https://never.example/", "debug":CONFIG["EVENT_API_KEY"]})
+        with redirect_stdout(io.StringIO()) as logs:
+            self.publish(self.first)
+        self.post.assert_called_once()
+        args, opts = self.post.call_args
+        self.assertEqual(args, ("https://relay.example/v1/responses",))
+        self.assertFalse(opts["allow_redirects"])
+        self.assertEqual(opts["headers"], {"Authorization": "Bearer " + CONFIG["EVENT_API_KEY"]})
+        body = opts["json"]
+        self.assertFalse(body["stream"])
+        self.assertFalse(body["store"])
+        self.assertEqual(body["model"], CONFIG["EVENT_MODEL_ID"])
+        self.assertNotIn("messages", body)
+        inputs = json.loads(body["input"])
+        self.assertEqual([h["title"] for h in inputs["headlines"]], ["京沪高铁可直达", "车次开通", "无关标题"])
+        self.assertNotIn("https://", body["input"])
+        self.assertNotIn(CONFIG["EVENT_API_KEY"], str(body))
+        self.assertIn('href="events.html"', self.home.read_text())
+        public = self.page.read_text() + self.home.read_text() + ARCHIVE.read_text() + logs.getvalue()
+        for private in [*CONFIG.values(), "never.example", "Authorization", "预编摘要", "自动摘录", "匹配规则"]:
+            self.assertNotIn(private, public)
+        reports = json.loads(ARCHIVE.read_text())["events"][0]["steps"][0]["reports"]
+        self.assertEqual([r["source"] for r in reports], ["乙", "甲"])
+        self.assertEqual(reports[0]["url"], "https://example.org/a?a=1&b=2")
+
+    def test_cross_day_ranks_stable_id_idempotence_and_expiry(self):
+        first = events.update_events(self.first)
+        event_id = first["events"][0]["id"]
+        events.update_events(self.first)
+        same = snapshot("29T00:10", item("车次开通", "乙", 2), item("无关标题", "丙"))
+        second = events.update_events(same)
+        self.post.assert_called_once()
+        self.assertEqual(len(second["scans"]),2)
+        self.assertEqual(list(second["events"][0]["steps"][0]["reports"][1]["ranks"].values()), [4,2])
+        self.post.return_value = response(group([1],event_id, label="行程公布", brief="一站直达仅需四小时"))
+        third = events.update_events(snapshot("29T01:10", item("京沪高铁可直达"), item("行程四小时", "丙")))
+        payload = json.loads(self.post.call_args.kwargs["json"]["input"])
+        self.assertEqual(payload["existing"][0]["id"],event_id)
+        self.assertEqual(payload["headlines"], [{"number": 1, "source": "丙", "title": "行程四小时"}])
+        self.assertEqual(len(third["events"]),1)
+        self.assertEqual(len(third["events"][0]["steps"]),2)
+        self.assertEqual(third["events"][0]["id"],event_id)
+        later = snapshot("31T01:10")
+        later["generated_at"] = "2027-01-04T07:00:00+08:00"
+        recent = events.update_events(later)
+        self.assertEqual(len(recent["events"][0]["steps"]),1)
+        self.assertEqual(recent["events"][0]["steps"][0]["label"],"行程公布")
+        later["generated_at"] = "2027-01-05T07:00:00+08:00"
+        self.assertFalse(events.update_events(later)["events"])
+
+    def test_endpoint_validation(self):
+        for url in ["https://test.example","https://test.example/v1/", "https://test.example/v1/responses/"]:
+            self.assertEqual(events.responses_url(url), "https://test.example/v1/responses")
+        for unsafe in ["http://host", "https://u:p@host/v1", "https://host/v1?key=abc",
+                       "https://host/v1#abc", "https://a\\@host", "https://", "https://bad\nhost"]:
+            with self.subTest(url=unsafe), patch.dict(os.environ, EVENT_API_URL=unsafe):
+                self.assertIsNone(events.update_events(self.first))
+        self.post.assert_not_called()
+
+    def test_key_cannot_be_placed_in_path_or_model(self):
+        for name in ("EVENT_API_URL", "EVENT_MODEL_ID"):
+            with patch.dict(os.environ, {name: CONFIG[name] + CONFIG["EVENT_API_KEY"]}):
+                self.assertIsNone(events.update_events(self.first))
+        self.post.assert_not_called()
+
+    def test_valid_empty_result_has_no_manual_events(self):
+        self.post.return_value = response()
+        self.publish(self.first)
+        self.assertEqual(json.loads(ARCHIVE.read_text())["events"], [])
+        self.assertIn('href="events.html"', self.home.read_text())
+        self.assertNotIn("京沪高铁", self.page.read_text())
+        self.assertNotIn("匹配规则", self.page.read_text())
+
+    def test_invalid_response_and_failed_first_call_never_publish(self):
+        key=CONFIG["EVENT_API_KEY"]
+        for bad in [response(group([999])), response(group([0])), response(group([True])),
+                    response(group([1]),group([1])), response(group([1], "unknown")),
+                    response(group([1], brief=key)), response(group([1], title=key)),
+                    response(group([1], label=key)), response(group([1], brief="\ud800")),
+                    Mock(status_code=307), Mock(status_code=401),
+                    Mock(status_code=200, json=Mock(return_value={"output":[],"error":key})),
+                    Mock(status_code=200, json=Mock(return_value={"status":"incomplete"})),
+                    Mock(status_code=200, json=Mock(return_value={"output":[{"type":"message","content":[{"type":"refusal"}]}]}))]:
+            self.post.return_value = bad
+            with redirect_stdout(io.StringIO()) as logs:
+                self.publish(self.first)
+            self.assertNotIn(key, logs.getvalue())
+            self.assertFalse(ARCHIVE.exists())
+            self.assertFalse(self.page.exists())
+            self.assertNotIn('href="events.html"', self.home.read_text())
+
+    def test_outage_keeps_only_last_successful_snapshot(self):
+        self.publish(self.first)
+        old = ARCHIVE.read_bytes()
+        data = snapshot("29T13:30",item("京沪高铁可直达",rank=9),item("新报道"))
+        self.post.side_effect = requests.Timeout(CONFIG["EVENT_API_KEY"])
+        with redirect_stdout(io.StringIO()) as logs:
+            self.publish(data)
+        self.assertEqual(old,ARCHIVE.read_bytes())
+        self.assertIn('"stale": true',self.page.read_text())
+        self.assertNotIn("新报道",self.page.read_text())
+        self.assertIn("新报道",self.home.read_text())
+        self.assertNotIn(CONFIG["EVENT_API_KEY"],logs.getvalue()+self.page.read_text()+self.home.read_text())
+
+    def test_browser_views_and_escaping(self):
+        shutil.copytree(ROOT / "templates", "templates")
+        text = '</script><img src=x onerror="window.bad=true">'
+        self.post.return_value = response(group([1,2], title=text, label=text, brief=text))
+        self.first["trends"][0]["titles"][0]["url"] = "javascript:alert(1)"
+        self.publish(self.first)
+        eid = json.loads(ARCHIVE.read_text())["events"][0]["id"]
+        self.post.return_value = response(group([1], eid, label="行程公布",brief="四小时直达"))
+        self.publish(snapshot("29T00:10",item("京沪高铁可直达"),item("行程四小时", "乙")))
+        errors = []
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            p = browser.new_page(offline=True)
+            p.set_default_timeout(3000)
+            p.on("pageerror",lambda err:errors.append(str(err)))
+            p.on("request",lambda r:errors.append(r.url) if r.url.startswith("http") else None)
+            p.goto(self.home.resolve().as_uri())
+            p.locator(".event-link").click()
+            self.assertEqual(p.locator("#title").text_content(),text)
+            self.assertEqual(p.locator(".moment").count(),2)
+            p.locator("#basis").click()
+            self.assertIn("行程四小时",p.locator("#dialog-body").inner_text())
+            p.keyboard.press("Escape")
+            p.locator("#reports").click()
+            self.assertEqual(p.locator("#content .report").count(),3)
+            self.assertEqual(p.locator("#content a").count(),2)
+            p.locator("#save").click()
+            p.reload()
+            self.assertEqual(p.locator("#save").get_attribute("aria-pressed"),"true")
+            p.locator("#time").select_option("0")
+            self.assertEqual(p.locator("#brief").text_content(),text)
+            self.assertNotIn("四小时",p.locator(".story").inner_text())
+            self.assertFalse(p.evaluate("Boolean(window.bad)"))
+            p.set_viewport_size({"width":390,"height":844})
+            p.locator("#browse").click()
+            p.locator(".event").click()
+            p.locator("#stats-toggle").click()
+            p.locator("[data-scan='0']").click()
+            self.assertEqual(p.locator("#content .report").count(),2)
+            self.assertEqual(p.evaluate("document.documentElement.scrollWidth"),390)
+            self.assertFalse(errors)
+            browser.close()

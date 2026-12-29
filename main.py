@@ -3028,16 +3028,17 @@ def update_history_data(
     }
 
 
-def render_dashboard_html(api_data: Dict, history_data: Dict) -> str:
-    """生成 GitHub Pages 使用的静态热点浏览页。"""
-    def embed_json(data: Dict) -> str:
-        return (
-            json.dumps(data, ensure_ascii=False)
-            .replace("<", "\\u003c")
-            .replace(">", "\\u003e")
-            .replace("&", "\\u0026")
-        )
+def embed_json(data: Dict) -> str:
+    return (
+        json.dumps(data, ensure_ascii=False)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
 
+
+def render_dashboard_html(api_data: Dict, history_data: Dict, *, events_enabled=False) -> str:
+    """生成 GitHub Pages 使用的静态热点浏览页。"""
     trends_json = embed_json(api_data)
     history_json = embed_json(history_data)
 
@@ -3045,15 +3046,39 @@ def render_dashboard_html(api_data: Dict, history_data: Dict) -> str:
     template = (folder / "dashboard.html").read_text(encoding="utf-8")
 
     replacements = {
+        "EVENT_LINK": '<a class="event-link" href="events.html">事件追踪 ↗</a>' if events_enabled else "",
         "TRENDS_DATA": trends_json,
         "HISTORY_DATA": history_json,
         "DASHBOARD_SCRIPT": (folder / "dashboard.js").read_text(encoding="utf-8"),
     }
     return re.sub(
-        r"__(TRENDS_DATA|HISTORY_DATA|DASHBOARD_SCRIPT)__",
+        r"__(EVENT_LINK|TRENDS_DATA|HISTORY_DATA|DASHBOARD_SCRIPT)__",
         lambda match: replacements[match.group(1)],
         template,
     ).rstrip("\n") + "\n"
+
+
+def publish_events():
+    """只读已生成的榜单，在独立进程中更新事件页和首页入口。"""
+    from events import update_events
+
+    trends = json.loads(Path("api/trends.json").read_text(encoding="utf-8"))
+    history = json.loads(Path("api/history.json").read_text(encoding="utf-8"))
+    state = update_events(trends)
+    page = Path("events.html")
+    if state:
+        folder = Path(__file__).resolve().parent / "templates"
+        template = (folder / "events.html").read_text(encoding="utf-8")
+        data = {
+            "scans": state["scans"], "events": state["events"],
+            "stale": state["scans"][-1]["at"] != trends["generated_at"],
+            "platforms": {p["id"]: p.get("name", p["id"]) for p in CONFIG["PLATFORMS"]},
+        }
+        page.write_text(template.replace("__EVENT_DATA__", embed_json(data)), encoding="utf-8")
+    else:
+        page.unlink(missing_ok=True)
+    dashboard = render_dashboard_html(trends, history, events_enabled=bool(state))
+    Path("index.html").write_text(dashboard, encoding="utf-8")
 
 
 def generate_static_api_files(
@@ -3169,6 +3194,7 @@ def main():
     )
     parser.add_argument("--prepare-notifications", type=Path, help="生成报告并暂存推送内容，等待站点发布")
     parser.add_argument("--notify-published", type=Path, help="读取本轮报告并推送，不再抓取")
+    parser.add_argument("--update-events", action="store_true", help="使用已生成的榜单更新可选 AI 事件追踪")
     args = parser.parse_args()
 
     try:
@@ -3179,6 +3205,9 @@ def main():
                 return
             print("以API服务器模式启动...")
             app.run(host='0.0.0.0', port=5001, debug=False)
+
+        elif args.update_events:
+            publish_events()
 
         elif args.notify_published:
             if not CONFIG["ENABLE_CRAWLER"]:

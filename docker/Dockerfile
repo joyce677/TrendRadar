@@ -21,8 +21,8 @@ RUN apt-get update && \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY main.py radar.py notifications.py .
-COPY templates/dashboard.html templates/dashboard.js ./templates/
+COPY main.py radar.py notifications.py events.py .
+COPY templates/ ./templates/
 COPY docker/manage.py .
 
 # 复制 entrypoint.sh 并强制转换为 LF 格式

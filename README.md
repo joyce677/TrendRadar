@@ -40,6 +40,26 @@
 
 网页上的「自选」只影响当前浏览器。要增加监控词或调整推送规则，请编辑 [config/frequency_words.txt](config/frequency_words.txt)。
 
+### AI 事件追踪（可选）
+
+默认仅显示原有三个榜单。启用后，首页右上角会出现「事件追踪」。打开后可以回看最近 7 天的采集快照，展开时间线核对原始报道，按平台筛选或给事件加星。星标只保存在当前浏览器。事件分组和进展摘要基于新闻标题，可能遗漏或误判，请通过「查看依据」核对原始来源。
+
+在仓库的 **Settings → Secrets and variables → Actions** 分别添加以下三项。请使用你信任且支持 [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) 的服务。
+
+| 位置 | 名称 | 填写内容 |
+| --- | --- | --- |
+| Variables → New repository variable | `EVENT_API_URL` | HTTPS 接口基础地址，例如 `https://api.openai.com/v1`。也可直接填完整的 `https://api.openai.com/v1/responses`。 |
+| Variables → New repository variable | `EVENT_MODEL_ID` | 服务商提供的、支持非流式 Responses 请求的模型 ID。 |
+| Secrets → New repository secret | `EVENT_API_KEY` | API 密钥原值，省略 `Bearer` 前缀。仅放入 Secret，避免写入 Variables、网址、代码、配置文件和命令行。 |
+
+在默认分支运行 **Actions → Hot News Crawler → Run workflow**。工作流在抓取和截图完成后单独运行事件分析。第一次分析当前在榜标题，后续把待分组的标题、平台名和最近更新的最多 48 个事件的名称、编号与摘要交给模型。每轮至多请求一次，最多更新 12 个事件。同一平台的同一标题再次上榜时，只记录排名变化。时间表示收录时间，跨平台分开计数。
+
+密钥只在分析步骤通过环境变量注入，随 HTTPS 请求的授权头发送。请求设置 `store: false`，禁用重定向。请确认服务商的数据保留政策和计费规则。读者打开页面不会调用模型。公开产物包括 `events.html` 和用于跨轮追踪的 `api/events.json`，其中包含榜单标题、原始链接、排名和生成的摘要。
+
+- **暂时调用失败**时，普通榜单和通知照常更新。已有事件页保留上次成功的结果并提示延迟。首次调用失败时不显示入口。
+- **关闭追踪**时，删除任一配置项并重新运行默认分支工作流。页面、入口和当前事件归档会被移除，历史提交仍保留。再次启用后从当轮开始。
+- **本地运行**时，生成普通榜单后，在已安全注入这三个环境变量的进程里运行 `python main.py --update-events`。这一步读取已有的 `api/trends.json` 和 `api/history.json`，不会重新抓取或推送。普通抓取和浏览器请求都不会主动调用模型。
+
 本项目基于 [sansan0/TrendRadar](https://github.com/sansan0/TrendRadar) 扩展。欢迎通过 [Issues](https://github.com/joyce677/TrendRadar/issues) 反馈问题。
 
 <details>
@@ -328,7 +348,7 @@ frequency_words.txt 文件增加了一个【必须词】功能，使用 + 号
 
    - 点击本页面右上角的"Fork"按钮
 
-2. **设置 GitHub Secrets（只看网页可跳过）**：
+2. **设置通知渠道的 GitHub Secrets（只看网页可跳过）**：
 
    在你 Fork 后的仓库中，进入 `Settings` > `Secrets and variables` > `Actions` > `New repository secret`，然后根据需要配置以下任一或多个通知平台：
 

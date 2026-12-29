@@ -7,9 +7,6 @@ if [ ! -f "/app/config/config.yaml" ] || [ ! -f "/app/config/frequency_words.txt
     exit 1
 fi
 
-# 保存环境变量
-env >> /etc/environment
-
 case "${RUN_MODE:-cron}" in
 "once")
     echo "🔄 单次执行"

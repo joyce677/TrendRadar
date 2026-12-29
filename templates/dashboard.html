@@ -29,6 +29,12 @@
     .brand-divider { width: 1px; height: 21px; margin: 0 5px 0 9px; background: #d9d9d5; }
     .brand-caption { color: #777773; font-size: 12px; letter-spacing: 2px; }
     .header-meta { display: flex; align-items: center; gap: 23px; color: #7e7e79; font-size: 12px; }
+    .event-link { padding: 8px 12px; border-radius: 8px; color: var(--red); background: var(--red-soft); font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .event-link:hover { background: #fbe0de; }
+    @media (max-width: 620px) {
+      .header-meta:has(.event-link) .live-label { display: none; }
+      .event-link { font-size: 13px; padding: 7px 10px; }
+    }
     .live-label { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
     .live-label::before { content: ""; width: 6px; height: 6px; background: var(--red); border-radius: 50%; box-shadow: 0 0 0 4px #df20290b; }
     .hero { position: relative; overflow: hidden; min-height: 216px; padding: 32px 0; isolation: isolate; }
@@ -381,7 +387,7 @@
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-caption">热点新闻聚合</span>
       </a>
-      <div class="header-meta"><span id="header-date"></span><span class="live-label">每小时更新</span></div>
+      <div class="header-meta">__EVENT_LINK__<span id="header-date"></span><span class="live-label">每小时更新</span></div>
     </div>
   </header>
 

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8f6">
+<title>事件追踪 · TrendRadar</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'">
+<link rel="stylesheet" href="templates/events.css">
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7.3M3 5v6h6m3-4v5l3 2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m-.1-9h.2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.95 6.05 6.65 1-4.8 4.65 1.15 6.6L12 17.65 6.05 20.8l1.15-6.6-4.8-4.65 6.65-1Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v17h18M6.5 14l4.5-5 4 3 6-7"/></symbol>
+  <symbol id="i-summary" viewBox="0 0 24 24"><path d="M18 17v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7M8 9h3m-3 4h5m-5 4h5m5-14c.6 3.8 1 4.4 4.5 5-3.5.6-3.9 1.2-4.5 5-.6-3.8-1-4.4-4.5-5 3.5-.6 3.9-1.2 4.5-5Z"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 3v18m-4-4 4 4 4-4m6 4V3m-4 4 4-4 4 4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.2M3 12h.2M3 19h.2M8 5h13M8 12h13M8 19h13"/></symbol>
+</svg>
+<header class="topbar">
+  <div class="shell bar">
+    <a class="brand" href="index.html" aria-label="TrendRadar 返回新闻榜">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="currentColor"/>
+        <g stroke="white" stroke-width="2.5" transform="rotate(-28 20 20)">
+          <ellipse cx="20" cy="10" rx="13.8" ry="4.8"/>
+          <path d="M2.5 16c4 11 31 11 35 0M3.5 24c6 10 27 10 33 0M10 33c5 3.8 15 3.8 20 0"/>
+        </g>
+      </svg>
+      <span>Trend<em>Radar</em></span><small>返回新闻榜</small>
+    </a>
+    <div class="actions">
+      <label class="snapshot">
+        <svg class="ico"><use href="#i-clock"/></svg>
+        <span class="long">回看快照</span><b id="date"></b>
+        <svg class="ico down"><use href="#i-chevron"/></svg>
+        <select id="time" aria-label="回看快照，切换北京时间"></select>
+      </label>
+      <button id="explain" aria-label="数据说明"><svg class="ico"><use href="#i-info"/></svg><span class="long">数据说明</span></button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <img class="mountains" alt="" src="templates/event-landscape.webp">
+    <div class="eyebrow">EVENT TRACKER</div>
+    <h1>事件追踪<span></span></h1>
+    <p id="subtitle"></p>
+  </section>
+  <p id="stale" class="alert" hidden></p>
+  <p id="no-events" class="empty" hidden>截至这轮采集，暂未识别出可追踪的事件。<a href="index.html">查看新闻榜 →</a></p>
+  <div class="grid" hidden>
+    <aside class="library" aria-label="选择事件">
+      <div class="library-bar">
+        <label class="filter">
+          <span id="filter-label"></span><svg class="ico down"><use href="#i-chevron"/></svg>
+          <select id="filter" aria-label="筛选事件"><option value="all">全部事件</option><option value="new">本轮更新</option><option value="saved">我的关注</option></select>
+        </label>
+        <button id="find" aria-label="搜索事件" aria-controls="query" aria-expanded="false"><svg class="ico"><use href="#i-search"/></svg></button>
+      </div>
+      <input type="search" id="query" placeholder="搜索事件或报道标题" aria-label="搜索事件或报道标题" hidden>
+      <nav id="events" aria-label="事件列表"></nav>
+    </aside>
+    <div class="mobile-events">
+      <button id="browse" aria-label="选择事件"><svg class="ico"><use href="#i-list"/></svg>事件</button>
+      <div id="chips"></div>
+    </div>
+    <section class="story" aria-label="事件详情">
+      <div class="story-head">
+        <div class="headline"><h2 id="title"></h2><button id="save" aria-pressed="false"></button></div>
+        <div id="meta"></div>
+        <div class="summary">
+          <h3><svg class="ico"><use href="#i-summary"/></svg>AI 进展摘要<button id="basis">查看依据<svg class="ico"><use href="#i-next"/></svg></button></h3>
+          <p id="brief"></p>
+        </div>
+        <button id="stats-toggle" aria-expanded="false" aria-controls="stats"></button>
+      </div>
+      <aside id="stats" aria-label="事件概览"></aside>
+      <div class="reader">
+        <div class="toolbar">
+          <div role="group" aria-label="浏览方式">
+            <button id="timeline">事件时间线</button>
+            <button id="reports">全部报道 <span id="count"></span></button>
+          </div>
+          <button id="order" aria-label="切换时间排序"></button>
+        </div>
+        <div id="filters" hidden>
+          <select id="platform" aria-label="按平台筛选"></select>
+          <select id="period" aria-label="按收录批次筛选"></select>
+          <button id="reset">重置</button>
+        </div>
+        <div id="content"></div>
+      </div>
+    </section>
+  </div>
+  <footer><a href="index.html">← 返回新闻榜</a><span>时间为榜单收录时间（北京时间）</span><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-header"><h2 id="dialog-title"></h2><button aria-label="关闭" id="close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <div id="dialog-body"></div>
+</dialog>
+<div id="notice" role="status"></div>
+<script id="data" type="application/json">__EVENT_DATA__</script>
+<script src="templates/events.js"></script>
+</body>
+</html>
