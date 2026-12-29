@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T08:54:08.216448+08:00",
+  "generated_at": "2026-12-29T16:00:59.438024+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
   "legacy_keywords": [
@@ -27,9 +27,11 @@
         },
         {
           "date": "2026-12-29",
-          "match_count": 37,
-          "complete": true,
-          "failed_sources": []
+          "match_count": 43,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
         }
       ]
     },
@@ -46,8 +48,10 @@
         {
           "date": "2026-12-29",
           "match_count": 6,
-          "complete": true,
-          "failed_sources": []
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
         }
       ]
     },
@@ -63,9 +67,11 @@
         },
         {
           "date": "2026-12-29",
-          "match_count": 4,
-          "complete": true,
-          "failed_sources": []
+          "match_count": 5,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
         }
       ]
     },
@@ -81,9 +87,25 @@
         },
         {
           "date": "2026-12-29",
+          "match_count": 5,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        }
+      ]
+    },
+    {
+      "keyword_group": "anthropic claude",
+      "id": "anthropic claude",
+      "points": [
+        {
+          "date": "2026-12-29",
           "match_count": 4,
-          "complete": true,
-          "failed_sources": []
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
         }
       ]
     },
@@ -100,20 +122,10 @@
         {
           "date": "2026-12-29",
           "match_count": 3,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "anthropic claude",
-      "id": "anthropic claude",
-      "points": [
-        {
-          "date": "2026-12-29",
-          "match_count": 2,
-          "complete": true,
-          "failed_sources": []
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
         }
       ]
     },
@@ -130,8 +142,10 @@
         {
           "date": "2026-12-29",
           "match_count": 2,
-          "complete": true,
-          "failed_sources": []
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
         }
       ]
     },
@@ -142,8 +156,10 @@
         {
           "date": "2026-12-29",
           "match_count": 1,
-          "complete": true,
-          "failed_sources": []
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
         }
       ]
     },
@@ -160,8 +176,10 @@
         {
           "date": "2026-12-29",
           "match_count": 0,
-          "complete": true,
-          "failed_sources": []
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
         }
       ]
     },
@@ -178,8 +196,10 @@
         {
           "date": "2026-12-29",
           "match_count": 0,
-          "complete": true,
-          "failed_sources": []
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
         }
       ]
     },
@@ -196,8 +216,10 @@
         {
           "date": "2026-12-29",
           "match_count": 0,
-          "complete": true,
-          "failed_sources": []
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
         }
       ]
     }
