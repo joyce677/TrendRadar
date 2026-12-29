@@ -15,6 +15,7 @@ import pytz
 import requests
 import yaml
 
+from notifications import following_groups, send_following, wait_for_publication
 from radar import mark_related, previous_groups
 
 # API 功能为可选依赖，尝试导入 Flask
@@ -168,8 +169,8 @@ def _report_image_area(browser, html_file_path: str):
     return page.locator(".dashboard-grid")
 
 
-def generate_image_from_html(html_file_path: str, output_image_path: str):
-    """将今日概览和完整的「我的关注」榜单截为一张长图。"""
+def generate_image_from_html(html_file_path: str, output_image_path: str) -> Optional[List[str]]:
+    """生成长图，保留浏览器按中文排序后的分组顺序供推送使用。"""
     if not PLAYWRIGHT_AVAILABLE:
         print("Playwright 模块未安装，无法生成图片。请运行 'pip install playwright'。")
         return
@@ -182,9 +183,11 @@ def generate_image_from_html(html_file_path: str, output_image_path: str):
         with sync_playwright() as p:
             browser = p.chromium.launch()
             area = _report_image_area(browser, html_file_path)
+            group_order = area.locator(".trend-heading h3").all_text_contents()
             area.screenshot(path=output_image_path, quality=92)
             browser.close()
             print(f"图片成功保存至: {output_image_path}")
+            return group_order
     except Exception as e:
         print(f"生成图片时发生错误: {e}")
         print("请确保 Playwright 已正确安装 ('pip install playwright' 和 'playwright install')。")
@@ -926,13 +929,7 @@ def format_rank_display(ranks: List[int], rank_threshold: int, format_type: str)
     if format_type == "html":
         highlight_start = "<font color='red'><strong>"
         highlight_end = "</strong></font>"
-    elif format_type == "feishu":
-        highlight_start = "<font color='red'>**"
-        highlight_end = "**</font>"
     elif format_type == "dingtalk":
-        highlight_start = "**"
-        highlight_end = "**"
-    elif format_type == "wework":
         highlight_start = "**"
         highlight_end = "**"
     elif format_type == "telegram":
@@ -1375,51 +1372,7 @@ def format_title_for_platform(
 
     cleaned_title = clean_title(title_data["title"])
 
-    if platform == "feishu":
-        if link_url:
-            formatted_title = f"[{cleaned_title}]({link_url})"
-        else:
-            formatted_title = cleaned_title
-
-        title_prefix = "🆕 " if title_data.get("is_new") else ""
-
-        if show_source:
-            result = f"<font color='grey'>[{title_data['source_name']}]</font> {title_prefix}{formatted_title}"
-        else:
-            result = f"{title_prefix}{formatted_title}"
-
-        if rank_display:
-            result += f" {rank_display}"
-        if title_data["time_display"]:
-            result += f" <font color='grey'>- {title_data['time_display']}</font>"
-        if title_data["count"] > 1:
-            result += f" <font color='green'>({title_data['count']}次)</font>"
-
-        return result
-
-    elif platform == "dingtalk":
-        if link_url:
-            formatted_title = f"[{cleaned_title}]({link_url})"
-        else:
-            formatted_title = cleaned_title
-
-        title_prefix = "🆕 " if title_data.get("is_new") else ""
-
-        if show_source:
-            result = f"[{title_data['source_name']}] {title_prefix}{formatted_title}"
-        else:
-            result = f"{title_prefix}{formatted_title}"
-
-        if rank_display:
-            result += f" {rank_display}"
-        if title_data["time_display"]:
-            result += f" - {title_data['time_display']}"
-        if title_data["count"] > 1:
-            result += f" ({title_data['count']}次)"
-
-        return result
-
-    elif platform == "wework":
+    if platform == "dingtalk":
         if link_url:
             formatted_title = f"[{cleaned_title}]({link_url})"
         else:
@@ -2133,93 +2086,6 @@ def render_html_content(
     return html
 
 
-def render_feishu_content(
-        report_data: Dict, update_info: Optional[Dict] = None, mode: str = "daily"
-) -> str:
-    """渲染飞书内容"""
-    text_content = ""
-
-    if report_data["stats"]:
-        text_content += f"📊 **热点词汇统计**\n\n"
-
-    total_count = len(report_data["stats"])
-
-    for i, stat in enumerate(report_data["stats"]):
-        word = stat["word"]
-        count = stat["count"]
-
-        sequence_display = f"<font color='grey'>[{i + 1}/{total_count}]</font>"
-
-        if count >= 10:
-            text_content += f"🔥 {sequence_display} **{word}** : <font color='red'>{count}</font> 条\n\n"
-        elif count >= 5:
-            text_content += f"📈 {sequence_display} **{word}** : <font color='orange'>{count}</font> 条\n\n"
-        else:
-            text_content += f"📌 {sequence_display} **{word}** : {count} 条\n\n"
-
-        for j, title_data in enumerate(stat["titles"], 1):
-            formatted_title = format_title_for_platform(
-                "feishu", title_data, show_source=True
-            )
-            text_content += f"  {j}. {formatted_title}\n"
-
-            if j < len(stat["titles"]):
-                text_content += "\n"
-
-        if i < len(report_data["stats"]) - 1:
-            text_content += f"\n{CONFIG['FEISHU_MESSAGE_SEPARATOR']}\n\n"
-
-    if not text_content:
-        if mode == "incremental":
-            mode_text = "增量模式下暂无新增匹配的热点词汇"
-        elif mode == "current":
-            mode_text = "当前榜单模式下暂无匹配的热点词汇"
-        else:
-            mode_text = "暂无匹配的热点词汇"
-        text_content = f"📭 {mode_text}\n\n"
-
-    if report_data["new_titles"]:
-        if text_content and "暂无匹配" not in text_content:
-            text_content += f"\n{CONFIG['FEISHU_MESSAGE_SEPARATOR']}\n\n"
-
-        text_content += (
-            f"🆕 **本次新增热点新闻** (共 {report_data['total_new_count']} 条)\n\n"
-        )
-
-        for source_data in report_data["new_titles"]:
-            text_content += (
-                f"**{source_data['source_name']}** ({len(source_data['titles'])} 条):\n"
-            )
-
-            for j, title_data in enumerate(source_data["titles"], 1):
-                title_data_copy = title_data.copy()
-                title_data_copy["is_new"] = False
-                formatted_title = format_title_for_platform(
-                    "feishu", title_data_copy, show_source=False
-                )
-                text_content += f"  {j}. {formatted_title}\n"
-
-            text_content += "\n"
-
-    if report_data["failed_ids"]:
-        if text_content and "暂无匹配" not in text_content:
-            text_content += f"\n{CONFIG['FEISHU_MESSAGE_SEPARATOR']}\n\n"
-
-        text_content += "⚠️ **数据获取失败的平台：**\n\n"
-        for i, id_value in enumerate(report_data["failed_ids"], 1):
-            text_content += f"  • <font color='red'>{id_value}</font>\n"
-
-    now = get_beijing_time()
-    text_content += (
-        f"\n\n<font color='grey'>更新时间：{now.strftime('%Y-%m-%d %H:%M:%S')}</font>"
-    )
-
-    if update_info:
-        text_content += f"\n<font color='grey'>TrendRadar 发现新版本 {update_info['remote_version']}，当前 {update_info['current_version']}</font>"
-
-    return text_content
-
-
 def render_dingtalk_content(
         report_data: Dict, update_info: Optional[Dict] = None, mode: str = "daily"
 ) -> str:
@@ -2313,9 +2179,8 @@ def render_dingtalk_content(
     return text_content
 
 
-def split_content_into_batches(
+def telegram_batches(
         report_data: Dict,
-        format_type: str,
         update_info: Optional[Dict] = None,
         max_bytes: int = CONFIG["MESSAGE_BATCH_SIZE"],
         mode: str = "daily",
@@ -2328,28 +2193,11 @@ def split_content_into_batches(
     )
     now = get_beijing_time()
 
-    base_header = ""
-    if format_type == "wework":
-        base_header = f"**总新闻数：** {total_titles}\n\n\n\n"
-    elif format_type == "telegram":
-        base_header = f"总新闻数： {total_titles}\n\n"
-
-    base_footer = ""
-    if format_type == "wework":
-        base_footer = f"\n\n\n> 更新时间：{now.strftime('%Y-%m-%d %H:%M:%S')}"
-        if update_info:
-            base_footer += f"\n> TrendRadar 发现新版本 **{update_info['remote_version']}**，当前 **{update_info['current_version']}**"
-    elif format_type == "telegram":
-        base_footer = f"\n\n更新时间：{now.strftime('%Y-%m-%d %H:%M:%S')}"
-        if update_info:
-            base_footer += f"\nTrendRadar 发现新版本 {update_info['remote_version']}，当前 {update_info['current_version']}"
-
-    stats_header = ""
-    if report_data["stats"]:
-        if format_type == "wework":
-            stats_header = f"📊 **热点词汇统计**\n\n"
-        elif format_type == "telegram":
-            stats_header = f"📊 热点词汇统计\n\n"
+    base_header = f"总新闻数： {total_titles}\n\n"
+    base_footer = f"\n\n更新时间：{now.strftime('%Y-%m-%d %H:%M:%S')}"
+    if update_info:
+        base_footer += f"\nTrendRadar 发现新版本 {update_info['remote_version']}，当前 {update_info['current_version']}"
+    stats_header = "📊 热点词汇统计\n\n" if report_data["stats"] else ""
 
     current_batch = base_header
     current_batch_has_content = False
@@ -2395,40 +2243,14 @@ def split_content_into_batches(
             sequence_display = f"[{i + 1}/{total_count}]"
 
             # 构建词组标题
-            word_header = ""
-            if format_type == "wework":
-                if count >= 10:
-                    word_header = (
-                        f"🔥 {sequence_display} **{word}** : **{count}** 条\n\n"
-                    )
-                elif count >= 5:
-                    word_header = (
-                        f"📈 {sequence_display} **{word}** : **{count}** 条\n\n"
-                    )
-                else:
-                    word_header = f"📌 {sequence_display} **{word}** : {count} 条\n\n"
-            elif format_type == "telegram":
-                if count >= 10:
-                    word_header = f"🔥 {sequence_display} {word} : {count} 条\n\n"
-                elif count >= 5:
-                    word_header = f"📈 {sequence_display} {word} : {count} 条\n\n"
-                else:
-                    word_header = f"📌 {sequence_display} {word} : {count} 条\n\n"
+            icon = "🔥" if count >= 10 else "📈" if count >= 5 else "📌"
+            word_header = f"{icon} {sequence_display} {word} : {count} 条\n\n"
 
             # 构建第一条新闻
             first_news_line = ""
             if stat["titles"]:
                 first_title_data = stat["titles"][0]
-                if format_type == "wework":
-                    formatted_title = format_title_for_platform(
-                        "wework", first_title_data, show_source=True
-                    )
-                elif format_type == "telegram":
-                    formatted_title = format_title_for_platform(
-                        "telegram", first_title_data, show_source=True
-                    )
-                else:
-                    formatted_title = f"{first_title_data['title']}"
+                formatted_title = format_title_for_platform("telegram", first_title_data, show_source=True)
 
                 first_news_line = f"  1. {formatted_title}\n"
                 if len(stat["titles"]) > 1:
@@ -2456,16 +2278,7 @@ def split_content_into_batches(
             # 处理剩余新闻条目
             for j in range(start_index, len(stat["titles"])):
                 title_data = stat["titles"][j]
-                if format_type == "wework":
-                    formatted_title = format_title_for_platform(
-                        "wework", title_data, show_source=True
-                    )
-                elif format_type == "telegram":
-                    formatted_title = format_title_for_platform(
-                        "telegram", title_data, show_source=True
-                    )
-                else:
-                    formatted_title = f"{title_data['title']}"
+                formatted_title = format_title_for_platform("telegram", title_data, show_source=True)
 
                 news_line = f"  {j + 1}. {formatted_title}\n"
                 if j < len(stat["titles"]) - 1:
@@ -2486,11 +2299,7 @@ def split_content_into_batches(
 
             # 词组间分隔符
             if i < len(report_data["stats"]) - 1:
-                separator = ""
-                if format_type == "wework":
-                    separator = f"\n\n\n\n"
-                elif format_type == "telegram":
-                    separator = f"\n\n"
+                separator = "\n\n"
 
                 test_content = current_batch + separator
                 if (
@@ -2501,13 +2310,7 @@ def split_content_into_batches(
 
     # 处理新增新闻（同样确保来源标题+第一条新闻的原子性）
     if report_data["new_titles"]:
-        new_header = ""
-        if format_type == "wework":
-            new_header = f"\n\n\n\n🆕 **本次新增热点新闻** (共 {report_data['total_new_count']} 条)\n\n"
-        elif format_type == "telegram":
-            new_header = (
-                f"\n\n🆕 本次新增热点新闻 (共 {report_data['total_new_count']} 条)\n\n"
-            )
+        new_header = f"\n\n🆕 本次新增热点新闻 (共 {report_data['total_new_count']} 条)\n\n"
 
         test_content = current_batch + new_header
         if (
@@ -2524,11 +2327,7 @@ def split_content_into_batches(
 
         # 逐个处理新增新闻来源
         for source_data in report_data["new_titles"]:
-            source_header = ""
-            if format_type == "wework":
-                source_header = f"**{source_data['source_name']}** ({len(source_data['titles'])} 条):\n\n"
-            elif format_type == "telegram":
-                source_header = f"{source_data['source_name']} ({len(source_data['titles'])} 条):\n\n"
+            source_header = f"{source_data['source_name']} ({len(source_data['titles'])} 条):\n\n"
 
             # 构建第一条新增新闻
             first_news_line = ""
@@ -2537,16 +2336,7 @@ def split_content_into_batches(
                 title_data_copy = first_title_data.copy()
                 title_data_copy["is_new"] = False
 
-                if format_type == "wework":
-                    formatted_title = format_title_for_platform(
-                        "wework", title_data_copy, show_source=False
-                    )
-                elif format_type == "telegram":
-                    formatted_title = format_title_for_platform(
-                        "telegram", title_data_copy, show_source=False
-                    )
-                else:
-                    formatted_title = f"{title_data_copy['title']}"
+                formatted_title = format_title_for_platform("telegram", title_data_copy, show_source=False)
 
                 first_news_line = f"  1. {formatted_title}\n"
 
@@ -2574,16 +2364,7 @@ def split_content_into_batches(
                 title_data_copy = title_data.copy()
                 title_data_copy["is_new"] = False
 
-                if format_type == "wework":
-                    formatted_title = format_title_for_platform(
-                        "wework", title_data_copy, show_source=False
-                    )
-                elif format_type == "telegram":
-                    formatted_title = format_title_for_platform(
-                        "telegram", title_data_copy, show_source=False
-                    )
-                else:
-                    formatted_title = f"{title_data_copy['title']}"
+                formatted_title = format_title_for_platform("telegram", title_data_copy, show_source=False)
 
                 news_line = f"  {j + 1}. {formatted_title}\n"
 
@@ -2603,11 +2384,7 @@ def split_content_into_batches(
             current_batch += "\n"
 
     if report_data["failed_ids"]:
-        failed_header = ""
-        if format_type == "wework":
-            failed_header = f"\n\n\n\n⚠️ **数据获取失败的平台：**\n\n"
-        elif format_type == "telegram":
-            failed_header = f"\n\n⚠️ 数据获取失败的平台：\n\n"
+        failed_header = "\n\n⚠️ 数据获取失败的平台：\n\n"
 
         test_content = current_batch + failed_header
         if (
@@ -2645,17 +2422,19 @@ def split_content_into_batches(
 
 
 def send_to_webhooks(
-        stats: List[Dict],
-        failed_ids: Optional[List] = None,
-        report_type: str = "当日汇总",
-        new_titles: Optional[Dict] = None,
-        id_to_name: Optional[Dict] = None,
-        update_info: Optional[Dict] = None,
-        proxy_url: Optional[str] = None,
-        mode: str = "daily",
+    api_data: Dict,
+    report_data: Optional[Dict],
+    report_type: str,
+    mode: str,
+    update_info: Optional[Dict] = None,
+    proxy_url: Optional[str] = None,
+    wait_for_pages: bool = False,
 ) -> Dict[str, bool]:
-    """发送数据到多个webhook平台"""
+    """同一轮抓取只检查一次静默策略，各渠道独立发送。"""
     results = {}
+    if not CONFIG["ENABLE_NOTIFICATION"]:
+        print("已关闭消息推送")
+        return results
 
     if CONFIG["SILENT_PUSH"]["ENABLED"]:
         push_manager = PushRecordManager()
@@ -2675,101 +2454,44 @@ def send_to_webhooks(
             else:
                 print(f"静默模式：今天首次推送")
 
-    report_data = prepare_report_data(stats, failed_ids, new_titles, id_to_name, mode)
+    if not CONFIG["SHOW_VERSION_UPDATE"]:
+        update_info = None
+    channels = {
+        "wework": CONFIG["WEWORK_WEBHOOK_URL"],
+        "feishu": CONFIG["FEISHU_WEBHOOK_URL"],
+    }
+    if any(channels.values()):
+        groups = following_groups(api_data, mode)
+        if groups:
+            if wait_for_pages and CONFIG["BASE_URL"] and not wait_for_publication(
+                CONFIG["BASE_URL"], api_data["generated_at"]
+            ):
+                api_data = dict(api_data, publication_pending=True)
+            for channel, url in channels.items():
+                if url:
+                    results[channel] = send_following(
+                        channel, url, api_data, groups, report_type, CONFIG, update_info, proxy_url
+                    )
+        else:
+            print(f"跳过企业微信和飞书推送 [{report_type}]：没有匹配的新闻")
 
-    feishu_url = CONFIG["FEISHU_WEBHOOK_URL"]
-    dingtalk_url = CONFIG["DINGTALK_WEBHOOK_URL"]
-    wework_url = CONFIG["WEWORK_WEBHOOK_URL"]
-    telegram_token = CONFIG["TELEGRAM_BOT_TOKEN"]
-    telegram_chat_id = CONFIG["TELEGRAM_CHAT_ID"]
-
-    update_info_to_send = update_info if CONFIG["SHOW_VERSION_UPDATE"] else None
-
-    # 发送到飞书
-    if feishu_url:
-        results["feishu"] = send_to_feishu(
-            feishu_url, report_data, report_type, update_info_to_send, proxy_url, mode
-        )
-
-    # 发送到钉钉
-    if dingtalk_url:
-        results["dingtalk"] = send_to_dingtalk(
-            dingtalk_url, report_data, report_type, update_info_to_send, proxy_url, mode
-        )
-
-    # 发送到企业微信
-    if wework_url:
-        results["wework"] = send_to_wework(
-            wework_url, report_data, report_type, update_info_to_send, proxy_url, mode
-        )
-
-    # 发送到 Telegram
-    if telegram_token and telegram_chat_id:
-        results["telegram"] = send_to_telegram(
-            telegram_token,
-            telegram_chat_id,
-            report_data,
-            report_type,
-            update_info_to_send,
-            proxy_url,
-            mode,
-        )
-
-    if not results:
-        print("未配置任何webhook URL，跳过通知发送")
+    # 钉钉和 Telegram 沿用原有的独立报告格式。
+    if report_data:
+        if CONFIG["DINGTALK_WEBHOOK_URL"]:
+            results["dingtalk"] = send_to_dingtalk(
+                CONFIG["DINGTALK_WEBHOOK_URL"], report_data, report_type, update_info, proxy_url, mode
+            )
+        if CONFIG["TELEGRAM_BOT_TOKEN"] and CONFIG["TELEGRAM_CHAT_ID"]:
+            results["telegram"] = send_to_telegram(
+                CONFIG["TELEGRAM_BOT_TOKEN"], CONFIG["TELEGRAM_CHAT_ID"], report_data,
+                report_type, update_info, proxy_url, mode,
+            )
 
     # 如果成功发送了任何通知，且启用了每天只推一次，则记录推送
     if CONFIG["SILENT_PUSH"]["ENABLED"] and CONFIG["SILENT_PUSH"]["ONCE_PER_DAY"] and any(results.values()):
-        push_manager = PushRecordManager()
         push_manager.record_push(report_type)
 
     return results
-
-
-def send_to_feishu(
-        webhook_url: str,
-        report_data: Dict,
-        report_type: str,
-        update_info: Optional[Dict] = None,
-        proxy_url: Optional[str] = None,
-        mode: str = "daily",
-) -> bool:
-    """发送到飞书"""
-    headers = {"Content-Type": "application/json"}
-
-    text_content = render_feishu_content(report_data, update_info, mode)
-    total_titles = sum(
-        len(stat["titles"]) for stat in report_data["stats"] if stat["count"] > 0
-    )
-
-    now = get_beijing_time()
-    payload = {
-        "msg_type": "text",
-        "content": {
-            "total_titles": total_titles,
-            "timestamp": now.strftime("%Y-%m-%d %H:%M:%S"),
-            "report_type": report_type,
-            "text": text_content,
-        },
-    }
-
-    proxies = None
-    if proxy_url:
-        proxies = {"http": proxy_url, "https": proxy_url}
-
-    try:
-        response = requests.post(
-            webhook_url, headers=headers, json=payload, proxies=proxies, timeout=30
-        )
-        if response.status_code == 200:
-            print(f"飞书通知发送成功 [{report_type}]")
-            return True
-        else:
-            print(f"飞书通知发送失败 [{report_type}]，状态码：{response.status_code}")
-            return False
-    except Exception as e:
-        print(f"飞书通知发送出错 [{report_type}]：{e}")
-        return False
 
 
 def send_to_dingtalk(
@@ -2817,68 +2539,6 @@ def send_to_dingtalk(
         return False
 
 
-def send_to_wework(
-        webhook_url: str,
-        report_data: Dict,
-        report_type: str,
-        update_info: Optional[Dict] = None,
-        proxy_url: Optional[str] = None,
-        mode: str = "daily",
-) -> bool:
-    """发送到企业微信（支持分批发送）"""
-    headers = {"Content-Type": "application/json"}
-    proxies = None
-    if proxy_url:
-        proxies = {"http": proxy_url, "https": proxy_url}
-
-    # 获取分批内容
-    batches = split_content_into_batches(report_data, "wework", update_info, mode=mode)
-
-    print(f"企业微信消息分为 {len(batches)} 批次发送 [{report_type}]")
-
-    # 逐批发送
-    for i, batch_content in enumerate(batches, 1):
-        batch_size = len(batch_content.encode("utf-8"))
-        print(
-            f"发送企业微信第 {i}/{len(batches)} 批次，大小：{batch_size} 字节 [{report_type}]"
-        )
-
-        # 添加批次标识
-        if len(batches) > 1:
-            batch_header = f"**[第 {i}/{len(batches)} 批次]**\n\n"
-            batch_content = batch_header + batch_content
-
-        payload = {"msgtype": "markdown", "markdown": {"content": batch_content}}
-
-        try:
-            response = requests.post(
-                webhook_url, headers=headers, json=payload, proxies=proxies, timeout=30
-            )
-            if response.status_code == 200:
-                result = response.json()
-                if result.get("errcode") == 0:
-                    print(f"企业微信第 {i}/{len(batches)} 批次发送成功 [{report_type}]")
-                    # 批次间间隔
-                    if i < len(batches):
-                        time.sleep(CONFIG["BATCH_SEND_INTERVAL"])
-                else:
-                    print(
-                        f"企业微信第 {i}/{len(batches)} 批次发送失败 [{report_type}]，错误：{result.get('errmsg')}"
-                    )
-                    return False
-            else:
-                print(
-                    f"企业微信第 {i}/{len(batches)} 批次发送失败 [{report_type}]，状态码：{response.status_code}"
-                )
-                return False
-        except Exception as e:
-            print(f"企业微信第 {i}/{len(batches)} 批次发送出错 [{report_type}]：{e}")
-            return False
-
-    print(f"企业微信所有 {len(batches)} 批次发送完成 [{report_type}]")
-    return True
-
-
 def send_to_telegram(
         bot_token: str,
         chat_id: str,
@@ -2897,9 +2557,7 @@ def send_to_telegram(
         proxies = {"http": proxy_url, "https": proxy_url}
 
     # 获取分批内容
-    batches = split_content_into_batches(
-        report_data, "telegram", update_info, mode=mode
-    )
+    batches = telegram_batches(report_data, update_info, mode=mode)
 
     print(f"Telegram消息分为 {len(batches)} 批次发送 [{report_type}]")
 
@@ -2958,30 +2616,18 @@ class NewsAnalyzer:
     # 模式策略定义
     MODE_STRATEGIES = {
         "incremental": {
-            "mode_name": "增量模式",
             "description": "增量模式（只关注新增新闻，无新增时不推送）",
-            "realtime_report_type": "实时增量",
-            "summary_report_type": "当日汇总",
-            "should_send_realtime": True,
-            "should_generate_summary": True,
+            "report_type": "实时增量",
             "summary_mode": "daily",
         },
         "current": {
-            "mode_name": "当前榜单模式",
-            "description": "当前榜单模式（当前榜单匹配新闻 + 新增新闻区域 + 按时推送）",
-            "realtime_report_type": "实时当前榜单",
-            "summary_report_type": "当前榜单汇总",
-            "should_send_realtime": True,
-            "should_generate_summary": True,
+            "description": "当前榜单模式（本次仍在榜的匹配新闻）",
+            "report_type": "实时当前榜单",
             "summary_mode": "current",
         },
         "daily": {
-            "mode_name": "当日汇总模式",
-            "description": "当日汇总模式（所有匹配新闻 + 新增新闻区域 + 按时推送）",
-            "realtime_report_type": "",
-            "summary_report_type": "当日汇总",
-            "should_send_realtime": False,
-            "should_generate_summary": True,
+            "description": "当日汇总模式（当日所有匹配新闻）",
+            "report_type": "当日汇总",
             "summary_mode": "daily",
         },
     }
@@ -3048,17 +2694,6 @@ class NewsAnalyzer:
     def _get_mode_strategy(self) -> Dict:
         """获取当前模式的策略配置"""
         return self.MODE_STRATEGIES.get(self.report_mode, self.MODE_STRATEGIES["daily"])
-
-    def _has_webhook_configured(self) -> bool:
-        """检查是否配置了webhook"""
-        return any(
-            [
-                CONFIG["FEISHU_WEBHOOK_URL"],
-                CONFIG["DINGTALK_WEBHOOK_URL"],
-                CONFIG["WEWORK_WEBHOOK_URL"],
-                (CONFIG["TELEGRAM_BOT_TOKEN"] and CONFIG["TELEGRAM_CHAT_ID"]),
-            ]
-        )
 
     def _has_valid_content(
             self, stats: List[Dict], new_titles: Optional[Dict] = None
@@ -3172,146 +2807,6 @@ class NewsAnalyzer:
 
         return stats, html_file
 
-    def _send_notification_if_needed(
-            self,
-            stats: List[Dict],
-            report_type: str,
-            mode: str,
-            failed_ids: Optional[List] = None,
-            new_titles: Optional[Dict] = None,
-            id_to_name: Optional[Dict] = None,
-    ) -> bool:
-        """统一的通知发送逻辑，包含所有判断条件"""
-        has_webhook = self._has_webhook_configured()
-
-        if (
-                CONFIG["ENABLE_NOTIFICATION"]
-                and has_webhook
-                and self._has_valid_content(stats, new_titles)
-        ):
-            send_to_webhooks(
-                stats,
-                failed_ids or [],
-                report_type,
-                new_titles,
-                id_to_name,
-                self.update_info,
-                self.proxy_url,
-                mode=mode,
-            )
-            return True
-        elif CONFIG["ENABLE_NOTIFICATION"] and not has_webhook:
-            print("⚠️ 警告：通知功能已启用但未配置webhook URL，将跳过通知发送")
-        elif not CONFIG["ENABLE_NOTIFICATION"]:
-            print(f"跳过{report_type}通知：通知功能已禁用")
-        elif (
-                CONFIG["ENABLE_NOTIFICATION"]
-                and has_webhook
-                and not self._has_valid_content(stats, new_titles)
-        ):
-            mode_strategy = self._get_mode_strategy()
-            if "实时" in report_type:
-                print(
-                    f"跳过实时推送通知：{mode_strategy['mode_name']}下未检测到匹配的新闻"
-                )
-            else:
-                print(
-                    f"跳过{mode_strategy['summary_report_type']}通知：未匹配到有效的新闻内容"
-                )
-
-        return False
-
-    def _generate_summary_report(self, mode_strategy: Dict) -> Optional[str]:
-        """生成汇总报告（带通知）"""
-        summary_type = (
-            "当前榜单汇总" if mode_strategy["summary_mode"] == "current" else "当日汇总"
-        )
-        print(f"生成{summary_type}报告...")
-
-        # 加载分析数据
-        analysis_data = self._load_analysis_data()
-        if not analysis_data:
-            return None
-
-        all_results, id_to_name, title_info, new_titles, word_groups, filter_words = (
-            analysis_data
-        )
-
-        # 运行分析流水线
-        stats, html_file = self._run_analysis_pipeline(
-            all_results,
-            mode_strategy["summary_mode"],
-            title_info,
-            new_titles,
-            word_groups,
-            filter_words,
-            id_to_name,
-            is_daily_summary=True,
-        )
-
-        print(f"{summary_type}报告已生成: {html_file}")
-
-        # 发送通知
-        self._send_notification_if_needed(
-            stats,
-            mode_strategy["summary_report_type"],
-            mode_strategy["summary_mode"],
-            new_titles=new_titles,
-            id_to_name=id_to_name,
-        )
-
-        return html_file
-
-    def _generate_summary_html(self, mode: str = "daily") -> Optional[str]:
-        """生成汇总HTML"""
-        summary_type = "当前榜单汇总" if mode == "current" else "当日汇总"
-        print(f"生成{summary_type}HTML...")
-
-        # 加载分析数据
-        analysis_data = self._load_analysis_data()
-        if not analysis_data:
-            return None
-
-        all_results, id_to_name, title_info, new_titles, word_groups, filter_words = (
-            analysis_data
-        )
-
-        # 运行分析流水线
-        _, html_file = self._run_analysis_pipeline(
-            all_results,
-            mode,
-            title_info,
-            new_titles,
-            word_groups,
-            filter_words,
-            id_to_name,
-            is_daily_summary=True,
-        )
-
-        print(f"{summary_type}HTML已生成: {html_file}")
-        return html_file
-
-    def _initialize_and_check_config(self) -> None:
-        """通用初始化和配置检查"""
-        now = get_beijing_time()
-        print(f"当前北京时间: {now.strftime('%Y-%m-%d %H:%M:%S')}")
-
-        if not CONFIG["ENABLE_CRAWLER"]:
-            print("爬虫功能已禁用（ENABLE_CRAWLER=False），程序退出")
-            return
-
-        has_webhook = self._has_webhook_configured()
-        if not CONFIG["ENABLE_NOTIFICATION"]:
-            print("通知功能已禁用（ENABLE_NOTIFICATION=False），将只进行数据抓取")
-        elif not has_webhook:
-            print("未配置任何webhook URL，将只进行数据抓取，不发送通知")
-        else:
-            print("通知功能已启用，将发送webhook通知")
-
-        mode_strategy = self._get_mode_strategy()
-        print(f"报告模式: {self.report_mode}")
-        print(f"运行模式: {mode_strategy['description']}")
-
     def _crawl_data(self) -> Tuple[Dict, Dict, List]:
         """执行数据爬取"""
         ids = []
@@ -3337,139 +2832,63 @@ class NewsAnalyzer:
 
         return results, id_to_name, failed_ids
 
-    def _execute_mode_strategy(
-            self, mode_strategy: Dict, results: Dict, id_to_name: Dict, failed_ids: List
-    ) -> Optional[str]:
-        """执行模式特定逻辑"""
-        # 获取当前监控平台ID列表
-        current_platform_ids = [platform["id"] for platform in CONFIG["PLATFORMS"]]
+    def _generate_reports(self, results, id_to_name, failed_ids, strategy):
+        """生成分时和汇总 HTML，保留钉钉和 Telegram 原有的推送范围。"""
+        analysis = self._load_analysis_data()
+        if not analysis:
+            return None
+        all_results, names, title_info, new_titles, word_groups, filter_words = analysis
+        names.update(id_to_name)
+        current = self.report_mode == "current"
+        stats, html_file = self._run_analysis_pipeline(
+            all_results if current else results,
+            self.report_mode,
+            title_info if current else self._prepare_current_title_info(results, self.crawl_time),
+            new_titles, word_groups, filter_words, names, failed_ids=failed_ids,
+        )
+        print(f"HTML报告已生成: {html_file}")
+        summary_stats, summary_html = self._run_analysis_pipeline(
+            all_results, strategy["summary_mode"], title_info, new_titles, word_groups,
+            filter_words, names, failed_ids=failed_ids, is_daily_summary=True,
+        )
+        print(f"汇总报告已生成: {summary_html}")
+        if self._should_open_browser():
+            webbrowser.open(Path(summary_html).resolve().as_uri())
 
-        new_titles = detect_latest_new_titles(current_platform_ids)
-        time_info = self.crawl_time
-        word_groups, filter_words = load_frequency_words()
+        if self.report_mode == "daily":
+            stats = summary_stats
+        if self._has_valid_content(stats, new_titles):
+            return prepare_report_data(stats, failed_ids, new_titles, names, self.report_mode)
+        return None
 
-        # current模式下，实时推送需要使用完整的历史数据来保证统计信息的完整性
-        if self.report_mode == "current":
-            # 加载完整的历史数据（已按当前平台过滤）
-            analysis_data = self._load_analysis_data()
-            if analysis_data:
-                (
-                    all_results,
-                    historical_id_to_name,
-                    historical_title_info,
-                    historical_new_titles,
-                    _,
-                    _,
-                ) = analysis_data
-
-                print(
-                    f"current模式：使用过滤后的历史数据，包含平台：{list(all_results.keys())}"
-                )
-
-                stats, html_file = self._run_analysis_pipeline(
-                    all_results,
-                    self.report_mode,
-                    historical_title_info,
-                    historical_new_titles,
-                    word_groups,
-                    filter_words,
-                    historical_id_to_name,
-                    failed_ids=failed_ids,
-                )
-
-                combined_id_to_name = {**historical_id_to_name, **id_to_name}
-
-                print(f"HTML报告已生成: {html_file}")
-
-                # 发送实时通知（使用完整历史数据的统计结果）
-                summary_html = None
-                if mode_strategy["should_send_realtime"]:
-                    self._send_notification_if_needed(
-                        stats,
-                        mode_strategy["realtime_report_type"],
-                        self.report_mode,
-                        failed_ids=failed_ids,
-                        new_titles=historical_new_titles,
-                        id_to_name=combined_id_to_name,
-                    )
-            else:
-                print("❌ 严重错误：无法读取刚保存的数据文件")
-                raise RuntimeError("数据一致性检查失败：保存后立即读取失败")
+    def run(self, pending_path: Optional[Path] = None) -> None:
+        if not CONFIG["ENABLE_CRAWLER"]:
+            print("爬虫功能已禁用")
+            return
+        strategy = self._get_mode_strategy()
+        print(f"运行模式: {strategy['description']}")
+        results, names, failed = self._crawl_data()
+        report = self._generate_reports(results, names, failed, strategy)
+        data, image_groups = generate_static_api_files(self, names, failed)
+        # 使用截图的分组顺序。截图失败时仍发文本，不给群里发送上一批的图片。
+        if image_groups is None:
+            data.pop("report_image_url", None)
         else:
-            title_info = self._prepare_current_title_info(results, time_info)
-            stats, html_file = self._run_analysis_pipeline(
-                results,
-                self.report_mode,
-                title_info,
-                new_titles,
-                word_groups,
-                filter_words,
-                id_to_name,
-                failed_ids=failed_ids,
-            )
-            print(f"HTML报告已生成: {html_file}")
-
-            # 发送实时通知（如果需要）
-            summary_html = None
-            if mode_strategy["should_send_realtime"]:
-                self._send_notification_if_needed(
-                    stats,
-                    mode_strategy["realtime_report_type"],
-                    self.report_mode,
-                    failed_ids=failed_ids,
-                    new_titles=new_titles,
-                    id_to_name=id_to_name,
-                )
-
-        # 生成汇总报告（如果需要）
-        summary_html = None
-        if mode_strategy["should_generate_summary"]:
-            if mode_strategy["should_send_realtime"]:
-                # 如果已经发送了实时通知，汇总只生成HTML不发送通知
-                summary_html = self._generate_summary_html(
-                    mode_strategy["summary_mode"]
-                )
-            else:
-                # daily模式：直接生成汇总报告并发送通知
-                summary_html = self._generate_summary_report(mode_strategy)
-
-        # 打开浏览器（仅在非容器环境）
-        if self._should_open_browser() and html_file:
-            if summary_html:
-                summary_url = "file://" + str(Path(summary_html).resolve())
-                print(f"正在打开汇总报告: {summary_url}")
-                webbrowser.open(summary_url)
-            else:
-                file_url = "file://" + str(Path(html_file).resolve())
-                print(f"正在打开HTML报告: {file_url}")
-                webbrowser.open(file_url)
-        elif self.is_docker_container and html_file:
-            if summary_html:
-                print(f"汇总报告已生成（Docker环境）: {summary_html}")
-            else:
-                print(f"HTML报告已生成（Docker环境）: {html_file}")
-
-        return summary_html
-
-    def run(self) -> None:
-        """执行分析流程"""
-        try:
-            self._initialize_and_check_config()
-
-            mode_strategy = self._get_mode_strategy()
-
-            results, id_to_name, failed_ids = self._crawl_data()
-
-            summary_html_path = self._execute_mode_strategy(
-                mode_strategy, results, id_to_name, failed_ids
-            )
-
-            # 运行结束后，复用本轮抓取结果生成静态页面和 API 数据
-            generate_static_api_files(self, id_to_name, failed_ids)
-
-        except Exception as e:
-            print(f"分析流程执行出错: {e}")
-            raise
+            order = {word: i for i, word in enumerate(image_groups)}
+            data["trends"].sort(key=lambda group: order[group["keyword_group"]])
+        data.pop("other_titles")
+        notification = {
+            "api_data": data,
+            "report_data": report,
+            "report_type": strategy["report_type"],
+            "mode": self.report_mode,
+            "update_info": self.update_info,
+        }
+        if pending_path:
+            # Actions 在发布后读取同一批报告，临时文件中不写入 Webhook。
+            pending_path.write_text(json.dumps(notification, ensure_ascii=False), encoding="utf-8")
+        else:
+            send_to_webhooks(**notification, proxy_url=self.proxy_url)
 
 
 # === API 功能部分 ===
@@ -3700,7 +3119,8 @@ def generate_static_api_files(
 
     dashboard_path = "index.html"
     Path(dashboard_path).write_text(render_dashboard_html(api_data, history_data), encoding="utf-8")
-    generate_image_from_html(dashboard_path, image_path)
+    image_groups = generate_image_from_html(dashboard_path, image_path)
+    return api_data, image_groups
 
 
 # --- Flask App (如果已安装) ---
@@ -3747,6 +3167,8 @@ def main():
         action='store_true',
         help='生成静态趋势 API、7 日历史和 GitHub Pages 首页并退出'
     )
+    parser.add_argument("--prepare-notifications", type=Path, help="生成报告并暂存推送内容，等待站点发布")
+    parser.add_argument("--notify-published", type=Path, help="读取本轮报告并推送，不再抓取")
     args = parser.parse_args()
 
     try:
@@ -3758,6 +3180,14 @@ def main():
             print("以API服务器模式启动...")
             app.run(host='0.0.0.0', port=5001, debug=False)
 
+        elif args.notify_published:
+            if not CONFIG["ENABLE_CRAWLER"]:
+                return
+            notification = json.loads(args.notify_published.read_text(encoding="utf-8"))
+            results = send_to_webhooks(**notification, wait_for_pages=True)
+            if not all(results.values()):
+                raise RuntimeError("部分消息发送失败，请查看对应渠道的日志")
+
         elif args.generate_json:
             print("仅生成静态API文件...")
             analyzer = NewsAnalyzer()
@@ -3767,14 +3197,8 @@ def main():
         else:
             print("以单次脚本模式运行...")
             analyzer = NewsAnalyzer()
-            analyzer.run()
+            analyzer.run(args.prepare_notifications)
 
-    except FileNotFoundError as e:
-        print(f"❌ 配置文件错误: {e}")
-        print("\n请确保以下文件存在:")
-        print("  • config/config.yaml")
-        print("  • config/frequency_words.txt")
-        print("\n参考项目文档进行正确配置")
     except Exception as e:
         print(f"❌ 程序运行错误: {e}")
         raise

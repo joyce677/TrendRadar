@@ -54,19 +54,36 @@ jobs:
 
           echo "✅ 配置文件检查通过"
 
-      - name: Run crawler
+      - name: Generate reports from one crawl
+        run: python main.py --prepare-notifications "$RUNNER_TEMP/report.json"
+
+      - name: Publish reports
+        run: |
+          git config user.name 'GitHub Actions'
+          git config user.email 'actions@github.com'
+          git add -- api img/news.jpg index.html output
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto update by GitHub Actions at $(TZ=Asia/Shanghai date)"
+            git push
+          fi
+
+      - name: Send notifications from published reports
+        id: notify
         env:
           FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DINGTALK_WEBHOOK_URL: ${{ secrets.DINGTALK_WEBHOOK_URL }}
           WEWORK_WEBHOOK_URL: ${{ secrets.WEWORK_WEBHOOK_URL }}
-          GITHUB_ACTIONS: true
-        run: python main.py
+        run: python main.py --notify-published "$RUNNER_TEMP/report.json"
 
-      - name: Commit and push if changes
+      - name: Save daily notification record
+        if: always() && steps.notify.outcome != 'skipped'
         run: |
-          git config --global user.name 'GitHub Actions'
-          git config --global user.email 'actions@github.com'
-          git add -A
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update by GitHub Actions at $(TZ=Asia/Shanghai date)" && git push)
+          if [ -d output/.push_records ]; then
+            git add -- output/.push_records
+            if ! git diff --cached --quiet; then
+              git commit -m "记录：更新每日推送状态"
+              git push
+            fi
+          fi

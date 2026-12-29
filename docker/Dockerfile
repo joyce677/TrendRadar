@@ -21,7 +21,7 @@ RUN apt-get update && \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY main.py radar.py .
+COPY main.py radar.py notifications.py .
 COPY templates/dashboard.html templates/dashboard.js ./templates/
 COPY docker/manage.py .
 
