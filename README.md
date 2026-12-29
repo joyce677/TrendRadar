@@ -791,7 +791,7 @@ flowchart TD
 ## 微信赞赏
 
 <p align="center">
-  <a href="_image/wechat-support.png"><img src="_image/wechat-support.png" width="280" alt="Francis 的微信赞赏码，点击查看原图"></a>
+  <a href="_image/wechat-support.jpg"><img src="_image/wechat-support.jpg" width="280" alt="Francis 的微信赞赏码，点击查看原图"></a>
   <br>
   感谢你对 TrendRadar 的支持！
 </p>
