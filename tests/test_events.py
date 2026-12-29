@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 
 import requests
 import yaml
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 import events
 import main
@@ -244,8 +244,9 @@ class EventTests(unittest.TestCase):
             p.on("request",lambda r:errors.append(r.url) if r.url.startswith("http") else None)
             p.goto(self.home.resolve().as_uri())
             p.locator(".event-link").click()
-            self.assertEqual(p.locator("#title").text_content(),text)
-            self.assertEqual(p.locator(".moment").count(),2)
+            # 标题节点先于 events.js 出现，等脚本填入内容后再逐字校验。
+            expect(p.locator("#title")).to_have_js_property("textContent", text)
+            expect(p.locator(".moment")).to_have_count(2)
             p.locator("#basis").click()
             self.assertIn("行程四小时",p.locator("#dialog-body").inner_text())
             p.keyboard.press("Escape")
