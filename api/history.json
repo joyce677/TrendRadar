@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T07:27:33.837769+08:00",
+  "generated_at": "2026-12-30T08:00:06.415422+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
   "legacy_keywords": [
@@ -140,6 +140,32 @@
       ]
     },
     {
+      "keyword_group": "谷歌 google gemini",
+      "id": "谷歌 google gemini",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 3,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 1,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
       "keyword_group": "openai gpt",
       "id": "chatgpt openai",
       "points": [
@@ -160,32 +186,6 @@
         {
           "date": "2026-12-30",
           "match_count": 1,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "谷歌 google gemini",
-      "id": "谷歌 google gemini",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 0,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 3,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 0,
           "complete": true,
           "failed_sources": []
         }
