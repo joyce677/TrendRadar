@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T19:42:01.535794+08:00",
+  "generated_at": "2026-12-30T21:40:32.161739+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
   "legacy_keywords": [
@@ -35,59 +35,7 @@
         },
         {
           "date": "2026-12-30",
-          "match_count": 19,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "美债",
-      "id": "美债",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 0,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 0,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 4,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "美股",
-      "id": "美股",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 0,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 6,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 4,
+          "match_count": 20,
           "complete": true,
           "failed_sources": []
         }
@@ -113,7 +61,79 @@
         },
         {
           "date": "2026-12-30",
-          "match_count": 3,
+          "match_count": 5,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "anthropic claude",
+      "id": "anthropic claude",
+      "points": [
+        {
+          "date": "2026-12-29",
+          "match_count": 4,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 5,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "美债",
+      "id": "美债",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 0,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 5,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "美股",
+      "id": "美股",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 6,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 5,
           "complete": true,
           "failed_sources": []
         }
@@ -146,12 +166,18 @@
       ]
     },
     {
-      "keyword_group": "anthropic claude",
-      "id": "anthropic claude",
+      "keyword_group": "伊朗",
+      "id": "伊朗",
       "points": [
         {
+          "date": "2026-12-28",
+          "match_count": 3,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
           "date": "2026-12-29",
-          "match_count": 4,
+          "match_count": 2,
           "complete": false,
           "failed_sources": [
             "weibo"
@@ -159,7 +185,7 @@
         },
         {
           "date": "2026-12-30",
-          "match_count": 3,
+          "match_count": 2,
           "complete": true,
           "failed_sources": []
         }
@@ -198,32 +224,6 @@
         {
           "date": "2026-12-29",
           "match_count": 1,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 1,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "伊朗",
-      "id": "伊朗",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 3,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 2,
           "complete": false,
           "failed_sources": [
             "weibo"
