@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T03:18:21.135212+08:00",
+  "generated_at": "2026-12-31T07:41:39.469392+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
   "legacy_keywords": [
@@ -42,6 +42,38 @@
         {
           "date": "2026-12-31",
           "match_count": 9,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "美股",
+      "id": "美股",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 6,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 5,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-31",
+          "match_count": 7,
           "complete": true,
           "failed_sources": []
         }
@@ -99,7 +131,7 @@
         },
         {
           "date": "2026-12-31",
-          "match_count": 2,
+          "match_count": 3,
           "complete": true,
           "failed_sources": []
         }
@@ -118,38 +150,6 @@
         {
           "date": "2026-12-29",
           "match_count": 0,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 5,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-31",
-          "match_count": 2,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "美股",
-      "id": "美股",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 0,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 6,
           "complete": false,
           "failed_sources": [
             "weibo"
