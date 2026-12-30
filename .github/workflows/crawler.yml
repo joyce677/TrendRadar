@@ -34,7 +34,8 @@ jobs:
           playwright install --with-deps
 
       - name: Run offline tests without sending notifications
-        run: python -m unittest discover -s tests -v --buffer
+        # 离线测试会模拟模型成功与故障，不能写入真实运行摘要。
+        run: env -u GITHUB_STEP_SUMMARY python -m unittest discover -s tests -v --buffer
 
       - name: Verify required files
         run: |
@@ -57,7 +58,8 @@ jobs:
       - name: Generate reports from one crawl
         run: python main.py --prepare-notifications "$RUNNER_TEMP/report.json"
 
-      - name: Update optional event tracking
+      - name: AI 事件追踪 · 模型调用与归档
+        id: events
         if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         continue-on-error: true
         timeout-minutes: 3
@@ -65,7 +67,18 @@ jobs:
           EVENT_API_URL: ${{ secrets.EVENT_API_URL }}
           EVENT_API_KEY: ${{ secrets.EVENT_API_KEY }}
           EVENT_MODEL_ID: ${{ secrets.EVENT_MODEL_ID }}
-        run: python main.py --update-events
+        run: python -u main.py --update-events
+
+      - name: 记录事件追踪步骤跳过或中断的原因
+        if: always() && steps.events.outcome != 'success'
+        run: |
+          if [[ "${{ steps.events.outcome }}" == "skipped" ]]; then
+            message="事件追踪步骤未执行，请检查是否在默认分支运行、前置步骤是否成功。"
+          else
+            message="事件追踪步骤异常退出或超时，请查看模型调用与归档步骤的最后一条日志。"
+          fi
+          echo "$message"
+          printf '### AI 事件追踪\n\n%s\n' "$message" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish reports
         run: |

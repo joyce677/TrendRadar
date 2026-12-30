@@ -76,11 +76,17 @@ class EventTests(unittest.TestCase):
         steps = yaml.safe_load((ROOT / ".github/workflows/crawler.yml").read_text())["jobs"]["crawl"]["steps"]
         update, = [step for step in steps if any(name in str(step) for name in CONFIG)]
         self.assertEqual(update["env"], {name: "${{ secrets." + name + " }}" for name in CONFIG})
-        self.assertEqual(update["run"], "python main.py --update-events")
+        self.assertEqual(update["run"], "python -u main.py --update-events")
+        self.assertIn("事件追踪", update["name"])
+        self.assertEqual(update["id"], "events")
         self.assertIn("default_branch", update["if"])
         self.assertEqual([step for step in steps if step.get("continue-on-error")], [update])
         self.assertEqual(update["timeout-minutes"], 3)
-        publish, notify, *_ = steps[steps.index(update) + 1:]
+        interrupted, publish, notify, *_ = steps[steps.index(update) + 1:]
+        self.assertIn("always() && steps.events.outcome != 'success'", interrupted["if"])
+        self.assertIn("GITHUB_STEP_SUMMARY", interrupted["run"])
+        tests, = [step for step in steps if "unittest discover" in step.get("run", "")]
+        self.assertIn("env -u GITHUB_STEP_SUMMARY", tests["run"])
         self.assertIn("events.html", publish["run"])
         self.assertIn("--notify-published", notify["run"])
         self.assertNotIn("if", publish)
@@ -96,6 +102,86 @@ class EventTests(unittest.TestCase):
             with patch.dict(os.environ, EVENT_API_KEY=""), redirect_stdout(io.StringIO()) as logs:
                 self.publish(self.first)
             self.assertNotIn("::warning", logs.getvalue())
+            self.assertIn("未启用，跳过大模型调用", logs.getvalue())
+        self.post.assert_not_called()
+
+    def action_log(self, data):
+        summary = Path("step-summary.md")
+        summary.write_text("", encoding="utf-8")
+        with (patch.dict(os.environ, GITHUB_ACTIONS="true", GITHUB_STEP_SUMMARY=str(summary)),
+              redirect_stdout(io.StringIO()) as logs):
+            self.publish(data)
+        report = summary.read_text(encoding="utf-8")
+        self.assertEqual(report.count("### AI 事件追踪"), 1)
+        for line in report.splitlines():
+            if line.startswith("- "):
+                self.assertIn(line[2:], logs.getvalue())
+        for secret in [*CONFIG.values(), "京沪高铁", "Authorization", "车次开通"]:
+            self.assertNotIn(secret, report + logs.getvalue())
+        return report
+
+    def test_action_logs_separate_success_skips_and_no_progress(self):
+        report = self.action_log(self.first)
+        self.assertIn("开始调用大模型，待分组 3 条", report)
+        self.assertIn("HTTP 200，耗时", report)
+        self.assertIn("大模型调用成功", report)
+        self.assertIn("新增 1 个事件，更新 0 个已有事件，归入 2 条报道", report)
+        self.assertIn("归档写入成功，共 1 个事件", report)
+        self.assertIn("使用本轮快照（2026-12-28 23:15:00）", report)
+        with patch.object(Path, "write_bytes") as write:
+            report = self.action_log(self.first)
+            write.assert_not_called()
+        self.assertIn("榜单已处理", report)
+        self.assertNotIn("归档写入成功", report)
+        report = self.action_log(snapshot("29T00:10", item("京沪高铁可直达")))
+        self.assertIn("跳过大模型调用", report)
+        self.assertIn("仅更新排名", report)
+        self.assertIn("归档写入成功", report)
+        self.assertNotIn("大模型调用成功", report)
+        self.post.assert_called_once()
+
+        event_id = json.loads(ARCHIVE.read_text())["events"][0]["id"]
+        self.post.return_value = response(group([1], event_id))
+        report = self.action_log(snapshot("29T00:20", item("开行日期确定")))
+        self.assertIn("新增 0 个事件，更新 1 个已有事件", report)
+        self.post.return_value = response()
+        report = self.action_log(snapshot("29T00:30", item("新的无关标题")))
+        self.assertIn("大模型调用成功，返回 0 个事件", report)
+        self.assertIn("使用本轮快照", report)
+
+    def test_action_logs_distinguish_model_output_from_local_errors(self):
+        self.publish(self.first)
+        old = ARCHIVE.read_bytes()
+        data = snapshot("29T01:10", item("新报道"))
+        for result, reason in [
+            (Mock(status_code=429), "模型服务返回 HTTP 429。请检查请求频率和可用额度"),
+            (Mock(status_code=503), "模型服务返回 HTTP 503"),
+            (requests.Timeout(CONFIG["EVENT_API_KEY"]), "模型服务请求超时"),
+            (Mock(status_code=200, json=Mock(return_value={"status": "incomplete"})), "生成未完成"),
+            (response(group([999])), "模型输出校验失败"),
+        ]:
+            with self.subTest(reason=reason):
+                self.post.side_effect = [result]
+                report = self.action_log(data)
+                self.assertIn(reason, report)
+                self.assertIn("沿用上次成功快照（2026-12-28 23:15:00）", report)
+                self.assertNotIn("大模型调用成功", report)
+                self.assertNotIn("归档写入成功", report)
+                self.assertEqual(old, ARCHIVE.read_bytes())
+
+        self.post.side_effect = None
+        self.post.return_value = response(group([1]))
+        with patch.object(Path, "replace", side_effect=OSError(CONFIG["EVENT_API_KEY"])):
+            report = self.action_log(data)
+        self.assertIn("大模型调用成功", report)
+        self.assertIn("本地归档写入失败", report)
+        self.assertIn("沿用上次成功快照", report)
+        self.assertEqual(old, ARCHIVE.read_bytes())
+        self.assertFalse(ARCHIVE.with_suffix(".tmp").exists())
+        self.post.reset_mock()
+        ARCHIVE.write_text("invalid")
+        report = self.action_log(data)
+        self.assertIn("本地执行失败", report)
         self.post.assert_not_called()
 
     def test_disable_and_delete_stale_page_when_one_field_missing(self):
@@ -212,7 +298,7 @@ class EventTests(unittest.TestCase):
             (requests.ConnectionError(key), "无法连接模型服务"),
             (Mock(status_code=429, text=key), "模型服务返回 HTTP 429"),
             (Mock(status_code=503, text=key), "模型服务返回 HTTP 503"),
-            (Mock(status_code=200, json=Mock(side_effect=ValueError(key))), "请检查接口配置"),
+            (Mock(status_code=200, json=Mock(side_effect=ValueError(key))), "模型接口响应不是有效的 JSON"),
         ]:
             with self.subTest(warning=warning), patch.dict(os.environ, GITHUB_ACTIONS="true"):
                 self.post.side_effect = [failure]

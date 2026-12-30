@@ -309,7 +309,8 @@ class NotificationTests(unittest.TestCase):
                 ):
                     main.main()
                 model.assert_called_once()
-                warn.assert_called_once_with("模型服务返回 HTTP 503。")
+                warn.assert_called_once()
+                self.assertIn("模型服务返回 HTTP 503。模型服务暂不可用。", warn.call_args.args[0])
                 self.assertIn("AI 新报道", Path("index.html").read_text(encoding="utf-8"))
                 self.assertEqual(pending, Path("pending.json").read_text(encoding="utf-8"))
                 with patch.object(sys, "argv", ["main.py", "--notify-published", "pending.json"]):

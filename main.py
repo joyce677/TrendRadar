@@ -156,21 +156,13 @@ print(f"监控平台数量: {len(CONFIG['PLATFORMS'])}")
 
 # === API 图片 ===
 def _report_image_area(browser, html_file_path: str):
-    """使用首页的单栏布局，让今日概览排在关注列表上方。"""
+    """直接截取当日汇总页中的概览和关注列表。"""
     page = browser.new_page(
         viewport={"width": 888, "height": 1080}, device_scale_factor=2,
         reduced_motion="reduce",
     )
-    page.goto(Path(html_file_path).resolve().as_uri() + "#following")
+    page.goto(Path(html_file_path).resolve().as_uri())
     page.locator("#trend-list .news-item, #empty-state").first.wait_for()
-    page.locator("#empty-state").evaluate("el => el.textContent = '今日暂无关注新闻。'")
-    # 仅调整截图页面，不改变网页的导航、筛选或吸顶行为。
-    page.add_style_tag(content="""
-        .site-header, .keyword-sidebar, .controls, .results-toolbar, .history-panel,
-        .view[aria-pressed="false"], .merge-control { display: none; }
-        .ranking-heading { position: relative; top: auto; }
-        #overview-title { display: flex; grid-column: 1 / -1; padding-bottom: 18px; }
-    """)
     return page.locator(".dashboard-grid")
 
 
@@ -1456,53 +1448,8 @@ def format_title_for_platform(
         return cleaned_title
 
 
-def generate_html_report(
-        stats: List[Dict],
-        total_titles: int,
-        failed_ids: Optional[List] = None,
-        new_titles: Optional[Dict] = None,
-        id_to_name: Optional[Dict] = None,
-        mode: str = "daily",
-        is_daily_summary: bool = False,
-        write_root: bool = True,
-) -> str:
-    """生成HTML报告"""
-    if is_daily_summary:
-        if mode == "current":
-            filename = "当前榜单汇总.html"
-        elif mode == "incremental":
-            filename = "当日增量.html"
-        else:
-            filename = "当日汇总.html"
-    else:
-        filename = f"{format_time_filename()}.html"
-
-    file_path = get_output_path("html", filename)
-
-    report_data = prepare_report_data(stats, failed_ids, new_titles, id_to_name, mode)
-
-    html_content = render_html_content(
-        report_data, total_titles, is_daily_summary, mode
-    )
-
-    with open(file_path, "w", encoding="utf-8") as f:
-        f.write(html_content)
-
-    if is_daily_summary and write_root:
-        root_file_path = Path("index.html")
-        with open(root_file_path, "w", encoding="utf-8") as f:
-            f.write(html_content)
-
-    return file_path
-
-
-def render_html_content(
-        report_data: Dict,
-        total_titles: int,
-        is_daily_summary: bool = False,
-        mode: str = "daily",
-) -> str:
-    """渲染HTML内容"""
+def render_snapshot_html(report_data: Dict, total_titles: int, report_type: str) -> str:
+    """渲染分时存档和当前榜单汇总。"""
     html = """
     <!DOCTYPE html>
     <html>
@@ -1860,16 +1807,7 @@ def render_html_content(
                         <span class="info-label">报告类型</span>
                         <span class="info-value">"""
 
-    # 处理报告类型显示
-    if is_daily_summary:
-        if mode == "current":
-            html += "当前榜单"
-        elif mode == "incremental":
-            html += "增量模式"
-        else:
-            html += "当日汇总"
-    else:
-        html += "实时分析"
+    html += report_type
 
     html += """</span>
                     </div>
@@ -2620,17 +2558,14 @@ class NewsAnalyzer:
         "incremental": {
             "description": "增量模式（只关注新增新闻，无新增时不推送）",
             "report_type": "实时增量",
-            "summary_mode": "daily",
         },
         "current": {
             "description": "当前榜单模式（本次仍在榜的匹配新闻）",
             "report_type": "实时当前榜单",
-            "summary_mode": "current",
         },
         "daily": {
             "description": "当日汇总模式（当日所有匹配新闻）",
             "report_type": "当日汇总",
-            "summary_mode": "daily",
         },
     }
 
@@ -2755,43 +2690,6 @@ class NewsAnalyzer:
                 }
         return title_info
 
-    def _run_analysis_pipeline(
-            self,
-            data_source: Dict,
-            mode: str,
-            title_info: Dict,
-            new_titles: Dict,
-            word_groups: List[Dict],
-            filter_words: List[str],
-            id_to_name: Dict,
-            failed_ids: Optional[List] = None,
-            is_daily_summary: bool = False,
-    ) -> str:
-        """统一的分析流水线：数据处理 → 统计计算 → HTML生成"""
-
-        # 统计计算
-        stats, total_titles = count_word_frequency(
-            data_source,
-            word_groups,
-            filter_words,
-            id_to_name,
-            title_info,
-            self.rank_threshold,
-            new_titles,
-            mode=mode,
-        )
-
-        # HTML生成
-        return generate_html_report(
-            stats,
-            total_titles,
-            failed_ids=failed_ids,
-            new_titles=new_titles,
-            id_to_name=id_to_name,
-            mode=mode,
-            is_daily_summary=is_daily_summary,
-        )
-
     def _crawl_data(self) -> Tuple[Dict, Dict, List]:
         """执行数据爬取"""
         ids = []
@@ -2817,28 +2715,30 @@ class NewsAnalyzer:
 
         return results, id_to_name, failed_ids
 
-    def _generate_reports(self, results, id_to_name, failed_ids, strategy):
-        """生成存档用的分时和汇总 HTML。"""
+    def _generate_reports(self, results, id_to_name, failed_ids, daily_path):
+        """保留分时报告，当前榜单模式另存一份当前汇总。"""
         analysis = self._load_analysis_data()
         if not analysis:
             return None
         all_results, names, title_info, new_titles, word_groups, filter_words = analysis
         names.update(id_to_name)
         current = self.report_mode == "current"
-        html_file = self._run_analysis_pipeline(
+        stats, total = count_word_frequency(
             all_results if current else results,
-            self.report_mode,
+            word_groups, filter_words, names,
             title_info if current else self._prepare_current_title_info(results, self.crawl_time),
-            new_titles, word_groups, filter_words, names, failed_ids=failed_ids,
+            self.rank_threshold, new_titles, mode=self.report_mode,
         )
-        print(f"HTML报告已生成: {html_file}")
-        summary_html = self._run_analysis_pipeline(
-            all_results, strategy["summary_mode"], title_info, new_titles, word_groups,
-            filter_words, names, failed_ids=failed_ids, is_daily_summary=True,
-        )
-        print(f"汇总报告已生成: {summary_html}")
+        report = prepare_report_data(stats, failed_ids, new_titles, names, self.report_mode)
+        snapshot = daily_path.with_name(f"{self.crawl_time}.html")
+        snapshot.write_text(render_snapshot_html(report, total, "实时分析"), encoding="utf-8")
+        print(f"分时报告已生成: {snapshot}")
+        if current:
+            daily_path = daily_path.with_name("当前榜单汇总.html")
+            daily_path.write_text(render_snapshot_html(report, total, "当前榜单"), encoding="utf-8")
+            print(f"当前榜单汇总已生成: {daily_path}")
         if self._should_open_browser():
-            webbrowser.open(Path(summary_html).resolve().as_uri())
+            webbrowser.open(daily_path.resolve().as_uri())
 
     def run(self, pending_path: Optional[Path] = None) -> None:
         if not CONFIG["ENABLE_CRAWLER"]:
@@ -2847,8 +2747,8 @@ class NewsAnalyzer:
         strategy = self._get_mode_strategy()
         print(f"运行模式: {strategy['description']}")
         results, names, failed = self._crawl_data()
-        self._generate_reports(results, names, failed, strategy)
         data, image_groups = generate_static_api_files(self, names, failed)
+        self._generate_reports(results, names, failed, daily_report_path(data))
         # 使用截图的分组顺序。截图失败时仍发文本，不给群里发送上一批的图片。
         if image_groups is None:
             data.pop("report_image_url", None)
@@ -3015,22 +2915,30 @@ def embed_json(data: Dict) -> str:
     )
 
 
-def render_dashboard_html(api_data: Dict, history_data: Dict, *, events_enabled=False) -> str:
-    """生成 GitHub Pages 使用的静态热点浏览页。"""
-    trends_json = embed_json(api_data)
-    history_json = embed_json(history_data)
+def daily_report_path(api_data: Dict) -> Path:
+    day = datetime.fromisoformat(api_data["generated_at"])
+    return Path("output") / day.strftime("%Y年%m月%d日") / "html" / "当日汇总.html"
+
+
+def render_dashboard_html(api_data: Dict, history_data: Dict, *, events_enabled=False, daily=False) -> str:
+    """首页和单栏日报共用榜单组件。日报只嵌入关注新闻，不受首页自选设置影响。"""
+    if daily:
+        api_data = {key: value for key, value in api_data.items() if key not in ("other_titles", "report_image_url")}
 
     folder = Path(__file__).resolve().parent / "templates"
     template = (folder / "dashboard.html").read_text(encoding="utf-8")
 
     replacements = {
+        "PAGE_TITLE": "当日汇总" if daily else "热门新闻榜",
+        "PAGE_CLASS": "daily-report" if daily else "dashboard",
+        "SINGLE_COLUMN": "all" if daily else "(max-width: 960px)",
         "EVENT_LINK": '<a class="event-link" href="events.html">事件追踪 ↗</a>' if events_enabled else "",
-        "TRENDS_DATA": trends_json,
-        "HISTORY_DATA": history_json,
+        "TRENDS_DATA": embed_json(api_data),
+        "HISTORY_DATA": embed_json(history_data),
         "DASHBOARD_SCRIPT": (folder / "dashboard.js").read_text(encoding="utf-8"),
     }
     return re.sub(
-        r"__(EVENT_LINK|TRENDS_DATA|HISTORY_DATA|DASHBOARD_SCRIPT)__",
+        r"__([A-Z_]+)__",
         lambda match: replacements[match.group(1)],
         template,
     ).rstrip("\n") + "\n"
@@ -3038,8 +2946,9 @@ def render_dashboard_html(api_data: Dict, history_data: Dict, *, events_enabled=
 
 def publish_events():
     """只读已生成的榜单，在独立进程中更新事件页和首页入口。"""
-    from events import update_events
+    from events import event_log, update_events
 
+    event_log("开始读取榜单和七日历史。")
     trends = json.loads(Path("api/trends.json").read_text(encoding="utf-8"))
     history = json.loads(Path("api/history.json").read_text(encoding="utf-8"))
     state = update_events(trends)
@@ -3053,8 +2962,12 @@ def publish_events():
             "platforms": {p["id"]: p.get("name", p["id"]) for p in CONFIG["PLATFORMS"]},
         }
         page.write_text(template.replace("__EVENT_DATA__", embed_json(data)), encoding="utf-8")
+        latest = datetime.fromisoformat(state["scans"][-1]["at"])
+        source = "沿用上次成功快照" if data["stale"] else "使用本轮快照"
+        event_log(f"事件页已生成，{source}（{latest:%Y-%m-%d %H:%M:%S}）。")
     else:
         page.unlink(missing_ok=True)
+        event_log("无可用事件快照，首页不显示事件追踪入口。")
     dashboard = render_dashboard_html(trends, history, events_enabled=bool(state))
     Path("index.html").write_text(dashboard, encoding="utf-8")
 
@@ -3071,25 +2984,11 @@ def generate_static_api_files(
         _, id_to_name, failed_ids = analyzer._crawl_data()
     failed_ids = failed_ids or []
 
-    (
-        api_data,
-        stats,
-        total_titles,
-        failed_ids,
-        id_to_name,
-    ) = generate_api_data(analyzer, id_to_name, failed_ids)
-
-    # 保留 output 目录下的当日汇总报告。
-    api_html_report_path = generate_html_report(
-        stats,
-        total_titles,
-        failed_ids,
-        id_to_name=id_to_name,
-        mode="daily",
-        is_daily_summary=True,
-        write_root=False,
-    )
-    print(f"为API数据生成了HTML报告: {api_html_report_path}")
+    api_data, stats, _, failed_ids, _ = generate_api_data(analyzer, id_to_name, failed_ids)
+    daily_path = daily_report_path(api_data)
+    daily_path.parent.mkdir(parents=True, exist_ok=True)
+    daily_path.write_text(render_dashboard_html(api_data, {}, daily=True), encoding="utf-8")
+    print(f"当日汇总已生成: {daily_path}")
 
     # 图片路径固定，按同步时间区分缓存，避免新一批数据仍显示上一张图。
     generated_at = datetime.fromisoformat(api_data["generated_at"])
@@ -3120,9 +3019,8 @@ def generate_static_api_files(
     with open(history_path, "w", encoding="utf-8") as f:
         json.dump(history_data, f, ensure_ascii=False, indent=2)
 
-    dashboard_path = "index.html"
-    Path(dashboard_path).write_text(render_dashboard_html(api_data, history_data), encoding="utf-8")
-    image_groups = generate_image_from_html(dashboard_path, image_path)
+    Path("index.html").write_text(render_dashboard_html(api_data, history_data), encoding="utf-8")
+    image_groups = generate_image_from_html(str(daily_path), image_path)
     return api_data, image_groups
 
 

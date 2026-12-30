@@ -126,13 +126,10 @@ class StaticGenerationTests(unittest.TestCase):
             original_cwd = os.getcwd()
             try:
                 os.chdir(temp_dir)
-                with (
-                    patch(
-                        "main.generate_api_data",
-                        return_value=(api_data, stats, 0, [], {"custom-source": "自定义来源"}),
-                    ) as generate_api_data,
-                    patch("main.generate_html_report", return_value="report.html"),
-                ):
+                with patch(
+                    "main.generate_api_data",
+                    return_value=(api_data, stats, 0, [], {"custom-source": "自定义来源"}),
+                ) as generate_api_data:
                     generate_static_api_files(analyzer)
 
                 with open(os.path.join(temp_dir, "api", "trends.json"), encoding="utf-8") as f:
@@ -141,6 +138,8 @@ class StaticGenerationTests(unittest.TestCase):
                     saved_history = json.load(f)
                 with open(os.path.join(temp_dir, "index.html"), encoding="utf-8") as f:
                     saved_page = f.read()
+                daily = Path("output/2026年12月28日/html/当日汇总.html").read_text(encoding="utf-8")
+                self.assertEqual(daily, render_dashboard_html(saved_api, {}, daily=True))
                 self.assertTrue(Path("img/news.jpg").read_bytes().startswith(b"\xff\xd8\xff"))
             finally:
                 os.chdir(original_cwd)
@@ -236,13 +235,15 @@ class DashboardBrowserTests(unittest.TestCase):
             ],
         }
 
-    def test_image_contains_overview_above_following_without_navigation_or_filters(self):
+    def test_daily_report_and_image_share_overview_and_complete_following(self):
         self.trends["other_titles"] = [
             {"title": "未关注的热点", "source": "站点丙", "previous_rank": 8, "current_rank": 1}
         ]
         with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
-            path = Path(tmp) / "index.html"
-            path.write_text(render_dashboard_html(self.trends, self.history), encoding="utf-8")
+            path = Path(tmp) / "当日汇总.html"
+            html = render_dashboard_html(self.trends, {}, daily=True)
+            self.assertNotIn("未关注的热点", html)
+            path.write_text(html, encoding="utf-8")
             browser = playwright.chromium.launch()
             area = _report_image_area(browser, str(path))
             overview = area.locator(".summary-card").bounding_box()
@@ -262,6 +263,24 @@ class DashboardBrowserTests(unittest.TestCase):
                 ".merge-control", "#history-panel", "#rise-preview",
             ):
                 self.assertTrue(area.locator(selector).is_hidden(), selector)
+            page = browser.new_page(offline=True)
+            page.add_init_script("""localStorage.setItem('trendradar.navigation-keywords', '{"ids":[]}')""")
+            page.goto(path.as_uri() + "#all")
+            self.assertEqual(page.title(), "当日汇总 · TrendRadar")
+            self.assertEqual(page.locator(".dashboard-grid").inner_text(), text)
+            self.assertNotIn("超过 3 小时", text)
+            self.assertIn("部分来源失败：weibo", text)
+            self.assertEqual(page.get_by_role("link", name="新模型发布").get_attribute("href"), "https://example.com/model")
+            self.assertFalse(page.evaluate("Boolean(window.xss)"))
+            for width in (1440, 1024, 390, 320):
+                page.set_viewport_size({"width": width, "height": 844})
+                self.assertEqual(page.locator(".hero:visible, .site-header:visible, .site-footer:visible").count(), 0)
+                self.assertEqual(page.locator(".view:visible").all_inner_texts(), ["我的关注"])
+                self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                self.assertEqual(page.locator(".summary-card").bounding_box()["x"],
+                                 page.locator(".ranking-panel").bounding_box()["x"])
+                self.assertLess(page.locator(".summary-card").bounding_box()["y"],
+                                page.locator(".ranking-panel").bounding_box()["y"])
             browser.close()
 
     def test_search_source_new_filter_and_history_chart(self):

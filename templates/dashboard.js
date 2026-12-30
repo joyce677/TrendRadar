@@ -1,5 +1,6 @@
 const trends = JSON.parse(document.getElementById("trends-data").textContent);
 const history = JSON.parse(document.getElementById("history-data").textContent);
+const dailyReport = document.body.classList.contains("daily-report");
 const newsGroups = trends.trends || [];
 const historySeries = (history.series || []).slice().sort((a, b) => {
   const sum = (series) => series.points.reduce((total, point) => total + point.match_count, 0);
@@ -47,6 +48,7 @@ const preferenceKey = "trendradar.navigation-keywords";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 function readKeywords() {
   const all = new Set(configuredKeywords);
+  if (dailyReport) return all;
   let saved;
   try {
     saved = JSON.parse(localStorage.getItem(preferenceKey));
@@ -403,6 +405,7 @@ function renderResults() {
   emptyState.hidden = count > 0;
   emptyState.textContent = "暂时没有符合条件的新闻，试试调整关键词或清除筛选。";
   if (following && !selectedKeywords.size) emptyState.textContent = "还没有选择关键词。点击「自选」勾选你关注的关键词。";
+  if (dailyReport) emptyState.textContent = "今日暂无关注新闻。";
   if (view === "rising" && !rising.length) {
     emptyState.textContent = trends.compared_at ? "与上次同步相比，没有同平台排名上升的新闻。" : "还没有可对比的上一批数据，下一次同步后再来看。";
   }
@@ -501,7 +504,7 @@ const failedSources = trends.failed_sources || [];
 const status = document.getElementById("data-status");
 const statusParts = [];
 if (!validTime) statusParts.push("同步时间未知");
-else if (Date.now() - generatedAt.getTime() > 3 * 60 * 60 * 1000) statusParts.push("数据可能已超过 3 小时未更新");
+else if (!dailyReport && Date.now() - generatedAt.getTime() > 3 * 60 * 60 * 1000) statusParts.push("数据可能已超过 3 小时未更新");
 if (failedSources.length) statusParts.push(`部分来源失败：${failedSources.join("、")}`);
 status.textContent = statusParts.length ? statusParts.join(" · ") : "所有配置来源均已更新";
 status.classList.toggle("warning", statusParts.length > 0);
@@ -536,7 +539,12 @@ function route() {
   const chosen = views.find(button => button.dataset.view === location.hash.slice(1));
   switchView(chosen?.dataset.view || "following", false);
 }
-window.addEventListener("hashchange", route);
-renderRisingPreview();
-route();
-if (historyPanel.open) renderHistory();
+if (dailyReport) {
+  for (const button of views) button.disabled = true;
+  switchView("following", false);
+} else {
+  window.addEventListener("hashchange", route);
+  renderRisingPreview();
+  route();
+  if (historyPanel.open) renderHistory();
+}

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f8f6">
   <meta name="description" content="TrendRadar 热门新闻榜，查看我的关注、全部热点和飙升榜，追踪多平台新闻与七日趋势。">
-  <title>热门新闻榜 · TrendRadar</title>
+  <title>__PAGE_TITLE__ · TrendRadar</title>
   <style>
     :root { color-scheme: light; --red: #df2029; --red-soft: #fff0f0; --ink: #202020; --muted: #655f59; --line: #eaeae6; --paper: #f8f8f6; --header-height: 72px; --content-offset: calc(var(--header-height) + 24px); --panel-radius: 18px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); background: var(--paper); }
     * { box-sizing: border-box; }
@@ -253,7 +253,7 @@
       select { padding-right: 16px; padding-left: 6px; font-size: 10px; }
       .check { gap: 5px; font-size: 11px; }
     }
-    @media (max-width: 960px) {
+    @media __SINGLE_COLUMN__ {
       :root { --header-height: 74px; }
       .shell { padding: 0 28px; }
       .hero { min-height: 224px; padding: 32px 0; }
@@ -285,7 +285,16 @@
       .history-subtitle { margin-left: auto; }
       .history-toggle { margin-left: 15px; }
     }
+    .daily-report { padding: 24px 0; }
+    .daily-report .shell { max-width: 888px; }
+    .daily-report :is(.skip-link, .site-header, .hero, .keyword-sidebar, .controls, .results-toolbar,
+      .history-panel, .view[aria-pressed="false"], .merge-control, .site-footer) { display: none; }
+    .daily-report #overview-title { display: flex; grid-column: 1 / -1; padding-bottom: 18px; }
+    .daily-report .ranking-heading { position: relative; top: auto; }
+    .daily-report .view { cursor: default; }
     @media (max-width: 560px) {
+      .daily-report { padding: 16px 0; }
+      .daily-report .view svg { display: block; }
       :root { --header-height: 67px; --panel-radius: 16px; }
       .shell { padding: 0 18px; }
       .brand { gap: 8px; }
@@ -371,7 +380,7 @@
     }
   </style>
 </head>
-<body>
+<body class="__PAGE_CLASS__">
   <a class="skip-link" href="#results-title">跳至新闻榜单</a>
   <header class="site-header">
     <div class="shell header-inner">
