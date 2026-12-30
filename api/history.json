@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T11:22:51.991454+08:00",
+  "generated_at": "2026-12-30T19:42:01.535794+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
   "legacy_keywords": [
@@ -35,7 +35,7 @@
         },
         {
           "date": "2026-12-30",
-          "match_count": 16,
+          "match_count": 19,
           "complete": true,
           "failed_sources": []
         }
@@ -120,26 +120,6 @@
       ]
     },
     {
-      "keyword_group": "anthropic claude",
-      "id": "anthropic claude",
-      "points": [
-        {
-          "date": "2026-12-29",
-          "match_count": 4,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 3,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
       "keyword_group": "openai gpt",
       "id": "chatgpt openai",
       "points": [
@@ -159,7 +139,27 @@
         },
         {
           "date": "2026-12-30",
-          "match_count": 2,
+          "match_count": 3,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "anthropic claude",
+      "id": "anthropic claude",
+      "points": [
+        {
+          "date": "2026-12-29",
+          "match_count": 4,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 3,
           "complete": true,
           "failed_sources": []
         }
@@ -205,7 +205,33 @@
         },
         {
           "date": "2026-12-30",
-          "match_count": 0,
+          "match_count": 1,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "伊朗",
+      "id": "伊朗",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 3,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 2,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 1,
           "complete": true,
           "failed_sources": []
         }
@@ -250,32 +276,6 @@
         {
           "date": "2026-12-29",
           "match_count": 0,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 0,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "伊朗",
-      "id": "伊朗",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 3,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 2,
           "complete": false,
           "failed_sources": [
             "weibo"

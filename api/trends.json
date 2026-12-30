@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-30T11:22:51.991454+08:00",
-  "compared_at": "2026-12-30T08:00:00+08:00",
-  "total_titles_processed": 519,
-  "total_new_titles": 125,
+  "generated_at": "2026-12-30T19:42:01.535794+08:00",
+  "compared_at": "2026-12-30T11:22:00+08:00",
+  "total_titles_processed": 714,
+  "total_new_titles": 195,
   "failed_sources": [],
   "keyword_groups": [
     "特朗普",
     "美债",
     "美股",
     "谷歌 google gemini",
-    "anthropic claude",
     "openai gpt",
+    "anthropic claude",
     "DeepSeek 梁文锋",
     "智驾",
+    "伊朗",
     "黄金",
-    "美元",
-    "伊朗"
+    "美元"
   ],
   "trends": [
     {
       "keyword_group": "特朗普",
-      "match_count": 16,
+      "match_count": 19,
       "titles": [
         {
           "title": "特朗普威胁古巴“并未结束”",
@@ -28,13 +28,18 @@
           "source": "贴吧",
           "ranks": [
             2,
-            4
+            4,
+            3
           ],
-          "current_rank": 4,
-          "previous_rank": 2,
+          "current_rank": 3,
+          "previous_rank": 4,
           "is_new": false,
-          "appearance_count": 8,
-          "time_info": "[00时27分 ~ 11时22分]"
+          "appearance_count": 9,
+          "time_info": "[00时27分 ~ 19时42分]",
+          "run": {
+            "since": "2026-12-29T16:00:00+08:00",
+            "samples": 10
+          }
         },
         {
           "title": "美国打击古巴后，遭特朗普裁撤的美国之音紧急召回西语记者",
@@ -45,10 +50,25 @@
             8
           ],
           "current_rank": null,
-          "previous_rank": 8,
+          "previous_rank": null,
           "is_new": false,
           "appearance_count": 7,
           "time_info": "[00时27分 ~ 08时00分]"
+        },
+        {
+          "title": "特朗普谈拒签芯片管制法案原因",
+          "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28385468&amp;topic_name=%E7%89%B9%E6%9C%97%E6%99%AE%E8%B0%88%E6%8B%92%E7%AD%BE%E8%8A%AF%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E6%A1%88%E5%8E%9F%E5%9B%A0",
+          "source": "贴吧",
+          "ranks": [
+            12,
+            14,
+            28
+          ],
+          "current_rank": 28,
+          "previous_rank": 14,
+          "is_new": false,
+          "appearance_count": 9,
+          "time_info": "[00时27分 ~ 19时42分]"
         },
         {
           "title": "在特朗普眼里，古巴已经沦为转移矛盾的“流量耗材”",
@@ -58,22 +78,8 @@
             7,
             8
           ],
-          "current_rank": 8,
-          "previous_rank": 7,
-          "is_new": false,
-          "appearance_count": 8,
-          "time_info": "[00时27分 ~ 11时22分]"
-        },
-        {
-          "title": "特朗普谈拒签芯片管制法案原因",
-          "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28385468&amp;topic_name=%E7%89%B9%E6%9C%97%E6%99%AE%E8%B0%88%E6%8B%92%E7%AD%BE%E8%8A%AF%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E6%A1%88%E5%8E%9F%E5%9B%A0",
-          "source": "贴吧",
-          "ranks": [
-            12,
-            14
-          ],
-          "current_rank": 14,
-          "previous_rank": 12,
+          "current_rank": null,
+          "previous_rank": 8,
           "is_new": false,
           "appearance_count": 8,
           "time_info": "[00时27分 ~ 11时22分]"
@@ -85,7 +91,7 @@
           "ranks": [
             19
           ],
-          "current_rank": 19,
+          "current_rank": null,
           "previous_rank": 19,
           "is_new": false,
           "appearance_count": 8,
@@ -104,7 +110,7 @@
             15
           ],
           "current_rank": null,
-          "previous_rank": 15,
+          "previous_rank": null,
           "is_new": false,
           "appearance_count": 7,
           "time_info": "[00时27分 ~ 08时00分]"
@@ -118,7 +124,7 @@
             9
           ],
           "current_rank": null,
-          "previous_rank": 9,
+          "previous_rank": null,
           "is_new": false,
           "appearance_count": 7,
           "time_info": "[00时27分 ~ 08时00分]"
@@ -145,9 +151,9 @@
           "ranks": [
             4
           ],
-          "current_rank": 4,
-          "previous_rank": null,
-          "is_new": true,
+          "current_rank": null,
+          "previous_rank": 4,
+          "is_new": false,
           "appearance_count": 1,
           "time_info": "11时22分"
         },
@@ -169,6 +175,24 @@
           "time_info": "[00时27分 ~ 05时53分]"
         },
         {
+          "title": "特朗普重返白宫后对8国动火",
+          "url": "https://news.ifeng.com/c/8zGpaW3G92j",
+          "source": "凤凰网",
+          "ranks": [
+            7,
+            1
+          ],
+          "current_rank": 1,
+          "previous_rank": 7,
+          "is_new": false,
+          "appearance_count": 2,
+          "time_info": "[11时22分 ~ 19时42分]",
+          "run": {
+            "since": "2026-12-30T11:22:00+08:00",
+            "samples": 2
+          }
+        },
+        {
           "title": "特朗普短信令美国反华分子集体破防",
           "url": "https://www.toutiao.com/trending/7724509321103802931/",
           "source": "今日头条",
@@ -177,36 +201,28 @@
             29
           ],
           "current_rank": null,
-          "previous_rank": 29,
+          "previous_rank": null,
           "is_new": false,
           "appearance_count": 3,
           "time_info": "[04时52分 ~ 08时00分]"
-        },
-        {
-          "title": "特朗普重返白宫后对8国动火",
-          "url": "https://news.ifeng.com/c/8zGpaW3G92j",
-          "source": "凤凰网",
-          "ranks": [
-            7
-          ],
-          "current_rank": 7,
-          "previous_rank": null,
-          "is_new": true,
-          "appearance_count": 1,
-          "time_info": "11时22分"
         },
         {
           "title": "金正恩：对特朗普仍有“好感”，但立场不会变",
           "url": "https://news.ifeng.com/c/8zGrgdqdSeW",
           "source": "凤凰网",
           "ranks": [
-            9
+            9,
+            8
           ],
-          "current_rank": 9,
-          "previous_rank": null,
-          "is_new": true,
-          "appearance_count": 1,
-          "time_info": "11时22分"
+          "current_rank": 8,
+          "previous_rank": 9,
+          "is_new": false,
+          "appearance_count": 2,
+          "time_info": "[11时22分 ~ 19时42分]",
+          "run": {
+            "since": "2026-12-30T11:22:00+08:00",
+            "samples": 2
+          }
         },
         {
           "title": "金正恩称对特朗普仍有“好感”",
@@ -215,11 +231,37 @@
           "ranks": [
             10
           ],
+          "current_rank": null,
+          "previous_rank": 10,
+          "is_new": false,
+          "appearance_count": 1,
+          "time_info": "11时22分"
+        },
+        {
+          "title": "特朗普被曝考虑恢复对伊军事行动",
+          "url": "https://www.toutiao.com/trending/7721394500795269658/",
+          "source": "今日头条",
+          "ranks": [
+            10
+          ],
           "current_rank": 10,
           "previous_rank": null,
           "is_new": true,
           "appearance_count": 1,
-          "time_info": "11时22分"
+          "time_info": "19时42分"
+        },
+        {
+          "title": "打击古巴后特朗普称“不道歉”：美国自卫不需要他人许可",
+          "url": "https://m.thepaper.cn/newsDetail_forward_34813245",
+          "source": "澎湃新闻",
+          "ranks": [
+            14
+          ],
+          "current_rank": 14,
+          "previous_rank": null,
+          "is_new": true,
+          "appearance_count": 1,
+          "time_info": "19时42分"
         },
         {
           "title": "国台办回应台当局指责特朗普相关言论",
@@ -228,11 +270,24 @@
           "ranks": [
             15
           ],
-          "current_rank": 15,
+          "current_rank": null,
+          "previous_rank": 15,
+          "is_new": false,
+          "appearance_count": 1,
+          "time_info": "11时22分"
+        },
+        {
+          "title": "民主党重掌国会后第一仗：限制特朗普",
+          "url": "https://www.baidu.com/s?wd=%E6%B0%91%E4%B8%BB%E5%85%9A%E9%87%8D%E6%8E%8C%E5%9B%BD%E4%BC%9A%E5%90%8E%E7%AC%AC%E4%B8%80%E4%BB%97%EF%BC%9A%E9%99%90%E5%88%B6%E7%89%B9%E6%9C%97%E6%99%AE",
+          "source": "百度热搜",
+          "ranks": [
+            25
+          ],
+          "current_rank": 25,
           "previous_rank": null,
           "is_new": true,
           "appearance_count": 1,
-          "time_info": "11时22分"
+          "time_info": "19时42分"
         },
         {
           "title": "专家：特朗普需一场“胜利”转移视线",
@@ -254,6 +309,19 @@
       "match_count": 4,
       "titles": [
         {
+          "title": "AI担忧与美债收益率双重施压，标普年内首现“死叉”，网络安全股普涨，避险买盘推升美元",
+          "url": "https://wallstreetcn.com/articles/3789121",
+          "source": "华尔街见闻",
+          "ranks": [
+            1
+          ],
+          "current_rank": 1,
+          "previous_rank": 1,
+          "is_new": false,
+          "appearance_count": 2,
+          "time_info": "[11时22分 ~ 19时42分]"
+        },
+        {
           "title": "AI担忧与美债收益率双重施压，标普500年内首次“死亡交叉”，网络安全股普涨，黄金两连跌",
           "url": "https://wallstreetcn.com/articles/3789121",
           "source": "华尔街见闻",
@@ -262,23 +330,10 @@
             2
           ],
           "current_rank": null,
-          "previous_rank": 2,
+          "previous_rank": null,
           "is_new": false,
           "appearance_count": 2,
           "time_info": "[07时27分 ~ 08时00分]"
-        },
-        {
-          "title": "AI担忧与美债收益率双重施压，标普年内首现“死叉”，网络安全股普涨，避险买盘推升美元",
-          "url": "https://wallstreetcn.com/articles/3789121",
-          "source": "华尔街见闻",
-          "ranks": [
-            1
-          ],
-          "current_rank": 1,
-          "previous_rank": null,
-          "is_new": true,
-          "appearance_count": 1,
-          "time_info": "11时22分"
         },
         {
           "title": "古巴局势扰动，美股半导体指数跌1%，量子计算股上涨，金油齐涨，美债下挫",
@@ -303,15 +358,11 @@
             9,
             5
           ],
-          "current_rank": 5,
-          "previous_rank": 9,
+          "current_rank": null,
+          "previous_rank": 5,
           "is_new": false,
           "appearance_count": 3,
-          "time_info": "[07时27分 ~ 11时22分]",
-          "run": {
-            "since": "2026-12-30T07:27:00+08:00",
-            "samples": 3
-          }
+          "time_info": "[07时27分 ~ 11时22分]"
         }
       ]
     },
@@ -342,15 +393,11 @@
             10,
             12
           ],
-          "current_rank": 9,
-          "previous_rank": 12,
+          "current_rank": null,
+          "previous_rank": 9,
           "is_new": false,
           "appearance_count": 8,
-          "time_info": "[00时27分 ~ 11时22分]",
-          "run": {
-            "since": "2026-12-30T00:27:00+08:00",
-            "samples": 8
-          }
+          "time_info": "[00时27分 ~ 11时22分]"
         },
         {
           "title": "【早报】深夜全线走弱，美股、原油、黄金齐跌；2027年“国补”政策来了；事关央企稳市，国资委重磅发声",
@@ -361,15 +408,11 @@
             6,
             1
           ],
-          "current_rank": 1,
-          "previous_rank": 6,
+          "current_rank": null,
+          "previous_rank": 1,
           "is_new": false,
           "appearance_count": 3,
-          "time_info": "[07时27分 ~ 11时22分]",
-          "run": {
-            "since": "2026-12-30T07:27:00+08:00",
-            "samples": 3
-          }
+          "time_info": "[07时27分 ~ 11时22分]"
         },
         {
           "title": "美股连续第二日收跌 AI交易再遭冲击",
@@ -380,7 +423,7 @@
             21
           ],
           "current_rank": null,
-          "previous_rank": 21,
+          "previous_rank": null,
           "is_new": false,
           "appearance_count": 2,
           "time_info": "[07时27分 ~ 08时00分]"
@@ -398,9 +441,9 @@
           "ranks": [
             4
           ],
-          "current_rank": 4,
-          "previous_rank": null,
-          "is_new": true,
+          "current_rank": null,
+          "previous_rank": 4,
+          "is_new": false,
           "appearance_count": 1,
           "time_info": "11时22分"
         },
@@ -413,14 +456,10 @@
             6
           ],
           "current_rank": 6,
-          "previous_rank": 7,
+          "previous_rank": 6,
           "is_new": false,
-          "appearance_count": 2,
-          "time_info": "[08时00分 ~ 11时22分]",
-          "run": {
-            "since": "2026-12-30T08:00:00+08:00",
-            "samples": 2
-          }
+          "appearance_count": 3,
+          "time_info": "[08时00分 ~ 19时42分]"
         },
         {
           "title": "英伟达AI芯片霸主地位遭遇挑战！谷歌、AMD加紧抢夺市场 大客户开始寻找替代方案",
@@ -429,9 +468,56 @@
           "ranks": [
             11
           ],
-          "current_rank": 11,
+          "current_rank": null,
+          "previous_rank": 11,
+          "is_new": false,
+          "appearance_count": 1,
+          "time_info": "11时22分"
+        }
+      ]
+    },
+    {
+      "keyword_group": "openai gpt",
+      "match_count": 3,
+      "titles": [
+        {
+          "title": "如何看待 ChatGPT 输入框能预测用户下一句话？ 它能猜到用户要修改什么，为什么不一开始就做好？",
+          "url": "https://www.zhihu.com/question/2120977077507847315",
+          "source": "知乎",
+          "ranks": [
+            11,
+            12,
+            14
+          ],
+          "current_rank": null,
+          "previous_rank": null,
+          "is_new": false,
+          "appearance_count": 7,
+          "time_info": "[00时27分 ~ 08时00分]"
+        },
+        {
+          "title": "英伟达迎来另一强敌！OpenAI计划对外出售Jalapeno定制芯片",
+          "url": "https://www.cls.cn/detail/2576653",
+          "source": "财联社热门",
+          "ranks": [
+            13
+          ],
+          "current_rank": 13,
           "previous_rank": null,
           "is_new": true,
+          "appearance_count": 1,
+          "time_info": "19时42分"
+        },
+        {
+          "title": "怎么看金融时报曝 OpenAI 单季烧钱超 Anthropic 成立以来累计经营亏损，估值支撑不足？",
+          "url": "https://www.zhihu.com/question/2121190329999155538",
+          "source": "知乎",
+          "ranks": [
+            19
+          ],
+          "current_rank": null,
+          "previous_rank": 19,
+          "is_new": false,
           "appearance_count": 1,
           "time_info": "11时22分"
         }
@@ -450,10 +536,10 @@
             4
           ],
           "current_rank": 5,
-          "previous_rank": 4,
+          "previous_rank": 5,
           "is_new": false,
-          "appearance_count": 8,
-          "time_info": "[00时27分 ~ 11时22分]"
+          "appearance_count": 9,
+          "time_info": "[00时27分 ~ 19时42分]"
         },
         {
           "title": "Anthropic发布说明并道歉",
@@ -468,7 +554,7 @@
             10
           ],
           "current_rank": null,
-          "previous_rank": 10,
+          "previous_rank": null,
           "is_new": false,
           "appearance_count": 7,
           "time_info": "[00时27分 ~ 08时00分]"
@@ -489,40 +575,6 @@
       ]
     },
     {
-      "keyword_group": "openai gpt",
-      "match_count": 2,
-      "titles": [
-        {
-          "title": "如何看待 ChatGPT 输入框能预测用户下一句话？ 它能猜到用户要修改什么，为什么不一开始就做好？",
-          "url": "https://www.zhihu.com/question/2120977077507847315",
-          "source": "知乎",
-          "ranks": [
-            11,
-            12,
-            14
-          ],
-          "current_rank": null,
-          "previous_rank": 14,
-          "is_new": false,
-          "appearance_count": 7,
-          "time_info": "[00时27分 ~ 08时00分]"
-        },
-        {
-          "title": "怎么看金融时报曝 OpenAI 单季烧钱超 Anthropic 成立以来累计经营亏损，估值支撑不足？",
-          "url": "https://www.zhihu.com/question/2121190329999155538",
-          "source": "知乎",
-          "ranks": [
-            19
-          ],
-          "current_rank": 19,
-          "previous_rank": null,
-          "is_new": true,
-          "appearance_count": 1,
-          "time_info": "11时22分"
-        }
-      ]
-    },
-    {
       "keyword_group": "DeepSeek 梁文锋",
       "match_count": 1,
       "titles": [
@@ -536,10 +588,48 @@
             14
           ],
           "current_rank": null,
-          "previous_rank": 17,
+          "previous_rank": null,
           "is_new": false,
           "appearance_count": 7,
           "time_info": "[00时27分 ~ 08时00分]"
+        }
+      ]
+    },
+    {
+      "keyword_group": "智驾",
+      "match_count": 1,
+      "titles": [
+        {
+          "title": "智驾的护城河是什么",
+          "url": "https://www.toutiao.com/trending/7724995879479807516/",
+          "source": "今日头条",
+          "ranks": [
+            30
+          ],
+          "current_rank": 30,
+          "previous_rank": null,
+          "is_new": true,
+          "appearance_count": 1,
+          "time_info": "19时42分"
+        }
+      ]
+    },
+    {
+      "keyword_group": "伊朗",
+      "match_count": 1,
+      "titles": [
+        {
+          "title": "伊朗喊话向美国复仇",
+          "url": "https://www.toutiao.com/trending/7724204056440307746/",
+          "source": "今日头条",
+          "ranks": [
+            21
+          ],
+          "current_rank": 21,
+          "previous_rank": null,
+          "is_new": true,
+          "appearance_count": 1,
+          "time_info": "19时42分"
         }
       ]
     }
@@ -554,15 +644,11 @@
         23,
         21
       ],
-      "current_rank": 21,
-      "previous_rank": 23,
+      "current_rank": null,
+      "previous_rank": 21,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      },
       "cluster": 0
     },
     {
@@ -575,7 +661,7 @@
         1
       ],
       "current_rank": null,
-      "previous_rank": 1,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]",
@@ -589,7 +675,7 @@
         3
       ],
       "current_rank": null,
-      "previous_rank": 3,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -603,8 +689,8 @@
         7,
         2
       ],
-      "current_rank": 7,
-      "previous_rank": 4,
+      "current_rank": null,
+      "previous_rank": 7,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]",
@@ -623,7 +709,7 @@
         26
       ],
       "current_rank": null,
-      "previous_rank": 26,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]",
@@ -640,7 +726,7 @@
         7
       ],
       "current_rank": null,
-      "previous_rank": 7,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -657,7 +743,7 @@
         28
       ],
       "current_rank": null,
-      "previous_rank": 28,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]",
@@ -707,7 +793,7 @@
         5
       ],
       "current_rank": null,
-      "previous_rank": 5,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -720,7 +806,7 @@
         12
       ],
       "current_rank": null,
-      "previous_rank": 12,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -737,7 +823,7 @@
         20
       ],
       "current_rank": null,
-      "previous_rank": 20,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]",
@@ -785,7 +871,7 @@
         19
       ],
       "current_rank": null,
-      "previous_rank": 17,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -827,7 +913,7 @@
         21,
         11
       ],
-      "current_rank": 11,
+      "current_rank": null,
       "previous_rank": 11,
       "is_new": false,
       "appearance_count": 8,
@@ -875,7 +961,7 @@
         29
       ],
       "current_rank": null,
-      "previous_rank": 24,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 4,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -922,8 +1008,8 @@
         22,
         24
       ],
-      "current_rank": 29,
-      "previous_rank": null,
+      "current_rank": null,
+      "previous_rank": 29,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -968,7 +1054,7 @@
         14
       ],
       "current_rank": null,
-      "previous_rank": 14,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -986,7 +1072,7 @@
         10
       ],
       "current_rank": null,
-      "previous_rank": 10,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[03时10分 ~ 08时00分]",
@@ -1004,7 +1090,7 @@
         7
       ],
       "current_rank": null,
-      "previous_rank": 18,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[03时10分 ~ 08时00分]"
@@ -1020,7 +1106,7 @@
         27
       ],
       "current_rank": null,
-      "previous_rank": 27,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[03时10分 ~ 08时00分]"
@@ -1144,7 +1230,7 @@
         6
       ],
       "current_rank": null,
-      "previous_rank": 6,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[07时27分 ~ 08时00分]"
@@ -1170,8 +1256,8 @@
         2,
         5
       ],
-      "current_rank": 5,
-      "previous_rank": 2,
+      "current_rank": null,
+      "previous_rank": 5,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[08时00分 ~ 11时22分]"
@@ -1184,7 +1270,7 @@
         8
       ],
       "current_rank": null,
-      "previous_rank": 8,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分",
@@ -1198,7 +1284,7 @@
         9
       ],
       "current_rank": null,
-      "previous_rank": 9,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -1211,8 +1297,8 @@
         13,
         14
       ],
-      "current_rank": 14,
-      "previous_rank": 13,
+      "current_rank": null,
+      "previous_rank": 14,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[08时00分 ~ 11时22分]"
@@ -1225,8 +1311,8 @@
         16,
         17
       ],
-      "current_rank": 17,
-      "previous_rank": 16,
+      "current_rank": null,
+      "previous_rank": 17,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[08时00分 ~ 11时22分]"
@@ -1239,7 +1325,7 @@
         19
       ],
       "current_rank": null,
-      "previous_rank": 19,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -1252,7 +1338,7 @@
         22
       ],
       "current_rank": null,
-      "previous_rank": 22,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -1265,15 +1351,11 @@
         25,
         20
       ],
-      "current_rank": 20,
-      "previous_rank": 25,
+      "current_rank": null,
+      "previous_rank": 20,
       "is_new": false,
       "appearance_count": 2,
-      "time_info": "[08时00分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T08:00:00+08:00",
-        "samples": 2
-      }
+      "time_info": "[08时00分 ~ 11时22分]"
     },
     {
       "title": "上海新规前后同一路段打车相差20多元",
@@ -1283,7 +1365,7 @@
         30
       ],
       "current_rank": null,
-      "previous_rank": 30,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -1295,9 +1377,9 @@
       "ranks": [
         1
       ],
-      "current_rank": 1,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 1,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1308,9 +1390,9 @@
       "ranks": [
         2
       ],
-      "current_rank": 2,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 2,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1321,9 +1403,9 @@
       "ranks": [
         3
       ],
-      "current_rank": 3,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 3,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1334,9 +1416,9 @@
       "ranks": [
         6
       ],
-      "current_rank": 6,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 6,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1347,9 +1429,9 @@
       "ranks": [
         8
       ],
-      "current_rank": 8,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 8,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1360,9 +1442,9 @@
       "ranks": [
         9
       ],
-      "current_rank": 9,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 9,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1373,9 +1455,9 @@
       "ranks": [
         12
       ],
-      "current_rank": 12,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 12,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1386,9 +1468,9 @@
       "ranks": [
         13
       ],
-      "current_rank": 13,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 13,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1399,9 +1481,9 @@
       "ranks": [
         16
       ],
-      "current_rank": 16,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 16,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1412,9 +1494,9 @@
       "ranks": [
         18
       ],
-      "current_rank": 18,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 18,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1425,9 +1507,9 @@
       "ranks": [
         19
       ],
-      "current_rank": 19,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 19,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1438,9 +1520,9 @@
       "ranks": [
         22
       ],
-      "current_rank": 22,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 22,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1451,9 +1533,9 @@
       "ranks": [
         23
       ],
-      "current_rank": 23,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 23,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1464,9 +1546,9 @@
       "ranks": [
         24
       ],
-      "current_rank": 24,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 24,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1477,9 +1559,9 @@
       "ranks": [
         25
       ],
-      "current_rank": 25,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 25,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1490,9 +1572,9 @@
       "ranks": [
         26
       ],
-      "current_rank": 26,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 26,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1503,9 +1585,9 @@
       "ranks": [
         27
       ],
-      "current_rank": 27,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 27,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1516,9 +1598,9 @@
       "ranks": [
         28
       ],
-      "current_rank": 28,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 28,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -1529,11 +1611,367 @@
       "ranks": [
         30
       ],
-      "current_rank": 30,
+      "current_rank": null,
+      "previous_rank": 30,
+      "is_new": false,
+      "appearance_count": 1,
+      "time_info": "11时22分"
+    },
+    {
+      "title": "中国第三个800公里地铁城市来了",
+      "url": "https://www.toutiao.com/trending/7725012934664916523/",
+      "source": "今日头条",
+      "ranks": [
+        1
+      ],
+      "current_rank": 1,
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分"
+      "time_info": "19时42分"
+    },
+    {
+      "title": "洪磊任外交部副部长",
+      "url": "https://www.toutiao.com/trending/7725020768161038390/",
+      "source": "今日头条",
+      "ranks": [
+        2
+      ],
+      "current_rank": 2,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 78
+    },
+    {
+      "title": "数说中国经济新动能",
+      "url": "https://www.toutiao.com/trending/7724586456421023773/",
+      "source": "今日头条",
+      "ranks": [
+        3
+      ],
+      "current_rank": 3,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "金正恩以最强烈措辞谴责美国",
+      "url": "https://www.toutiao.com/trending/7724576055062855708/",
+      "source": "今日头条",
+      "ranks": [
+        4
+      ],
+      "current_rank": 4,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "《新闻联播》正在直播",
+      "url": "https://www.toutiao.com/trending/7724884475418656804/",
+      "source": "今日头条",
+      "ranks": [
+        5
+      ],
+      "current_rank": 5,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "孙怡否认插足吴宜泽恋情",
+      "url": "https://www.toutiao.com/trending/7725035267484225039/",
+      "source": "今日头条",
+      "ranks": [
+        6
+      ],
+      "current_rank": 6,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "俄称今年乌军损失超45万人",
+      "url": "https://www.toutiao.com/trending/7724881699418964019/",
+      "source": "今日头条",
+      "ranks": [
+        7
+      ],
+      "current_rank": 7,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "古巴的全民战争防御为何防不住",
+      "url": "https://www.toutiao.com/trending/7725021944449338921/",
+      "source": "今日头条",
+      "ranks": [
+        8
+      ],
+      "current_rank": 8,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "国台办痛斥台政客羞辱吴克群",
+      "url": "https://www.toutiao.com/trending/7724927935345738249/",
+      "source": "今日头条",
+      "ranks": [
+        9
+      ],
+      "current_rank": 9,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "“湖南耒阳供水注入有害物质”系谣言",
+      "url": "https://www.toutiao.com/trending/7725031833783500863/",
+      "source": "今日头条",
+      "ranks": [
+        11
+      ],
+      "current_rank": 11,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 87
+    },
+    {
+      "title": "兰州监狱服刑者被打后死亡案终审落槌",
+      "url": "https://www.toutiao.com/trending/7724919221974008329/",
+      "source": "今日头条",
+      "ranks": [
+        12
+      ],
+      "current_rank": 12,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "福建省纪委原书记魏晓奎被查",
+      "url": "https://www.toutiao.com/trending/7725003491227664418/",
+      "source": "今日头条",
+      "ranks": [
+        13
+      ],
+      "current_rank": 13,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 89
+    },
+    {
+      "title": "黄立行被证实彻底退休且无复出计划",
+      "url": "https://www.toutiao.com/trending/7724992740723884570/",
+      "source": "今日头条",
+      "ranks": [
+        14
+      ],
+      "current_rank": 14,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "人社部明确2027年工资发放要求",
+      "url": "https://www.toutiao.com/trending/7722066651323269683/",
+      "source": "今日头条",
+      "ranks": [
+        15
+      ],
+      "current_rank": 15,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "媒体评电视剧《美顺与长生》",
+      "url": "https://www.toutiao.com/trending/7724516890067877951/",
+      "source": "今日头条",
+      "ranks": [
+        16
+      ],
+      "current_rank": 16,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "金正恩：日本已成为东北亚和平毒瘤",
+      "url": "https://www.toutiao.com/trending/7724935476121207323/",
+      "source": "今日头条",
+      "ranks": [
+        17
+      ],
+      "current_rank": 17,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 93
+    },
+    {
+      "title": "古巴驻华大使谈美袭击中文说了6个字",
+      "url": "https://www.toutiao.com/trending/7724368550223396918/",
+      "source": "今日头条",
+      "ranks": [
+        18
+      ],
+      "current_rank": 18,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "摩尔线程终于赢了英伟达一次",
+      "url": "https://www.toutiao.com/trending/7725024652522688000/",
+      "source": "今日头条",
+      "ranks": [
+        19
+      ],
+      "current_rank": 19,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "明星集体卖惨为何公众不买账",
+      "url": "https://www.toutiao.com/trending/7724984273463152179/",
+      "source": "今日头条",
+      "ranks": [
+        20
+      ],
+      "current_rank": 20,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "邵永灵：鲁比奥走到政治生涯十字路口",
+      "url": "https://www.toutiao.com/trending/7724966727292816932/",
+      "source": "今日头条",
+      "ranks": [
+        22
+      ],
+      "current_rank": 22,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "刘浩存方否认与王安宇恋情",
+      "url": "https://www.toutiao.com/trending/7724161003730927657/",
+      "source": "今日头条",
+      "ranks": [
+        23
+      ],
+      "current_rank": 23,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "春晚为什么再次选择广州",
+      "url": "https://www.toutiao.com/trending/7725004823338159670/",
+      "source": "今日头条",
+      "ranks": [
+        24
+      ],
+      "current_rank": 24,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "2026年全球富豪大洗牌",
+      "url": "https://www.toutiao.com/trending/7725002291392545318/",
+      "source": "今日头条",
+      "ranks": [
+        25
+      ],
+      "current_rank": 25,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "九阳股份5天4跌停",
+      "url": "https://www.toutiao.com/trending/7724975472070279731/",
+      "source": "今日头条",
+      "ranks": [
+        26
+      ],
+      "current_rank": 26,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "投资顾问：A股黄白线分化明显",
+      "url": "https://www.toutiao.com/trending/7724993269566276122/",
+      "source": "今日头条",
+      "ranks": [
+        27
+      ],
+      "current_rank": 27,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "多国提醒民众备些现金",
+      "url": "https://www.toutiao.com/trending/7724216252604268607/",
+      "source": "今日头条",
+      "ranks": [
+        28
+      ],
+      "current_rank": 28,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 104
+    },
+    {
+      "title": "上个月刚卸任 “老虎”魏晓奎落马",
+      "url": "https://www.toutiao.com/trending/7725012532703809034/",
+      "source": "今日头条",
+      "ranks": [
+        29
+      ],
+      "current_rank": 29,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
     },
     {
       "title": "多家央国企股价跌入1元区 国资委出手",
@@ -1544,7 +1982,7 @@
         18
       ],
       "current_rank": null,
-      "previous_rank": 18,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]",
@@ -1559,7 +1997,7 @@
         15
       ],
       "current_rank": null,
-      "previous_rank": 15,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -1572,7 +2010,7 @@
         3
       ],
       "current_rank": null,
-      "previous_rank": 3,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -1588,7 +2026,7 @@
         19
       ],
       "current_rank": null,
-      "previous_rank": 19,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -1603,7 +2041,7 @@
         27
       ],
       "current_rank": null,
-      "previous_rank": 27,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]",
@@ -1616,7 +2054,7 @@
       "ranks": [
         6
       ],
-      "current_rank": 6,
+      "current_rank": null,
       "previous_rank": 6,
       "is_new": false,
       "appearance_count": 8,
@@ -1645,7 +2083,7 @@
         4
       ],
       "current_rank": null,
-      "previous_rank": 4,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -1663,7 +2101,7 @@
         25
       ],
       "current_rank": null,
-      "previous_rank": 25,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]",
@@ -1679,7 +2117,7 @@
         2
       ],
       "current_rank": null,
-      "previous_rank": 2,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]",
@@ -1693,7 +2131,7 @@
         11
       ],
       "current_rank": null,
-      "previous_rank": 11,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -1724,7 +2162,7 @@
         29
       ],
       "current_rank": null,
-      "previous_rank": 29,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 4,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -1741,7 +2179,7 @@
         18
       ],
       "current_rank": null,
-      "previous_rank": 22,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -1757,7 +2195,7 @@
         7
       ],
       "current_rank": null,
-      "previous_rank": 7,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -1773,7 +2211,7 @@
         20
       ],
       "current_rank": null,
-      "previous_rank": 20,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]",
@@ -1856,15 +2294,11 @@
         8,
         16
       ],
-      "current_rank": 8,
-      "previous_rank": 16,
+      "current_rank": null,
+      "previous_rank": 8,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "美国打古巴 不是为了雪茄",
@@ -1874,7 +2308,7 @@
         23
       ],
       "current_rank": null,
-      "previous_rank": 23,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -1980,7 +2414,7 @@
         28
       ],
       "current_rank": null,
-      "previous_rank": 28,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -2000,7 +2434,7 @@
       "is_new": false,
       "appearance_count": 5,
       "time_info": "[03时10分 ~ 07时27分]",
-      "cluster": 101
+      "cluster": 131
     },
     {
       "title": "刘德华演唱会半个港圈都来了",
@@ -2028,7 +2462,7 @@
         30
       ],
       "current_rank": null,
-      "previous_rank": 30,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 4,
       "time_info": "[03时10分 ~ 08时00分]"
@@ -2045,7 +2479,7 @@
         24
       ],
       "current_rank": null,
-      "previous_rank": 24,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[03时10分 ~ 08时00分]"
@@ -2204,7 +2638,7 @@
         1
       ],
       "current_rank": null,
-      "previous_rank": 1,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -2217,7 +2651,7 @@
         5
       ],
       "current_rank": null,
-      "previous_rank": 5,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -2230,7 +2664,7 @@
         8
       ],
       "current_rank": null,
-      "previous_rank": 8,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -2243,15 +2677,11 @@
         9,
         2
       ],
-      "current_rank": 2,
-      "previous_rank": 9,
+      "current_rank": null,
+      "previous_rank": 2,
       "is_new": false,
       "appearance_count": 2,
-      "time_info": "[08时00分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T08:00:00+08:00",
-        "samples": 2
-      }
+      "time_info": "[08时00分 ~ 11时22分]"
     },
     {
       "title": "NBA重磅交易！浓眉哥被交易至勇士",
@@ -2261,8 +2691,8 @@
         10,
         15
       ],
-      "current_rank": 15,
-      "previous_rank": 10,
+      "current_rank": null,
+      "previous_rank": 15,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[08时00分 ~ 11时22分]"
@@ -2275,8 +2705,8 @@
         12,
         19
       ],
-      "current_rank": 19,
-      "previous_rank": 12,
+      "current_rank": null,
+      "previous_rank": 19,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[08时00分 ~ 11时22分]"
@@ -2289,8 +2719,8 @@
         13,
         23
       ],
-      "current_rank": 23,
-      "previous_rank": 13,
+      "current_rank": null,
+      "previous_rank": 23,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[08时00分 ~ 11时22分]"
@@ -2303,7 +2733,7 @@
         14
       ],
       "current_rank": null,
-      "previous_rank": 14,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -2316,15 +2746,11 @@
         17,
         7
       ],
-      "current_rank": 7,
-      "previous_rank": 17,
+      "current_rank": null,
+      "previous_rank": 7,
       "is_new": false,
       "appearance_count": 2,
-      "time_info": "[08时00分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T08:00:00+08:00",
-        "samples": 2
-      }
+      "time_info": "[08时00分 ~ 11时22分]"
     },
     {
       "title": "因毛巾递晚 印度部长扇警卫耳光",
@@ -2334,15 +2760,11 @@
         21,
         17
       ],
-      "current_rank": 17,
-      "previous_rank": 21,
+      "current_rank": null,
+      "previous_rank": 17,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[08时00分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T08:00:00+08:00",
-        "samples": 2
-      },
       "cluster": 30
     },
     {
@@ -2353,7 +2775,7 @@
         26
       ],
       "current_rank": null,
-      "previous_rank": 26,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -2365,9 +2787,9 @@
       "ranks": [
         1
       ],
-      "current_rank": 1,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 1,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2378,9 +2800,9 @@
       "ranks": [
         3
       ],
-      "current_rank": 3,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 3,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2391,9 +2813,9 @@
       "ranks": [
         4
       ],
-      "current_rank": 4,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 4,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2404,9 +2826,9 @@
       "ranks": [
         5
       ],
-      "current_rank": 5,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 5,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2417,9 +2839,9 @@
       "ranks": [
         9
       ],
-      "current_rank": 9,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 9,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2430,9 +2852,9 @@
       "ranks": [
         10
       ],
-      "current_rank": 10,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 10,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2443,9 +2865,9 @@
       "ranks": [
         11
       ],
-      "current_rank": 11,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 11,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2456,9 +2878,9 @@
       "ranks": [
         12
       ],
-      "current_rank": 12,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 12,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2469,9 +2891,9 @@
       "ranks": [
         13
       ],
-      "current_rank": 13,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 13,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2482,9 +2904,9 @@
       "ranks": [
         14
       ],
-      "current_rank": 14,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 14,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2495,12 +2917,12 @@
       "ranks": [
         16
       ],
-      "current_rank": 16,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 16,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分",
-      "cluster": 134
+      "cluster": 164
     },
     {
       "title": "英法罕见不支持美国",
@@ -2509,9 +2931,9 @@
       "ranks": [
         18
       ],
-      "current_rank": 18,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 18,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2522,9 +2944,9 @@
       "ranks": [
         20
       ],
-      "current_rank": 20,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 20,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2535,12 +2957,12 @@
       "ranks": [
         21
       ],
-      "current_rank": 21,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 21,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分",
-      "cluster": 137
+      "cluster": 167
     },
     {
       "title": "冬天窗户紧闭为啥还是灌冷风",
@@ -2549,9 +2971,9 @@
       "ranks": [
         22
       ],
-      "current_rank": 22,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 22,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2562,9 +2984,9 @@
       "ranks": [
         24
       ],
-      "current_rank": 24,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 24,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2575,9 +2997,9 @@
       "ranks": [
         25
       ],
-      "current_rank": 25,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 25,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2588,9 +3010,9 @@
       "ranks": [
         26
       ],
-      "current_rank": 26,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 26,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2601,9 +3023,9 @@
       "ranks": [
         27
       ],
-      "current_rank": 27,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 27,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2614,9 +3036,9 @@
       "ranks": [
         28
       ],
-      "current_rank": 28,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 28,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2627,9 +3049,9 @@
       "ranks": [
         29
       ],
-      "current_rank": 29,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 29,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -2640,11 +3062,392 @@
       "ranks": [
         30
       ],
+      "current_rank": null,
+      "previous_rank": 30,
+      "is_new": false,
+      "appearance_count": 1,
+      "time_info": "11时22分"
+    },
+    {
+      "title": "2027年员工工资发放时间规定",
+      "url": "https://www.baidu.com/s?wd=2027%E5%B9%B4%E5%91%98%E5%B7%A5%E5%B7%A5%E8%B5%84%E5%8F%91%E6%94%BE%E6%97%B6%E9%97%B4%E8%A7%84%E5%AE%9A",
+      "source": "百度热搜",
+      "ranks": [
+        1
+      ],
+      "current_rank": 1,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "美团外卖、淘宝闪购、京东外卖被约谈",
+      "url": "https://www.baidu.com/s?wd=%E7%BE%8E%E5%9B%A2%E5%A4%96%E5%8D%96%E3%80%81%E6%B7%98%E5%AE%9D%E9%97%AA%E8%B4%AD%E3%80%81%E4%BA%AC%E4%B8%9C%E5%A4%96%E5%8D%96%E8%A2%AB%E7%BA%A6%E8%B0%88",
+      "source": "百度热搜",
+      "ranks": [
+        2
+      ],
+      "current_rank": 2,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "2026刷屏海外的“China+”",
+      "url": "https://www.baidu.com/s?wd=2026%E5%88%B7%E5%B1%8F%E6%B5%B7%E5%A4%96%E7%9A%84%E2%80%9CChina%2B%E2%80%9D",
+      "source": "百度热搜",
+      "ranks": [
+        3
+      ],
+      "current_rank": 3,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "“北冥有鱼”现实版",
+      "url": "https://www.baidu.com/s?wd=%E2%80%9C%E5%8C%97%E5%86%A5%E6%9C%89%E9%B1%BC%E2%80%9D%E7%8E%B0%E5%AE%9E%E7%89%88",
+      "source": "百度热搜",
+      "ranks": [
+        4
+      ],
+      "current_rank": 4,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "洪磊任外交部副部长",
+      "url": "https://www.baidu.com/s?wd=%E6%B4%AA%E7%A3%8A%E4%BB%BB%E5%A4%96%E4%BA%A4%E9%83%A8%E5%89%AF%E9%83%A8%E9%95%BF",
+      "source": "百度热搜",
+      "ranks": [
+        5
+      ],
+      "current_rank": 5,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 78
+    },
+    {
+      "title": "有银行紧急通知拔U盾",
+      "url": "https://www.baidu.com/s?wd=%E6%9C%89%E9%93%B6%E8%A1%8C%E7%B4%A7%E6%80%A5%E9%80%9A%E7%9F%A5%E6%8B%94U%E7%9B%BE",
+      "source": "百度热搜",
+      "ranks": [
+        6
+      ],
+      "current_rank": 6,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "福建省纪委原书记魏晓奎被查",
+      "url": "https://www.baidu.com/s?wd=%E7%A6%8F%E5%BB%BA%E7%9C%81%E7%BA%AA%E5%A7%94%E5%8E%9F%E4%B9%A6%E8%AE%B0%E9%AD%8F%E6%99%93%E5%A5%8E%E8%A2%AB%E6%9F%A5",
+      "source": "百度热搜",
+      "ranks": [
+        7
+      ],
+      "current_rank": 7,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 89
+    },
+    {
+      "title": "央视跨年晚会阵容",
+      "url": "https://www.baidu.com/s?wd=%E5%A4%AE%E8%A7%86%E8%B7%A8%E5%B9%B4%E6%99%9A%E4%BC%9A%E9%98%B5%E5%AE%B9",
+      "source": "百度热搜",
+      "ranks": [
+        8
+      ],
+      "current_rank": 8,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "2027年汽车国补来了",
+      "url": "https://www.baidu.com/s?wd=2027%E5%B9%B4%E6%B1%BD%E8%BD%A6%E5%9B%BD%E8%A1%A5%E6%9D%A5%E4%BA%86",
+      "source": "百度热搜",
+      "ranks": [
+        9
+      ],
+      "current_rank": 9,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "年轻人正扎堆前往阿勒泰",
+      "url": "https://www.baidu.com/s?wd=%E5%B9%B4%E8%BD%BB%E4%BA%BA%E6%AD%A3%E6%89%8E%E5%A0%86%E5%89%8D%E5%BE%80%E9%98%BF%E5%8B%92%E6%B3%B0",
+      "source": "百度热搜",
+      "ranks": [
+        10
+      ],
+      "current_rank": 10,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "湖南耒阳供水注入有害物质系谣言",
+      "url": "https://www.baidu.com/s?wd=%E6%B9%96%E5%8D%97%E8%80%92%E9%98%B3%E4%BE%9B%E6%B0%B4%E6%B3%A8%E5%85%A5%E6%9C%89%E5%AE%B3%E7%89%A9%E8%B4%A8%E7%B3%BB%E8%B0%A3%E8%A8%80",
+      "source": "百度热搜",
+      "ranks": [
+        11
+      ],
+      "current_rank": 11,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 87
+    },
+    {
+      "title": "女子公筷吃散装区面食 超市整盆销毁",
+      "url": "https://www.baidu.com/s?wd=%E5%A5%B3%E5%AD%90%E5%85%AC%E7%AD%B7%E5%90%83%E6%95%A3%E8%A3%85%E5%8C%BA%E9%9D%A2%E9%A3%9F+%E8%B6%85%E5%B8%82%E6%95%B4%E7%9B%86%E9%94%80%E6%AF%81",
+      "source": "百度热搜",
+      "ranks": [
+        12
+      ],
+      "current_rank": 12,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 184
+    },
+    {
+      "title": "孙怡承认对吴宜泽有过好感聊过天",
+      "url": "https://www.baidu.com/s?wd=%E5%AD%99%E6%80%A1%E6%89%BF%E8%AE%A4%E5%AF%B9%E5%90%B4%E5%AE%9C%E6%B3%BD%E6%9C%89%E8%BF%87%E5%A5%BD%E6%84%9F%E8%81%8A%E8%BF%87%E5%A4%A9",
+      "source": "百度热搜",
+      "ranks": [
+        13
+      ],
+      "current_rank": 13,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "新年仪式感拉满了",
+      "url": "https://www.baidu.com/s?wd=%E6%96%B0%E5%B9%B4%E4%BB%AA%E5%BC%8F%E6%84%9F%E6%8B%89%E6%BB%A1%E4%BA%86",
+      "source": "百度热搜",
+      "ranks": [
+        14
+      ],
+      "current_rank": 14,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "上海奉贤区发生2.0级地震",
+      "url": "https://www.baidu.com/s?wd=%E4%B8%8A%E6%B5%B7%E5%A5%89%E8%B4%A4%E5%8C%BA%E5%8F%91%E7%94%9F2.0%E7%BA%A7%E5%9C%B0%E9%9C%87",
+      "source": "百度热搜",
+      "ranks": [
+        15
+      ],
+      "current_rank": 15,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "孙怡曾反复确认吴宜泽是不是单身",
+      "url": "https://www.baidu.com/s?wd=%E5%AD%99%E6%80%A1%E6%9B%BE%E5%8F%8D%E5%A4%8D%E7%A1%AE%E8%AE%A4%E5%90%B4%E5%AE%9C%E6%B3%BD%E6%98%AF%E4%B8%8D%E6%98%AF%E5%8D%95%E8%BA%AB",
+      "source": "百度热搜",
+      "ranks": [
+        16
+      ],
+      "current_rank": 16,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "兰州服刑者被打死案终审 四狱警获刑",
+      "url": "https://www.baidu.com/s?wd=%E5%85%B0%E5%B7%9E%E6%9C%8D%E5%88%91%E8%80%85%E8%A2%AB%E6%89%93%E6%AD%BB%E6%A1%88%E7%BB%88%E5%AE%A1+%E5%9B%9B%E7%8B%B1%E8%AD%A6%E8%8E%B7%E5%88%91",
+      "source": "百度热搜",
+      "ranks": [
+        17
+      ],
+      "current_rank": 17,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "孙怡已和吴宜泽断联多月",
+      "url": "https://www.baidu.com/s?wd=%E5%AD%99%E6%80%A1%E5%B7%B2%E5%92%8C%E5%90%B4%E5%AE%9C%E6%B3%BD%E6%96%AD%E8%81%94%E5%A4%9A%E6%9C%88",
+      "source": "百度热搜",
+      "ranks": [
+        18
+      ],
+      "current_rank": 18,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "跨年寒潮来袭",
+      "url": "https://www.baidu.com/s?wd=%E8%B7%A8%E5%B9%B4%E5%AF%92%E6%BD%AE%E6%9D%A5%E8%A2%AD",
+      "source": "百度热搜",
+      "ranks": [
+        19
+      ],
+      "current_rank": 19,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "马宁任中国足协裁判委员会主任",
+      "url": "https://www.baidu.com/s?wd=%E9%A9%AC%E5%AE%81%E4%BB%BB%E4%B8%AD%E5%9B%BD%E8%B6%B3%E5%8D%8F%E8%A3%81%E5%88%A4%E5%A7%94%E5%91%98%E4%BC%9A%E4%B8%BB%E4%BB%BB",
+      "source": "百度热搜",
+      "ranks": [
+        20
+      ],
+      "current_rank": 20,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "女大学生住青旅 老板称陪睡可减房费",
+      "url": "https://www.baidu.com/s?wd=%E5%A5%B3%E5%A4%A7%E5%AD%A6%E7%94%9F%E4%BD%8F%E9%9D%92%E6%97%85+%E8%80%81%E6%9D%BF%E7%A7%B0%E9%99%AA%E7%9D%A1%E5%8F%AF%E5%87%8F%E6%88%BF%E8%B4%B9",
+      "source": "百度热搜",
+      "ranks": [
+        21
+      ],
+      "current_rank": 21,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "重要排名公布：中美英位居世界前三",
+      "url": "https://www.baidu.com/s?wd=%E9%87%8D%E8%A6%81%E6%8E%92%E5%90%8D%E5%85%AC%E5%B8%83%EF%BC%9A%E4%B8%AD%E7%BE%8E%E8%8B%B1%E4%BD%8D%E5%B1%85%E4%B8%96%E7%95%8C%E5%89%8D%E4%B8%89",
+      "source": "百度热搜",
+      "ranks": [
+        22
+      ],
+      "current_rank": 22,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "谁在为“幽灵外卖”开门",
+      "url": "https://www.baidu.com/s?wd=%E8%B0%81%E5%9C%A8%E4%B8%BA%E2%80%9C%E5%B9%BD%E7%81%B5%E5%A4%96%E5%8D%96%E2%80%9D%E5%BC%80%E9%97%A8",
+      "source": "百度热搜",
+      "ranks": [
+        23
+      ],
+      "current_rank": 23,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "高静宇被“双开”：以公权力谋取私利",
+      "url": "https://www.baidu.com/s?wd=%E9%AB%98%E9%9D%99%E5%AE%87%E8%A2%AB%E2%80%9C%E5%8F%8C%E5%BC%80%E2%80%9D%EF%BC%9A%E4%BB%A5%E5%85%AC%E6%9D%83%E5%8A%9B%E8%B0%8B%E5%8F%96%E7%A7%81%E5%88%A9",
+      "source": "百度热搜",
+      "ranks": [
+        24
+      ],
+      "current_rank": 24,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "元旦假期上海降温可达寒潮级别",
+      "url": "https://www.baidu.com/s?wd=%E5%85%83%E6%97%A6%E5%81%87%E6%9C%9F%E4%B8%8A%E6%B5%B7%E9%99%8D%E6%B8%A9%E5%8F%AF%E8%BE%BE%E5%AF%92%E6%BD%AE%E7%BA%A7%E5%88%AB",
+      "source": "百度热搜",
+      "ranks": [
+        26
+      ],
+      "current_rank": 26,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "凌晨收到验证码 卡上超10万元被转走",
+      "url": "https://www.baidu.com/s?wd=%E5%87%8C%E6%99%A8%E6%94%B6%E5%88%B0%E9%AA%8C%E8%AF%81%E7%A0%81+%E5%8D%A1%E4%B8%8A%E8%B6%8510%E4%B8%87%E5%85%83%E8%A2%AB%E8%BD%AC%E8%B5%B0",
+      "source": "百度热搜",
+      "ranks": [
+        27
+      ],
+      "current_rank": 27,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "美古谈判内幕曝光",
+      "url": "https://www.baidu.com/s?wd=%E7%BE%8E%E5%8F%A4%E8%B0%88%E5%88%A4%E5%86%85%E5%B9%95%E6%9B%9D%E5%85%89",
+      "source": "百度热搜",
+      "ranks": [
+        28
+      ],
+      "current_rank": 28,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "谁给美国发了对外动武“许可证”",
+      "url": "https://www.baidu.com/s?wd=%E8%B0%81%E7%BB%99%E7%BE%8E%E5%9B%BD%E5%8F%91%E4%BA%86%E5%AF%B9%E5%A4%96%E5%8A%A8%E6%AD%A6%E2%80%9C%E8%AE%B8%E5%8F%AF%E8%AF%81%E2%80%9D",
+      "source": "百度热搜",
+      "ranks": [
+        29
+      ],
+      "current_rank": 29,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "中国海警位中国台湾岛海域执法巡查",
+      "url": "https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E6%B5%B7%E8%AD%A6%E4%BD%8D%E4%B8%AD%E5%9B%BD%E5%8F%B0%E6%B9%BE%E5%B2%9B%E6%B5%B7%E5%9F%9F%E6%89%A7%E6%B3%95%E5%B7%A1%E6%9F%A5",
+      "source": "百度热搜",
+      "ranks": [
+        30
+      ],
       "current_rank": 30,
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分"
+      "time_info": "19时42分"
     },
     {
       "title": "华尔街见闻早餐FM-Radio | 2026年12月29日",
@@ -2669,8 +3472,8 @@
         2,
         1
       ],
-      "current_rank": 3,
-      "previous_rank": 1,
+      "current_rank": null,
+      "previous_rank": 3,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -2684,7 +3487,7 @@
         3
       ],
       "current_rank": null,
-      "previous_rank": 3,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -2698,8 +3501,8 @@
         7,
         5
       ],
-      "current_rank": 7,
-      "previous_rank": 5,
+      "current_rank": null,
+      "previous_rank": 7,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -2713,7 +3516,7 @@
         7
       ],
       "current_rank": null,
-      "previous_rank": 8,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -2727,7 +3530,7 @@
         10
       ],
       "current_rank": null,
-      "previous_rank": 10,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -2741,8 +3544,8 @@
         9,
         8
       ],
-      "current_rank": 10,
-      "previous_rank": 9,
+      "current_rank": null,
+      "previous_rank": 10,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -2753,13 +3556,18 @@
       "source": "华尔街见闻",
       "ranks": [
         9,
-        6
+        6,
+        7
       ],
-      "current_rank": 9,
-      "previous_rank": 6,
+      "current_rank": 7,
+      "previous_rank": 9,
       "is_new": false,
-      "appearance_count": 3,
-      "time_info": "[07时27分 ~ 11时22分]"
+      "appearance_count": 4,
+      "time_info": "[07时27分 ~ 19时42分]",
+      "run": {
+        "since": "2026-12-30T07:27:00+08:00",
+        "samples": 4
+      }
     },
     {
       "title": "华尔街见闻早餐FM-Radio | 2026年12月30日",
@@ -2769,27 +3577,51 @@
         2
       ],
       "current_rank": 2,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "previous_rank": 2,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
     },
     {
       "title": "史无前例！美国五大AI巨头CEO首次同台，2月9日直面民主党主导的国会“烤问”",
       "url": "https://wallstreetcn.com/articles/3789167",
       "source": "华尔街见闻",
       "ranks": [
-        4
+        4,
+        3
       ],
-      "current_rank": 4,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "current_rank": 3,
+      "previous_rank": 4,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]",
+      "run": {
+        "since": "2026-12-30T11:22:00+08:00",
+        "samples": 2
+      }
     },
     {
       "title": "明年，冰箱、电视、手机、燃油车等退出国补",
       "url": "https://wallstreetcn.com/articles/3789175",
+      "source": "华尔街见闻",
+      "ranks": [
+        8,
+        4
+      ],
+      "current_rank": 4,
+      "previous_rank": 8,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]",
+      "run": {
+        "since": "2026-12-30T11:22:00+08:00",
+        "samples": 2
+      },
+      "cluster": 167
+    },
+    {
+      "title": "2026营收破万亿！华为2027年战略定调：聚焦AI算力基建，突破供应瓶颈（附全文）",
+      "url": "https://wallstreetcn.com/articles/3789189",
       "source": "华尔街见闻",
       "ranks": [
         8
@@ -2798,8 +3630,34 @@
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分",
-      "cluster": 137
+      "time_info": "19时42分"
+    },
+    {
+      "title": "2027年“两新”政策发布：新购新能源乘用车和皮卡获支持，家庭清洁机器人纳入补助范围",
+      "url": "https://wallstreetcn.com/articles/3789144",
+      "source": "华尔街见闻",
+      "ranks": [
+        9
+      ],
+      "current_rank": 9,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 220
+    },
+    {
+      "title": "微软AI掌门人预言：超级智能明年底前到来，8月是白领工作自动化的分水岭，普通人早点做准备",
+      "url": "https://wallstreetcn.com/articles/3789184",
+      "source": "华尔街见闻",
+      "ranks": [
+        10
+      ],
+      "current_rank": 10,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
     },
     {
       "title": "新闻背景丨美古关系紧张加剧时间线",
@@ -2823,7 +3681,7 @@
         1,
         4
       ],
-      "current_rank": 4,
+      "current_rank": null,
       "previous_rank": 4,
       "is_new": false,
       "appearance_count": 8,
@@ -2839,7 +3697,7 @@
         5,
         6
       ],
-      "current_rank": 6,
+      "current_rank": null,
       "previous_rank": 6,
       "is_new": false,
       "appearance_count": 8,
@@ -2856,8 +3714,8 @@
         7,
         8
       ],
-      "current_rank": 8,
-      "previous_rank": 7,
+      "current_rank": null,
+      "previous_rank": 8,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -2872,15 +3730,11 @@
         7,
         8
       ],
-      "current_rank": 7,
-      "previous_rank": 8,
+      "current_rank": null,
+      "previous_rank": 7,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "王毅：反对美国任意对古巴使用武力，谴责一切公然违反国际法的行径",
@@ -2893,7 +3747,7 @@
         9
       ],
       "current_rank": null,
-      "previous_rank": 9,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -2909,7 +3763,7 @@
         10
       ],
       "current_rank": null,
-      "previous_rank": 10,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -2925,7 +3779,7 @@
         12
       ],
       "current_rank": null,
-      "previous_rank": 12,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -2955,7 +3809,7 @@
         13
       ],
       "current_rank": null,
-      "previous_rank": 13,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -2970,7 +3824,7 @@
         14
       ],
       "current_rank": null,
-      "previous_rank": 14,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -2984,15 +3838,11 @@
         13,
         16
       ],
-      "current_rank": 12,
-      "previous_rank": 16,
+      "current_rank": null,
+      "previous_rank": 12,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "歌手陈楚生遭“开盒”，违法人员被行拘十日",
@@ -3003,15 +3853,11 @@
         14,
         17
       ],
-      "current_rank": 14,
-      "previous_rank": 17,
+      "current_rank": null,
+      "previous_rank": 14,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "羊年春晚分会场发布",
@@ -3022,15 +3868,11 @@
         15,
         18
       ],
-      "current_rank": 15,
-      "previous_rank": 18,
+      "current_rank": null,
+      "previous_rank": 15,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "逝者｜谭秦东离世：生命脆弱，我们曾经彼此温暖",
@@ -3041,15 +3883,11 @@
         12,
         10
       ],
-      "current_rank": 10,
-      "previous_rank": 15,
+      "current_rank": null,
+      "previous_rank": 10,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "李乃文批一些演员表演比不上AI，人民日报：不对词不走戏，不只是表演问题",
@@ -3061,7 +3899,7 @@
         20
       ],
       "current_rank": null,
-      "previous_rank": 20,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -3074,8 +3912,8 @@
         17,
         20
       ],
-      "current_rank": 20,
-      "previous_rank": null,
+      "current_rank": null,
+      "previous_rank": 20,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -3086,13 +3924,18 @@
       "source": "澎湃新闻",
       "ranks": [
         18,
-        17
+        17,
+        9
       ],
-      "current_rank": 17,
-      "previous_rank": null,
+      "current_rank": 9,
+      "previous_rank": 17,
       "is_new": false,
-      "appearance_count": 6,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 7,
+      "time_info": "[00时27分 ~ 19时42分]",
+      "run": {
+        "since": "2026-12-30T11:22:00+08:00",
+        "samples": 2
+      }
     },
     {
       "title": "47岁谭秦东因突发心脏骤停离世，两年前曾感慨死里逃生",
@@ -3101,8 +3944,8 @@
       "ranks": [
         19
       ],
-      "current_rank": 19,
-      "previous_rank": null,
+      "current_rank": null,
+      "previous_rank": 19,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -3131,10 +3974,10 @@
         2
       ],
       "current_rank": 11,
-      "previous_rank": 2,
+      "previous_rank": 11,
       "is_new": false,
-      "appearance_count": 7,
-      "time_info": "[03时10分 ~ 11时22分]"
+      "appearance_count": 8,
+      "time_info": "[03时10分 ~ 19时42分]"
     },
     {
       "title": "受贿1.96亿余元，海南省委原常委、秘书长倪强一审被判死缓",
@@ -3144,15 +3987,11 @@
         16,
         19
       ],
-      "current_rank": 16,
-      "previous_rank": 19,
+      "current_rank": null,
+      "previous_rank": 16,
       "is_new": false,
       "appearance_count": 7,
-      "time_info": "[03时10分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T03:10:00+08:00",
-        "samples": 7
-      }
+      "time_info": "[03时10分 ~ 11时22分]"
     },
     {
       "title": "言短意长丨档案查不到，不能又让群众自证“我妈是我妈”",
@@ -3162,11 +4001,15 @@
         2,
         1
       ],
-      "current_rank": 2,
-      "previous_rank": 1,
+      "current_rank": 1,
+      "previous_rank": 2,
       "is_new": false,
-      "appearance_count": 3,
-      "time_info": "[07时27分 ~ 11时22分]"
+      "appearance_count": 4,
+      "time_info": "[07时27分 ~ 19时42分]",
+      "run": {
+        "since": "2026-12-30T07:27:00+08:00",
+        "samples": 4
+      }
     },
     {
       "title": "澎湃早晚报·年终呈现丨2026，时代近景与我们的生活",
@@ -3174,13 +4017,18 @@
       "source": "澎湃新闻",
       "ranks": [
         4,
-        3
+        3,
+        2
       ],
-      "current_rank": 3,
+      "current_rank": 2,
       "previous_rank": 3,
       "is_new": false,
-      "appearance_count": 3,
-      "time_info": "[07时27分 ~ 11时22分]"
+      "appearance_count": 4,
+      "time_info": "[07时27分 ~ 19时42分]",
+      "run": {
+        "since": "2026-12-30T07:27:00+08:00",
+        "samples": 4
+      }
     },
     {
       "title": "南京警方：“南大碎尸案”仍在持续盯办中",
@@ -3191,15 +4039,11 @@
         11,
         9
       ],
-      "current_rank": 9,
-      "previous_rank": 11,
+      "current_rank": null,
+      "previous_rank": 9,
       "is_new": false,
       "appearance_count": 3,
-      "time_info": "[07时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T07:27:00+08:00",
-        "samples": 3
-      }
+      "time_info": "[07时27分 ~ 11时22分]"
     },
     {
       "title": "剧版《哈利·波特》上线即陷争议：看或不看，成了一道“道德消费”题",
@@ -3208,7 +4052,7 @@
       "ranks": [
         5
       ],
-      "current_rank": 5,
+      "current_rank": null,
       "previous_rank": 5,
       "is_new": false,
       "appearance_count": 2,
@@ -3221,9 +4065,9 @@
       "ranks": [
         1
       ],
-      "current_rank": 1,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 1,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -3232,17 +4076,171 @@
       "url": "https://m.thepaper.cn/newsDetail_forward_34812015",
       "source": "澎湃新闻",
       "ranks": [
+        13,
+        5
+      ],
+      "current_rank": 5,
+      "previous_rank": 13,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]",
+      "run": {
+        "since": "2026-12-30T11:22:00+08:00",
+        "samples": 2
+      }
+    },
+    {
+      "title": "言短意长｜“质保五年”是商标？“10-9枚”是减号？别把文字游戏玩成生意经",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34811223",
+      "source": "澎湃新闻",
+      "ranks": [
+        18,
+        10
+      ],
+      "current_rank": 10,
+      "previous_rank": 18,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]",
+      "run": {
+        "since": "2026-12-30T11:22:00+08:00",
+        "samples": 2
+      }
+    },
+    {
+      "title": "2026年度图片｜我们度过了怎样的一年③：水火未退",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34769070",
+      "source": "澎湃新闻",
+      "ranks": [
+        3
+      ],
+      "current_rank": 3,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "澎湃评论年终策划︱在答案过剩的年代，保留思考的耐心",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34801875",
+      "source": "澎湃新闻",
+      "ranks": [
+        4
+      ],
+      "current_rank": 4,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "马上评｜李阳下跪？环卫工人不是流量道具",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34812578",
+      "source": "澎湃新闻",
+      "ranks": [
+        6
+      ],
+      "current_rank": 6,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "福建省委原常委、省纪委原书记魏晓奎被查",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34815302",
+      "source": "澎湃新闻",
+      "ranks": [
+        7
+      ],
+      "current_rank": 7,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "国家卫健委：到2030年力争实现65至74岁老年人存留牙数达24颗及以上",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34812827",
+      "source": "澎湃新闻",
+      "ranks": [
+        8
+      ],
+      "current_rank": 8,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "言短意长｜用8元电话套餐，怎么就成了“低端客户”？",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34812847",
+      "source": "澎湃新闻",
+      "ranks": [
+        12
+      ],
+      "current_rank": 12,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "兰州狱警殴打服刑者致死案终审落槌：四狱警均获刑，最高十一年半",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34814710",
+      "source": "澎湃新闻",
+      "ranks": [
         13
       ],
       "current_rank": 13,
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分"
+      "time_info": "19时42分"
     },
     {
-      "title": "言短意长｜“质保五年”是商标？“10-9枚”是减号？别把文字游戏玩成生意经",
-      "url": "https://m.thepaper.cn/newsDetail_forward_34811223",
+      "title": "国台办：一些“青鸟”网民已成台湾社会“毒瘤”",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34813342",
+      "source": "澎湃新闻",
+      "ranks": [
+        15
+      ],
+      "current_rank": 15,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "太原四百余年古塔遭涂写“愿吾儿金榜题名”，双塔博物馆回应",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34814455",
+      "source": "澎湃新闻",
+      "ranks": [
+        16
+      ],
+      "current_rank": 16,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "2027年“两新”政策发布，新购新能源乘用车、家庭清洁机器人等纳入“国补”",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34809722",
+      "source": "澎湃新闻",
+      "ranks": [
+        17
+      ],
+      "current_rank": 17,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 220
+    },
+    {
+      "title": "联合国安理会就古巴局势举行紧急会议，古特雷斯发声",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34811478",
       "source": "澎湃新闻",
       "ranks": [
         18
@@ -3251,7 +4249,33 @@
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分"
+      "time_info": "19时42分"
+    },
+    {
+      "title": "当AI黑手来敲门｜AI是怎么“黑化”的？银企直联为何没防住？",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34810533",
+      "source": "澎湃新闻",
+      "ranks": [
+        19
+      ],
+      "current_rank": 19,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "新华日报：对网传“南大碎尸案”进展，这次南京警方没有辟谣",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34811485",
+      "source": "澎湃新闻",
+      "ranks": [
+        20
+      ],
+      "current_rank": 20,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
     },
     {
       "title": "匿名证大黎曼猜想者疑为莱文特",
@@ -3262,8 +4286,8 @@
         3,
         26
       ],
-      "current_rank": 26,
-      "previous_rank": 1,
+      "current_rank": null,
+      "previous_rank": 26,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -3277,8 +4301,8 @@
         3,
         10
       ],
-      "current_rank": 10,
-      "previous_rank": 3,
+      "current_rank": null,
+      "previous_rank": 10,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -3296,8 +4320,8 @@
         16,
         21
       ],
-      "current_rank": 21,
-      "previous_rank": 16,
+      "current_rank": null,
+      "previous_rank": 21,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -3312,8 +4336,8 @@
         7,
         24
       ],
-      "current_rank": 24,
-      "previous_rank": 4,
+      "current_rank": null,
+      "previous_rank": 24,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -3326,8 +4350,8 @@
         5,
         6
       ],
-      "current_rank": 6,
-      "previous_rank": 5,
+      "current_rank": null,
+      "previous_rank": 6,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -3341,13 +4365,14 @@
         3,
         1,
         2,
-        11
+        11,
+        24
       ],
-      "current_rank": 11,
-      "previous_rank": 2,
+      "current_rank": 24,
+      "previous_rank": 11,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "AI解题当量超十个黎曼猜想",
@@ -3361,7 +4386,7 @@
         17
       ],
       "current_rank": null,
-      "previous_rank": 17,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -3378,10 +4403,10 @@
         19
       ],
       "current_rank": 19,
-      "previous_rank": 6,
+      "previous_rank": 19,
       "is_new": false,
-      "appearance_count": 7,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 8,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "匿名帐号发布1816万行Lean代码",
@@ -3395,7 +4420,7 @@
         8
       ],
       "current_rank": null,
-      "previous_rank": 8,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -3413,7 +4438,7 @@
         27
       ],
       "current_rank": null,
-      "previous_rank": 27,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -3426,7 +4451,7 @@
         11,
         25
       ],
-      "current_rank": 25,
+      "current_rank": null,
       "previous_rank": 25,
       "is_new": false,
       "appearance_count": 8,
@@ -3442,10 +4467,10 @@
         22
       ],
       "current_rank": 22,
-      "previous_rank": null,
+      "previous_rank": 22,
       "is_new": false,
-      "appearance_count": 3,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 4,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "假如孔乙己成为当代程序员",
@@ -3455,13 +4480,14 @@
         13,
         24,
         12,
-        23
+        23,
+        25
       ],
-      "current_rank": 23,
-      "previous_rank": 12,
+      "current_rank": 25,
+      "previous_rank": 23,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "各方如何关切美国打击古巴",
@@ -3474,8 +4500,8 @@
         11,
         17
       ],
-      "current_rank": 17,
-      "previous_rank": 11,
+      "current_rank": null,
+      "previous_rank": 17,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -3491,15 +4517,11 @@
         14,
         29
       ],
-      "current_rank": 12,
-      "previous_rank": 29,
+      "current_rank": null,
+      "previous_rank": 12,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "年终做顿家常饭聊今年变化",
@@ -3513,8 +4535,8 @@
         19,
         20
       ],
-      "current_rank": 20,
-      "previous_rank": 19,
+      "current_rank": null,
+      "previous_rank": 20,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -3530,11 +4552,11 @@
         10,
         18
       ],
-      "current_rank": null,
-      "previous_rank": 18,
+      "current_rank": 17,
+      "previous_rank": null,
       "is_new": false,
-      "appearance_count": 7,
-      "time_info": "[00时27分 ~ 08时00分]"
+      "appearance_count": 8,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "维金斯还能恢复巅峰实力吗",
@@ -3548,7 +4570,7 @@
         21
       ],
       "current_rank": null,
-      "previous_rank": 21,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -3565,7 +4587,7 @@
         30
       ],
       "current_rank": null,
-      "previous_rank": 30,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -3582,7 +4604,7 @@
         9,
         14
       ],
-      "current_rank": 14,
+      "current_rank": null,
       "previous_rank": 14,
       "is_new": false,
       "appearance_count": 8,
@@ -3601,8 +4623,8 @@
         28,
         29
       ],
-      "current_rank": 29,
-      "previous_rank": 28,
+      "current_rank": null,
+      "previous_rank": 29,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -3620,7 +4642,7 @@
         20
       ],
       "current_rank": null,
-      "previous_rank": 20,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -3665,15 +4687,11 @@
         21,
         9
       ],
-      "current_rank": 9,
-      "previous_rank": 26,
+      "current_rank": null,
+      "previous_rank": 9,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "NBA球星在B站演电影",
@@ -3687,8 +4705,8 @@
         9,
         18
       ],
-      "current_rank": 18,
-      "previous_rank": 9,
+      "current_rank": null,
+      "previous_rank": 18,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -3704,7 +4722,7 @@
         13
       ],
       "current_rank": null,
-      "previous_rank": 13,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -3720,8 +4738,8 @@
         7,
         13
       ],
-      "current_rank": 13,
-      "previous_rank": null,
+      "current_rank": null,
+      "previous_rank": 13,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -3738,7 +4756,7 @@
         23
       ],
       "current_rank": null,
-      "previous_rank": 23,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -3755,15 +4773,11 @@
         24,
         7
       ],
-      "current_rank": 7,
-      "previous_rank": 24,
+      "current_rank": null,
+      "previous_rank": 7,
       "is_new": false,
       "appearance_count": 7,
-      "time_info": "[03时10分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T03:10:00+08:00",
-        "samples": 7
-      }
+      "time_info": "[03时10分 ~ 11时22分]"
     },
     {
       "title": "Vitality CS2 纪录片",
@@ -3789,7 +4803,7 @@
         22
       ],
       "current_rank": null,
-      "previous_rank": 22,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 4,
       "time_info": "[04时52分 ~ 08时00分]"
@@ -3817,8 +4831,8 @@
         15,
         30
       ],
-      "current_rank": 30,
-      "previous_rank": 15,
+      "current_rank": null,
+      "previous_rank": 30,
       "is_new": false,
       "appearance_count": 3,
       "time_info": "[07时27分 ~ 11时22分]"
@@ -3844,7 +4858,7 @@
         7
       ],
       "current_rank": null,
-      "previous_rank": 7,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -3856,9 +4870,9 @@
       "ranks": [
         1
       ],
-      "current_rank": 1,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 1,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -3867,13 +4881,14 @@
       "url": "https://search.bilibili.com/all?keyword=%E5%8B%87%E5%A3%AB%E5%A5%87%E6%89%8D%E4%BA%A4%E6%98%93%E8%B0%81%E8%B5%9A%E8%B0%81%E4%BA%8F",
       "source": "bilibili 热搜",
       "ranks": [
-        2
+        2,
+        30
       ],
-      "current_rank": 2,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "current_rank": 30,
+      "previous_rank": 2,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
     },
     {
       "title": "曼城0-0埃弗顿",
@@ -3882,9 +4897,9 @@
       "ranks": [
         3
       ],
-      "current_rank": 3,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 3,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -3893,13 +4908,14 @@
       "url": "https://search.bilibili.com/all?keyword=%E5%91%A8%E6%9D%B0%E4%BC%A6%E6%96%B0%E5%B9%B4%E5%8D%95%E6%9B%B2MV%E4%B8%8A%E7%BA%BF",
       "source": "bilibili 热搜",
       "ranks": [
-        4
+        4,
+        8
       ],
-      "current_rank": 4,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "current_rank": 8,
+      "previous_rank": 4,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
     },
     {
       "title": "2027年国补有重大调整",
@@ -3908,9 +4924,9 @@
       "ranks": [
         5
       ],
-      "current_rank": 5,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 5,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -3921,9 +4937,9 @@
       "ranks": [
         8
       ],
-      "current_rank": 8,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 8,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -3934,25 +4950,26 @@
       "ranks": [
         15
       ],
-      "current_rank": 15,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 15,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分",
-      "cluster": 235
+      "cluster": 308
     },
     {
       "title": "黎曼猜想成国产AI训练素材",
       "url": "https://search.bilibili.com/all?keyword=%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3%E6%88%90%E5%9B%BD%E4%BA%A7AI%E8%AE%AD%E7%BB%83%E7%B4%A0%E6%9D%90",
       "source": "bilibili 热搜",
       "ranks": [
-        16
+        16,
+        27
       ],
-      "current_rank": 16,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "current_rank": 27,
+      "previous_rank": 16,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
     },
     {
       "title": "欧洲AD说BLG简直是灭霸",
@@ -3961,9 +4978,9 @@
       "ranks": [
         27
       ],
-      "current_rank": 27,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 27,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -3974,11 +4991,297 @@
       "ranks": [
         28
       ],
+      "current_rank": null,
+      "previous_rank": 28,
+      "is_new": false,
+      "appearance_count": 1,
+      "time_info": "11时22分"
+    },
+    {
+      "title": "成都AG超玩会战胜长沙TES.A KPL",
+      "url": "https://search.bilibili.com/all?keyword=%E6%88%90%E9%83%BDAG%E8%B6%85%E7%8E%A9%E4%BC%9A%20%E9%95%BF%E6%B2%99TES.A",
+      "source": "bilibili 热搜",
+      "ranks": [
+        1
+      ],
+      "current_rank": 1,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "詹姆斯率76人狂胜国王43分",
+      "url": "https://search.bilibili.com/all?keyword=%E8%A9%B9%E5%A7%86%E6%96%AF%E7%8E%8776%E4%BA%BA%E7%8B%82%E8%83%9C%E5%9B%BD%E7%8E%8B43%E5%88%86",
+      "source": "bilibili 热搜",
+      "ranks": [
+        2
+      ],
+      "current_rank": 2,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "UP主自制动画爱死亡幽灵",
+      "url": "https://search.bilibili.com/all?keyword=UP%E4%B8%BB%E8%87%AA%E5%88%B6%E5%8A%A8%E7%94%BB%E7%88%B1%E6%AD%BB%E4%BA%A1%E5%B9%BD%E7%81%B5",
+      "source": "bilibili 热搜",
+      "ranks": [
+        3
+      ],
+      "current_rank": 3,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "原神特别EP雪落MV",
+      "url": "https://search.bilibili.com/all?keyword=%E5%8E%9F%E7%A5%9E%E7%89%B9%E5%88%ABEP%E9%9B%AA%E8%90%BDMV",
+      "source": "bilibili 热搜",
+      "ranks": [
+        4
+      ],
+      "current_rank": 4,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "切尔诺贝利现在怎么样了",
+      "url": "https://search.bilibili.com/all?keyword=%E5%88%87%E5%B0%94%E8%AF%BA%E8%B4%9D%E5%88%A9%E7%8E%B0%E5%9C%A8%E6%80%8E%E4%B9%88%E6%A0%B7%E4%BA%86",
+      "source": "bilibili 热搜",
+      "ranks": [
+        5
+      ],
+      "current_rank": 5,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "于谦祝你2027新年必发财",
+      "url": "https://search.bilibili.com/all?keyword=%E4%BA%8E%E8%B0%A6%E7%A5%9D%E4%BD%A02027%E6%96%B0%E5%B9%B4%E5%BF%85%E5%8F%91%E8%B4%A2",
+      "source": "bilibili 热搜",
+      "ranks": [
+        6
+      ],
+      "current_rank": 6,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "深圳DYG战胜西安WE KPL",
+      "url": "https://search.bilibili.com/all?keyword=%E8%A5%BF%E5%AE%89WE%20%E6%B7%B1%E5%9C%B3DYG",
+      "source": "bilibili 热搜",
+      "ranks": [
+        7
+      ],
+      "current_rank": 7,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "UP主借助AI提出新数学猜想",
+      "url": "https://search.bilibili.com/all?keyword=UP%E4%B8%BB%E5%80%9F%E5%8A%A9AI%E6%8F%90%E5%87%BA%E6%96%B0%E6%95%B0%E5%AD%A6%E7%8C%9C%E6%83%B3",
+      "source": "bilibili 热搜",
+      "ranks": [
+        9
+      ],
+      "current_rank": 9,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "ACT vs GR IVL秋季赛",
+      "url": "https://search.bilibili.com/all?keyword=IVL%E7%A7%8B%E5%AD%A3%E8%B5%9B",
+      "source": "bilibili 热搜",
+      "ranks": [
+        10
+      ],
+      "current_rank": 10,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "蛋仔羊村系列更新了",
+      "url": "https://search.bilibili.com/all?keyword=%E8%9B%8B%E4%BB%94%E7%BE%8A%E6%9D%91%E7%B3%BB%E5%88%97%E6%9B%B4%E6%96%B0%E4%BA%86",
+      "source": "bilibili 热搜",
+      "ranks": [
+        11
+      ],
+      "current_rank": 11,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "AI为何能威胁现代密码学",
+      "url": "https://search.bilibili.com/all?keyword=AI%E4%B8%BA%E4%BD%95%E8%83%BD%E5%A8%81%E8%83%81%E7%8E%B0%E4%BB%A3%E5%AF%86%E7%A0%81%E5%AD%A6",
+      "source": "bilibili 热搜",
+      "ranks": [
+        12
+      ],
+      "current_rank": 12,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "UP主自制网页版极限国度",
+      "url": "https://search.bilibili.com/all?keyword=UP%E4%B8%BB%E8%87%AA%E5%88%B6%E7%BD%91%E9%A1%B5%E7%89%88%E6%9E%81%E9%99%90%E5%9B%BD%E5%BA%A6",
+      "source": "bilibili 热搜",
+      "ranks": [
+        13
+      ],
+      "current_rank": 13,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "追梦浓眉互换东家谁赚了",
+      "url": "https://search.bilibili.com/all?keyword=%E8%BF%BD%E6%A2%A6%E6%B5%93%E7%9C%89%E4%BA%92%E6%8D%A2%E4%B8%9C%E5%AE%B6%E8%B0%81%E8%B5%9A%E4%BA%86",
+      "source": "bilibili 热搜",
+      "ranks": [
+        14
+      ],
+      "current_rank": 14,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "战双帕弥什七周年纪念动画",
+      "url": "https://search.bilibili.com/all?keyword=%E6%88%98%E5%8F%8C%E5%B8%95%E5%BC%A5%E4%BB%80%E4%B8%83%E5%91%A8%E5%B9%B4%E7%BA%AA%E5%BF%B5%E5%8A%A8%E7%94%BB",
+      "source": "bilibili 热搜",
+      "ranks": [
+        15
+      ],
+      "current_rank": 15,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "王者新英雄伏鹤主播表演赛",
+      "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E8%80%85%E6%96%B0%E8%8B%B1%E9%9B%84%E4%BC%8F%E9%B9%A4%E4%B8%BB%E6%92%AD%E8%A1%A8%E6%BC%94%E8%B5%9B",
+      "source": "bilibili 热搜",
+      "ranks": [
+        16
+      ],
+      "current_rank": 16,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "他予回声新团公开PV",
+      "url": "https://search.bilibili.com/all?keyword=%E4%BB%96%E4%BA%88%E5%9B%9E%E5%A3%B0%E6%96%B0%E5%9B%A2%E5%85%AC%E5%BC%80PV",
+      "source": "bilibili 热搜",
+      "ranks": [
+        18
+      ],
+      "current_rank": 18,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "全世界将在复联5中回归",
+      "url": "https://search.bilibili.com/all?keyword=%E5%85%A8%E4%B8%96%E7%95%8C%E5%B0%86%E5%9C%A8%E5%A4%8D%E8%81%945%E4%B8%AD%E5%9B%9E%E5%BD%92",
+      "source": "bilibili 热搜",
+      "ranks": [
+        20
+      ],
+      "current_rank": 20,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "埃及UP主怎么看替法老疼的人",
+      "url": "https://search.bilibili.com/all?keyword=%E5%9F%83%E5%8F%8AUP%E4%B8%BB%E6%80%8E%E4%B9%88%E7%9C%8B%E6%9B%BF%E6%B3%95%E8%80%81%E7%96%BC%E7%9A%84%E4%BA%BA",
+      "source": "bilibili 热搜",
+      "ranks": [
+        21
+      ],
+      "current_rank": 21,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "愤怒的小鸟公测PV",
+      "url": "https://search.bilibili.com/all?keyword=%E6%84%A4%E6%80%92%E7%9A%84%E5%B0%8F%E9%B8%9F%E5%85%AC%E6%B5%8BPV",
+      "source": "bilibili 热搜",
+      "ranks": [
+        23
+      ],
+      "current_rank": 23,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "三体短篇集思想钢印",
+      "url": "https://search.bilibili.com/all?keyword=%E4%B8%89%E4%BD%93%E7%9F%AD%E7%AF%87%E9%9B%86%E6%80%9D%E6%83%B3%E9%92%A2%E5%8D%B0",
+      "source": "bilibili 热搜",
+      "ranks": [
+        26
+      ],
+      "current_rank": 26,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "勇士具备争冠实力了吗",
+      "url": "https://search.bilibili.com/all?keyword=%E5%8B%87%E5%A3%AB%E5%85%B7%E5%A4%87%E4%BA%89%E5%86%A0%E5%AE%9E%E5%8A%9B%E4%BA%86%E5%90%97",
+      "source": "bilibili 热搜",
+      "ranks": [
+        28
+      ],
       "current_rank": 28,
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分"
+      "time_info": "19时42分"
+    },
+    {
+      "title": "终极三国B站开播",
+      "url": "https://search.bilibili.com/all?keyword=%E7%BB%88%E6%9E%81%E4%B8%89%E5%9B%BDB%E7%AB%99%E5%BC%80%E6%92%AD",
+      "source": "bilibili 热搜",
+      "ranks": [
+        29
+      ],
+      "current_rank": 29,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
     },
     {
       "title": "国资委首度定调，长钱稳市可做考核加分，也可容错免责",
@@ -3988,8 +5291,8 @@
         1,
         2
       ],
-      "current_rank": 2,
-      "previous_rank": 1,
+      "current_rank": null,
+      "previous_rank": 2,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -4002,7 +5305,7 @@
         2
       ],
       "current_rank": null,
-      "previous_rank": 2,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4015,7 +5318,7 @@
         3
       ],
       "current_rank": null,
-      "previous_rank": 3,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4028,7 +5331,7 @@
         4
       ],
       "current_rank": null,
-      "previous_rank": 4,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4041,7 +5344,7 @@
         5
       ],
       "current_rank": null,
-      "previous_rank": 5,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4055,15 +5358,11 @@
         7,
         4
       ],
-      "current_rank": 4,
-      "previous_rank": 7,
+      "current_rank": null,
+      "previous_rank": 4,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "2027年消费品以旧换新优化调整的主要考虑是什么？国家发改委回应",
@@ -4074,7 +5373,7 @@
         8
       ],
       "current_rank": null,
-      "previous_rank": 8,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4131,15 +5430,11 @@
         9,
         6
       ],
-      "current_rank": 6,
-      "previous_rank": 11,
+      "current_rank": null,
+      "previous_rank": 6,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "360周鸿祎：AI攻击已 “直接奔着钱去”",
@@ -4164,7 +5459,7 @@
         13
       ],
       "current_rank": null,
-      "previous_rank": 13,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[07时27分 ~ 08时00分]"
@@ -4177,15 +5472,11 @@
         10,
         3
       ],
-      "current_rank": 3,
-      "previous_rank": 10,
+      "current_rank": null,
+      "previous_rank": 3,
       "is_new": false,
       "appearance_count": 2,
-      "time_info": "[08时00分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T08:00:00+08:00",
-        "samples": 2
-      }
+      "time_info": "[08时00分 ~ 11时22分]"
     },
     {
       "title": "多国政府谴责美国对古巴发动军事行动 SpaceX申请建设月球通信网络Lunarlink | 环球市场",
@@ -4194,9 +5485,9 @@
       "ranks": [
         7
       ],
-      "current_rank": 7,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 7,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -4207,9 +5498,9 @@
       "ranks": [
         8
       ],
-      "current_rank": 8,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 8,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -4220,9 +5511,9 @@
       "ranks": [
         10
       ],
-      "current_rank": 10,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 10,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -4233,9 +5524,9 @@
       "ranks": [
         12
       ],
-      "current_rank": 12,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 12,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -4246,11 +5537,167 @@
       "ranks": [
         13
       ],
-      "current_rank": 13,
+      "current_rank": null,
+      "previous_rank": 13,
+      "is_new": false,
+      "appearance_count": 1,
+      "time_info": "11时22分"
+    },
+    {
+      "title": "告别“卖铲人”神话？华尔街预言：明年AI赢家要变……",
+      "url": "https://www.cls.cn/detail/2576877",
+      "source": "财联社热门",
+      "ranks": [
+        1
+      ],
+      "current_rank": 1,
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分"
+      "time_info": "19时42分"
+    },
+    {
+      "title": "中国国新、中国诚通：坚定看好中国资本市场发展前景",
+      "url": "https://www.cls.cn/detail/2577404",
+      "source": "财联社热门",
+      "ranks": [
+        2
+      ],
+      "current_rank": 2,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "“确定性大机会”！华为定调AI基建：资源争夺白热化 三个环节持续紧张",
+      "url": "https://www.cls.cn/detail/2576669",
+      "source": "财联社热门",
+      "ranks": [
+        3
+      ],
+      "current_rank": 3,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "网安支出已成刚性投资？高盛研判：AI相关安全支出年增速或达50%",
+      "url": "https://www.cls.cn/detail/2576684",
+      "source": "财联社热门",
+      "ranks": [
+        4
+      ],
+      "current_rank": 4,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "英伟达股价明年还会翻倍？分析师：仍是AI芯片首选股，博通与之完美互补！",
+      "url": "https://www.cls.cn/detail/2577080",
+      "source": "财联社热门",
+      "ranks": [
+        5
+      ],
+      "current_rank": 5,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "【焦点复盘】沪指日线3连阳收复5日线，中字头概念全天强势，多只银行股迭创历史新高",
+      "url": "https://www.cls.cn/detail/2577295",
+      "source": "财联社热门",
+      "ranks": [
+        6
+      ],
+      "current_rank": 6,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "茅台股价创26个月新高！较第二名高出近九成，高价股融资余额分化",
+      "url": "https://www.cls.cn/detail/2577344",
+      "source": "财联社热门",
+      "ranks": [
+        7
+      ],
+      "current_rank": 7,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "遍地开花的AI应用，哪里“结果”？｜预见2027新动能",
+      "url": "https://www.cls.cn/detail/2576738",
+      "source": "财联社热门",
+      "ranks": [
+        8
+      ],
+      "current_rank": 8,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "两融考核新动向！头部券商降低收入市占权重，要怎么拼才多赢？",
+      "url": "https://www.cls.cn/detail/2577359",
+      "source": "财联社热门",
+      "ranks": [
+        9
+      ],
+      "current_rank": 9,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "【每日收评】三大指数震荡分化涨跌不一，全市场超4100股飘绿，红利板块逆势走强",
+      "url": "https://www.cls.cn/detail/2577234",
+      "source": "财联社热门",
+      "ranks": [
+        10
+      ],
+      "current_rank": 10,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "美邦服饰9连跌停，多次提示退市风险",
+      "url": "https://www.cls.cn/detail/2576610",
+      "source": "财联社热门",
+      "ranks": [
+        11
+      ],
+      "current_rank": 11,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "2027财历来了：岁月的复利，从翻开第一页开始",
+      "url": "https://www.cls.cn/detail/2577010",
+      "source": "财联社热门",
+      "ranks": [
+        12
+      ],
+      "current_rank": 12,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
     },
     {
       "title": "美国对古巴动手后，最尴尬的人出现了",
@@ -4260,7 +5707,7 @@
         1
       ],
       "current_rank": null,
-      "previous_rank": 1,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4274,7 +5721,7 @@
         3
       ],
       "current_rank": null,
-      "previous_rank": 3,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4287,15 +5734,11 @@
         3,
         4
       ],
-      "current_rank": 3,
-      "previous_rank": 4,
+      "current_rank": null,
+      "previous_rank": 3,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "高市早苗“回避”谴责美国，鸠山由纪夫怒批：卑躬屈膝到了极点",
@@ -4306,7 +5749,7 @@
         5
       ],
       "current_rank": null,
-      "previous_rank": 5,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4319,15 +5762,11 @@
         6,
         2
       ],
-      "current_rank": 2,
-      "previous_rank": 6,
+      "current_rank": null,
+      "previous_rank": 2,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "莫迪称25个国家的武装部队和安全机构都在练瑜伽",
@@ -4350,7 +5789,7 @@
         10
       ],
       "current_rank": null,
-      "previous_rank": 10,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4363,7 +5802,7 @@
         11
       ],
       "current_rank": null,
-      "previous_rank": 11,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4376,7 +5815,7 @@
         12
       ],
       "current_rank": null,
-      "previous_rank": 12,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4390,75 +5829,92 @@
         5
       ],
       "current_rank": 5,
-      "previous_rank": 2,
+      "previous_rank": 5,
       "is_new": false,
-      "appearance_count": 2,
-      "time_info": "[08时00分 ~ 11时22分]"
+      "appearance_count": 3,
+      "time_info": "[08时00分 ~ 19时42分]"
     },
     {
       "title": "安理会举行紧急会议，古特雷斯发声",
       "url": "https://news.ifeng.com/c/8zGnEuxdzFB",
       "source": "凤凰网",
       "ranks": [
-        1
+        1,
+        2
       ],
-      "current_rank": 1,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "current_rank": 2,
+      "previous_rank": 1,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
     },
     {
       "title": "普京同古巴国家主席通话：美方违反国际法",
       "url": "https://news.ifeng.com/c/8zGlDZ3OCQH",
       "source": "凤凰网",
       "ranks": [
-        4
+        4,
+        3
       ],
-      "current_rank": 4,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "current_rank": 3,
+      "previous_rank": 4,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]",
+      "run": {
+        "since": "2026-12-30T11:22:00+08:00",
+        "samples": 2
+      }
     },
     {
       "title": "金正恩“以最强烈的措辞”谴责美国对古巴军事行动",
       "url": "https://news.ifeng.com/c/8zGpR6FCmcR",
       "source": "凤凰网",
       "ranks": [
-        6
+        6,
+        7
       ],
-      "current_rank": 6,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "current_rank": 7,
+      "previous_rank": 6,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
     },
     {
       "title": "美国打古巴，为什么日元先崩了",
       "url": "https://news.ifeng.com/c/8zGrQ9r20jI",
       "source": "凤凰网",
       "ranks": [
-        10
+        10,
+        6
       ],
-      "current_rank": 10,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "current_rank": 6,
+      "previous_rank": 10,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]",
+      "run": {
+        "since": "2026-12-30T11:22:00+08:00",
+        "samples": 2
+      }
     },
     {
       "title": "朝鲜重要人事变动",
       "url": "https://news.ifeng.com/c/8zGvuAadMHJ",
       "source": "凤凰网",
       "ranks": [
-        11
+        11,
+        10
       ],
-      "current_rank": 11,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "current_rank": 10,
+      "previous_rank": 11,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]",
+      "run": {
+        "since": "2026-12-30T11:22:00+08:00",
+        "samples": 2
+      }
     },
     {
       "title": "新加坡博彩公司遭网络攻击，近50万人信息泄露",
@@ -4468,10 +5924,50 @@
         12
       ],
       "current_rank": 12,
+      "previous_rank": 12,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
+    },
+    {
+      "title": "消息人士：墨西哥考虑向古巴官员提供庇护",
+      "url": "https://original.ifeng.com/c/8zH11VmCNHY",
+      "source": "凤凰网",
+      "ranks": [
+        4
+      ],
+      "current_rank": 4,
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分"
+      "time_info": "19时42分"
+    },
+    {
+      "title": "金正恩：日本已成东北亚和平毒瘤",
+      "url": "https://news.ifeng.com/c/8zH2i7Kcek3",
+      "source": "凤凰网",
+      "ranks": [
+        9
+      ],
+      "current_rank": 9,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 93
+    },
+    {
+      "title": "从“吃不起”到“吃不下”，美国餐饮破产潮持续扩散",
+      "url": "https://news.ifeng.com/c/8zH1ovyagrK",
+      "source": "凤凰网",
+      "ranks": [
+        11
+      ],
+      "current_rank": 11,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
     },
     {
       "title": "刁爱青吧吧友人均福尔摩斯",
@@ -4479,13 +5975,14 @@
       "source": "贴吧",
       "ranks": [
         1,
-        7
+        7,
+        19
       ],
-      "current_rank": 7,
-      "previous_rank": 1,
+      "current_rank": 19,
+      "previous_rank": 7,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "南大碎尸案历年谣言",
@@ -4493,13 +5990,14 @@
       "source": "贴吧",
       "ranks": [
         3,
-        5
+        5,
+        14
       ],
-      "current_rank": 5,
-      "previous_rank": 3,
+      "current_rank": 14,
+      "previous_rank": 5,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "吧主来还愿了",
@@ -4507,13 +6005,14 @@
       "source": "贴吧",
       "ranks": [
         4,
-        6
+        6,
+        18
       ],
-      "current_rank": 6,
-      "previous_rank": 4,
+      "current_rank": 18,
+      "previous_rank": 6,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "鸿茅药酒事件当事人找工作碰壁",
@@ -4523,7 +6022,7 @@
         5
       ],
       "current_rank": null,
-      "previous_rank": 5,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4534,13 +6033,14 @@
       "source": "贴吧",
       "ranks": [
         6,
-        8
+        8,
+        20
       ],
-      "current_rank": 8,
-      "previous_rank": 6,
+      "current_rank": 20,
+      "previous_rank": 8,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "摩尔线程发布国产显卡S180",
@@ -4548,13 +6048,14 @@
       "source": "贴吧",
       "ranks": [
         7,
-        9
+        9,
+        21
       ],
-      "current_rank": 9,
-      "previous_rank": 7,
+      "current_rank": 21,
+      "previous_rank": 9,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "谁还记得用爪机码字",
@@ -4562,13 +6063,14 @@
       "source": "贴吧",
       "ranks": [
         8,
-        10
+        10,
+        23
       ],
-      "current_rank": 10,
-      "previous_rank": 8,
+      "current_rank": 23,
+      "previous_rank": 10,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "小明剑魔起诉前房管败诉",
@@ -4576,13 +6078,14 @@
       "source": "贴吧",
       "ranks": [
         9,
-        11
+        11,
+        25
       ],
-      "current_rank": 11,
-      "previous_rank": 9,
+      "current_rank": 25,
+      "previous_rank": 11,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "养乌龟的这一年幸福超标了",
@@ -4590,13 +6093,14 @@
       "source": "贴吧",
       "ranks": [
         10,
-        12
+        12,
+        26
       ],
-      "current_rank": 12,
-      "previous_rank": 10,
+      "current_rank": 26,
+      "previous_rank": 12,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "漫威MCU历代反派打分",
@@ -4604,13 +6108,14 @@
       "source": "贴吧",
       "ranks": [
         11,
-        13
+        13,
+        27
       ],
-      "current_rank": 13,
-      "previous_rank": 11,
+      "current_rank": 27,
+      "previous_rank": 13,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "《古利特》新作动画官宣制作决定",
@@ -4618,13 +6123,14 @@
       "source": "贴吧",
       "ranks": [
         13,
-        15
+        15,
+        29
       ],
-      "current_rank": 15,
-      "previous_rank": 13,
+      "current_rank": 29,
+      "previous_rank": 15,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "96G显存S180定位之争",
@@ -4634,8 +6140,8 @@
         14,
         16
       ],
-      "current_rank": 16,
-      "previous_rank": 14,
+      "current_rank": null,
+      "previous_rank": 16,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -4648,8 +6154,8 @@
         15,
         20
       ],
-      "current_rank": 20,
-      "previous_rank": 15,
+      "current_rank": null,
+      "previous_rank": 20,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -4662,7 +6168,7 @@
         16
       ],
       "current_rank": null,
-      "previous_rank": 16,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4672,13 +6178,14 @@
       "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28384571&amp;topic_name=%E6%97%A5%E6%9C%AC%E7%BD%91%E5%8F%8B%E6%8A%93%E5%8C%85%E9%9F%A9%E5%9B%BD%E4%BA%BA%E6%8A%84%E8%A2%AD",
       "source": "贴吧",
       "ranks": [
-        17
+        17,
+        30
       ],
-      "current_rank": 17,
+      "current_rank": 30,
       "previous_rank": 17,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "2027许愿给爱好添一件装备",
@@ -4687,7 +6194,7 @@
       "ranks": [
         18
       ],
-      "current_rank": 18,
+      "current_rank": null,
       "previous_rank": 18,
       "is_new": false,
       "appearance_count": 8,
@@ -4701,8 +6208,8 @@
         20,
         21
       ],
-      "current_rank": 21,
-      "previous_rank": 20,
+      "current_rank": null,
+      "previous_rank": 21,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -4715,8 +6222,8 @@
         21,
         22
       ],
-      "current_rank": 22,
-      "previous_rank": 21,
+      "current_rank": null,
+      "previous_rank": 22,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -4729,8 +6236,8 @@
         22,
         23
       ],
-      "current_rank": 23,
-      "previous_rank": 22,
+      "current_rank": null,
+      "previous_rank": 23,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -4743,8 +6250,8 @@
         23,
         24
       ],
-      "current_rank": 24,
-      "previous_rank": 23,
+      "current_rank": null,
+      "previous_rank": 24,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -4757,8 +6264,8 @@
         24,
         25
       ],
-      "current_rank": 25,
-      "previous_rank": 24,
+      "current_rank": null,
+      "previous_rank": 25,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -4771,8 +6278,8 @@
         25,
         26
       ],
-      "current_rank": 26,
-      "previous_rank": 25,
+      "current_rank": null,
+      "previous_rank": 26,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -4785,8 +6292,8 @@
         26,
         27
       ],
-      "current_rank": 27,
-      "previous_rank": 26,
+      "current_rank": null,
+      "previous_rank": 27,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -4799,8 +6306,8 @@
         27,
         30
       ],
-      "current_rank": 30,
-      "previous_rank": 27,
+      "current_rank": null,
+      "previous_rank": 30,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -4812,7 +6319,7 @@
       "ranks": [
         28
       ],
-      "current_rank": 28,
+      "current_rank": null,
       "previous_rank": 28,
       "is_new": false,
       "appearance_count": 8,
@@ -4825,7 +6332,7 @@
       "ranks": [
         29
       ],
-      "current_rank": 29,
+      "current_rank": null,
       "previous_rank": 29,
       "is_new": false,
       "appearance_count": 8,
@@ -4839,7 +6346,7 @@
         30
       ],
       "current_rank": null,
-      "previous_rank": 30,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4849,17 +6356,60 @@
       "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389711&amp;topic_name=%E5%88%81%E7%88%B1%E9%9D%92%E5%90%A7%E7%A6%8F%E5%B0%94%E6%91%A9%E6%96%AF%E6%9B%BE%E5%88%86%E6%9E%90%E6%9C%A8%E5%B7%A5%E5%8E%82",
       "source": "贴吧",
       "ranks": [
+        1,
+        8
+      ],
+      "current_rank": 8,
+      "previous_rank": 1,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
+    },
+    {
+      "title": "明年哪些消费能享受国补",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389714&amp;topic_name=%E6%98%8E%E5%B9%B4%E5%93%AA%E4%BA%9B%E6%B6%88%E8%B4%B9%E8%83%BD%E4%BA%AB%E5%8F%97%E5%9B%BD%E8%A1%A5",
+      "source": "贴吧",
+      "ranks": [
+        2,
+        7
+      ],
+      "current_rank": 7,
+      "previous_rank": 2,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]",
+      "cluster": 424
+    },
+    {
+      "title": "奇才将浓眉哥交易至勇士",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389715&amp;topic_name=%E5%A5%87%E6%89%8D%E5%B0%86%E6%B5%93%E7%9C%89%E5%93%A5%E4%BA%A4%E6%98%93%E8%87%B3%E5%8B%87%E5%A3%AB",
+      "source": "贴吧",
+      "ranks": [
+        3,
+        13
+      ],
+      "current_rank": 13,
+      "previous_rank": 3,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
+    },
+    {
+      "title": "鸿茅药酒官方网站疑似被黑",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389748&amp;topic_name=%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99%E7%96%91%E4%BC%BC%E8%A2%AB%E9%BB%91",
+      "source": "贴吧",
+      "ranks": [
         1
       ],
       "current_rank": 1,
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分"
+      "time_info": "19时42分"
     },
     {
-      "title": "明年哪些消费能享受国补",
-      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389714&amp;topic_name=%E6%98%8E%E5%B9%B4%E5%93%AA%E4%BA%9B%E6%B6%88%E8%B4%B9%E8%83%BD%E4%BA%AB%E5%8F%97%E5%9B%BD%E8%A1%A5",
+      "title": "刁爱青吧神帖断言木工用电刨作案",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389725&amp;topic_name=%E5%88%81%E7%88%B1%E9%9D%92%E5%90%A7%E7%A5%9E%E5%B8%96%E6%96%AD%E8%A8%80%E6%9C%A8%E5%B7%A5%E7%94%A8%E7%94%B5%E5%88%A8%E4%BD%9C%E6%A1%88",
       "source": "贴吧",
       "ranks": [
         2
@@ -4868,21 +6418,163 @@
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分",
-      "cluster": 314
+      "time_info": "19时42分"
     },
     {
-      "title": "奇才将浓眉哥交易至勇士",
-      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389715&amp;topic_name=%E5%A5%87%E6%89%8D%E5%B0%86%E6%B5%93%E7%9C%89%E5%93%A5%E4%BA%A4%E6%98%93%E8%87%B3%E5%8B%87%E5%A3%AB",
+      "title": "国补取消后的第一波新机",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389743&amp;topic_name=%E5%9B%BD%E8%A1%A5%E5%8F%96%E6%B6%88%E5%90%8E%E7%9A%84%E7%AC%AC%E4%B8%80%E6%B3%A2%E6%96%B0%E6%9C%BA",
       "source": "贴吧",
       "ranks": [
-        3
+        4
       ],
-      "current_rank": 3,
+      "current_rank": 4,
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分"
+      "time_info": "19时42分"
+    },
+    {
+      "title": "2027我先立贴为敬",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28385523&amp;topic_name=2027%E6%88%91%E5%85%88%E7%AB%8B%E8%B4%B4%E4%B8%BA%E6%95%AC",
+      "source": "贴吧",
+      "ranks": [
+        5
+      ],
+      "current_rank": 5,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "刁爱青吧再现“抛尸人”目击帖",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389733&amp;topic_name=%E5%88%81%E7%88%B1%E9%9D%92%E5%90%A7%E5%86%8D%E7%8E%B0%E2%80%9C%E6%8A%9B%E5%B0%B8%E4%BA%BA%E2%80%9D%E7%9B%AE%E5%87%BB%E5%B8%96",
+      "source": "贴吧",
+      "ranks": [
+        6
+      ],
+      "current_rank": 6,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "网传“刘以通”系南大碎尸案嫌疑人",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389756&amp;topic_name=%E7%BD%91%E4%BC%A0%E2%80%9C%E5%88%98%E4%BB%A5%E9%80%9A%E2%80%9D%E7%B3%BB%E5%8D%97%E5%A4%A7%E7%A2%8E%E5%B0%B8%E6%A1%88%E5%AB%8C%E7%96%91%E4%BA%BA",
+      "source": "贴吧",
+      "ranks": [
+        9
+      ],
+      "current_rank": 9,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "Knight亮相央视跨年晚会",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389770&amp;topic_name=Knight%E4%BA%AE%E7%9B%B8%E5%A4%AE%E8%A7%86%E8%B7%A8%E5%B9%B4%E6%99%9A%E4%BC%9A",
+      "source": "贴吧",
+      "ranks": [
+        10
+      ],
+      "current_rank": 10,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "严肃品鉴变玩人的年度收藏",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389750&amp;topic_name=%E4%B8%A5%E8%82%83%E5%93%81%E9%89%B4%E5%8F%98%E7%8E%A9%E4%BA%BA%E7%9A%84%E5%B9%B4%E5%BA%A6%E6%94%B6%E8%97%8F",
+      "source": "贴吧",
+      "ranks": [
+        11
+      ],
+      "current_rank": 11,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "鬼灭AI动画被投诉下架",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389735&amp;topic_name=%E9%AC%BC%E7%81%ADAI%E5%8A%A8%E7%94%BB%E8%A2%AB%E6%8A%95%E8%AF%89%E4%B8%8B%E6%9E%B6",
+      "source": "贴吧",
+      "ranks": [
+        12
+      ],
+      "current_rank": 12,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "剧版哈利波特评分涨至8.9",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389745&amp;topic_name=%E5%89%A7%E7%89%88%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9%E8%AF%84%E5%88%86%E6%B6%A8%E8%87%B38.9",
+      "source": "贴吧",
+      "ranks": [
+        15
+      ],
+      "current_rank": 15,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "凡人修仙传2还能超前作吗",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389755&amp;topic_name=%E5%87%A1%E4%BA%BA%E4%BF%AE%E4%BB%99%E4%BC%A02%E8%BF%98%E8%83%BD%E8%B6%85%E5%89%8D%E4%BD%9C%E5%90%97",
+      "source": "贴吧",
+      "ranks": [
+        16
+      ],
+      "current_rank": 16,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "“以旧换新”新能源车补贴扩围",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389746&amp;topic_name=%E2%80%9C%E4%BB%A5%E6%97%A7%E6%8D%A2%E6%96%B0%E2%80%9D%E6%96%B0%E8%83%BD%E6%BA%90%E8%BD%A6%E8%A1%A5%E8%B4%B4%E6%89%A9%E5%9B%B4",
+      "source": "贴吧",
+      "ranks": [
+        17
+      ],
+      "current_rank": 17,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "S180游戏帧数成最大悬念",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389716&amp;topic_name=S180%E6%B8%B8%E6%88%8F%E5%B8%A7%E6%95%B0%E6%88%90%E6%9C%80%E5%A4%A7%E6%82%AC%E5%BF%B5",
+      "source": "贴吧",
+      "ranks": [
+        22
+      ],
+      "current_rank": 22,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "ai额度开启无限流副本",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389720&amp;topic_name=ai%E9%A2%9D%E5%BA%A6%E5%BC%80%E5%90%AF%E6%97%A0%E9%99%90%E6%B5%81%E5%89%AF%E6%9C%AC",
+      "source": "贴吧",
+      "ranks": [
+        24
+      ],
+      "current_rank": 24,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
     },
     {
       "title": "国补",
@@ -4895,7 +6587,7 @@
         12
       ],
       "current_rank": null,
-      "previous_rank": 13,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4910,7 +6602,7 @@
         21
       ],
       "current_rank": null,
-      "previous_rank": 21,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4939,7 +6631,7 @@
         19
       ],
       "current_rank": null,
-      "previous_rank": 19,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -4953,8 +6645,8 @@
         2,
         20
       ],
-      "current_rank": 20,
-      "previous_rank": 2,
+      "current_rank": null,
+      "previous_rank": 20,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -5029,7 +6721,7 @@
         28
       ],
       "current_rank": null,
-      "previous_rank": 28,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 5,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -5062,7 +6754,7 @@
         22
       ],
       "current_rank": null,
-      "previous_rank": 22,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]",
@@ -5080,8 +6772,8 @@
         14,
         16
       ],
-      "current_rank": 16,
-      "previous_rank": 14,
+      "current_rank": null,
+      "previous_rank": 16,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -5115,7 +6807,7 @@
         22
       ],
       "current_rank": null,
-      "previous_rank": 23,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -5257,7 +6949,7 @@
       "is_new": false,
       "appearance_count": 5,
       "time_info": "[00时27分 ~ 07时27分]",
-      "cluster": 101
+      "cluster": 131
     },
     {
       "title": "张维伊赚点钱都给董璇花了",
@@ -5339,7 +7031,7 @@
         17
       ],
       "current_rank": null,
-      "previous_rank": 17,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[03时10分 ~ 08时00分]"
@@ -5372,7 +7064,7 @@
         25
       ],
       "current_rank": null,
-      "previous_rank": 25,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[03时10分 ~ 08时00分]"
@@ -5405,7 +7097,7 @@
         26
       ],
       "current_rank": null,
-      "previous_rank": 26,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 5,
       "time_info": "[03时10分 ~ 08时00分]"
@@ -5434,7 +7126,7 @@
         4
       ],
       "current_rank": null,
-      "previous_rank": 5,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[03时10分 ~ 08时00分]"
@@ -5508,7 +7200,7 @@
         29
       ],
       "current_rank": null,
-      "previous_rank": 29,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 5,
       "time_info": "[03时31分 ~ 08时00分]"
@@ -5524,7 +7216,7 @@
         10
       ],
       "current_rank": null,
-      "previous_rank": 10,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 5,
       "time_info": "[03时31分 ~ 08时00分]"
@@ -5564,7 +7256,7 @@
         29
       ],
       "current_rank": null,
-      "previous_rank": 30,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 5,
       "time_info": "[03时31分 ~ 08时00分]"
@@ -5577,7 +7269,7 @@
         3
       ],
       "current_rank": null,
-      "previous_rank": 3,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 4,
       "time_info": "[04时52分 ~ 08时00分]"
@@ -5684,8 +7376,8 @@
         1,
         14
       ],
-      "current_rank": 14,
-      "previous_rank": 1,
+      "current_rank": null,
+      "previous_rank": 14,
       "is_new": false,
       "appearance_count": 3,
       "time_info": "[07时27分 ~ 11时22分]"
@@ -5699,7 +7391,7 @@
         6
       ],
       "current_rank": null,
-      "previous_rank": 6,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[07时27分 ~ 08时00分]"
@@ -5713,7 +7405,7 @@
         20
       ],
       "current_rank": null,
-      "previous_rank": 20,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[07时27分 ~ 08时00分]"
@@ -5727,15 +7419,11 @@
         12,
         11
       ],
-      "current_rank": 11,
-      "previous_rank": 12,
+      "current_rank": null,
+      "previous_rank": 11,
       "is_new": false,
       "appearance_count": 3,
-      "time_info": "[07时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T07:27:00+08:00",
-        "samples": 3
-      }
+      "time_info": "[07时27分 ~ 11时22分]"
     },
     {
       "title": "鸿茅药酒巅峰1年卖出1600万瓶",
@@ -5746,7 +7434,7 @@
         18
       ],
       "current_rank": null,
-      "previous_rank": 18,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[07时27分 ~ 08时00分]"
@@ -5759,7 +7447,7 @@
         16
       ],
       "current_rank": null,
-      "previous_rank": 16,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[07时27分 ~ 08时00分]"
@@ -5785,8 +7473,8 @@
         4,
         9
       ],
-      "current_rank": 9,
-      "previous_rank": 4,
+      "current_rank": null,
+      "previous_rank": 9,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[08时00分 ~ 11时22分]"
@@ -5799,7 +7487,7 @@
         7
       ],
       "current_rank": null,
-      "previous_rank": 7,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -5812,15 +7500,11 @@
         8,
         6
       ],
-      "current_rank": 6,
-      "previous_rank": 8,
+      "current_rank": null,
+      "previous_rank": 6,
       "is_new": false,
       "appearance_count": 2,
-      "time_info": "[08时00分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T08:00:00+08:00",
-        "samples": 2
-      }
+      "time_info": "[08时00分 ~ 11时22分]"
     },
     {
       "title": "鲁比奥因古巴军事行动被传唤",
@@ -5830,7 +7514,7 @@
         9
       ],
       "current_rank": null,
-      "previous_rank": 9,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -5843,7 +7527,7 @@
         11
       ],
       "current_rank": null,
-      "previous_rank": 11,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -5856,7 +7540,7 @@
         15
       ],
       "current_rank": null,
-      "previous_rank": 15,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -5869,7 +7553,7 @@
         24
       ],
       "current_rank": null,
-      "previous_rank": 24,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -5882,7 +7566,7 @@
         27
       ],
       "current_rank": null,
-      "previous_rank": 27,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -5894,9 +7578,9 @@
       "ranks": [
         1
       ],
-      "current_rank": 1,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 1,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -5907,9 +7591,9 @@
       "ranks": [
         2
       ],
-      "current_rank": 2,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 2,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -5920,9 +7604,9 @@
       "ranks": [
         3
       ],
-      "current_rank": 3,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 3,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -5933,9 +7617,9 @@
       "ranks": [
         4
       ],
-      "current_rank": 4,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 4,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -5946,12 +7630,12 @@
       "ranks": [
         5
       ],
-      "current_rank": 5,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 5,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分",
-      "cluster": 235
+      "cluster": 308
     },
     {
       "title": "美图秀秀借35000还42000",
@@ -5960,9 +7644,9 @@
       "ranks": [
         7
       ],
-      "current_rank": 7,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 7,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -5973,9 +7657,9 @@
       "ranks": [
         8
       ],
-      "current_rank": 8,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 8,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -5986,9 +7670,9 @@
       "ranks": [
         10
       ],
-      "current_rank": 10,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 10,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -5999,9 +7683,9 @@
       "ranks": [
         12
       ],
-      "current_rank": 12,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 12,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6012,9 +7696,9 @@
       "ranks": [
         13
       ],
-      "current_rank": 13,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 13,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6025,12 +7709,12 @@
       "ranks": [
         15
       ],
-      "current_rank": 15,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 15,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分",
-      "cluster": 134
+      "cluster": 164
     },
     {
       "title": "黄多多黄少艾走机场像走秀",
@@ -6039,9 +7723,9 @@
       "ranks": [
         17
       ],
-      "current_rank": 17,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 17,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6052,9 +7736,9 @@
       "ranks": [
         18
       ],
-      "current_rank": 18,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 18,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6065,9 +7749,9 @@
       "ranks": [
         19
       ],
-      "current_rank": 19,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 19,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6078,9 +7762,9 @@
       "ranks": [
         21
       ],
-      "current_rank": 21,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 21,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6091,9 +7775,9 @@
       "ranks": [
         22
       ],
-      "current_rank": 22,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 22,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6104,9 +7788,9 @@
       "ranks": [
         23
       ],
-      "current_rank": 23,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 23,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6117,9 +7801,9 @@
       "ranks": [
         24
       ],
-      "current_rank": 24,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 24,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6130,9 +7814,9 @@
       "ranks": [
         25
       ],
-      "current_rank": 25,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 25,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6143,9 +7827,9 @@
       "ranks": [
         26
       ],
-      "current_rank": 26,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 26,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6156,9 +7840,9 @@
       "ranks": [
         27
       ],
-      "current_rank": 27,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 27,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6169,9 +7853,9 @@
       "ranks": [
         28
       ],
-      "current_rank": 28,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 28,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6182,9 +7866,9 @@
       "ranks": [
         29
       ],
-      "current_rank": 29,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 29,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6195,11 +7879,405 @@
       "ranks": [
         30
       ],
+      "current_rank": null,
+      "previous_rank": 30,
+      "is_new": false,
+      "appearance_count": 1,
+      "time_info": "11时22分"
+    },
+    {
+      "title": "女子公筷吃散装区面食超市整盆销毁",
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%B3%E5%AD%90%E5%85%AC%E7%AD%B7%E5%90%83%E6%95%A3%E8%A3%85%E5%8C%BA%E9%9D%A2%E9%A3%9F%E8%B6%85%E5%B8%82%E6%95%B4%E7%9B%86%E9%94%80%E6%AF%81%23&t=31&band_rank=1&Refer=top",
+      "source": "微博",
+      "ranks": [
+        1
+      ],
+      "current_rank": 1,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 184
+    },
+    {
+      "title": "福建省纪委原书记魏晓奎被查",
+      "url": "https://s.weibo.com/weibo?q=%23%E7%A6%8F%E5%BB%BA%E7%9C%81%E7%BA%AA%E5%A7%94%E5%8E%9F%E4%B9%A6%E8%AE%B0%E9%AD%8F%E6%99%93%E5%A5%8E%E8%A2%AB%E6%9F%A5%23&t=31&band_rank=2&Refer=top",
+      "source": "微博",
+      "ranks": [
+        2
+      ],
+      "current_rank": 2,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 89
+    },
+    {
+      "title": "China热词照见开放中国",
+      "url": "https://s.weibo.com/weibo?q=%23China%E7%83%AD%E8%AF%8D%E7%85%A7%E8%A7%81%E5%BC%80%E6%94%BE%E4%B8%AD%E5%9B%BD%23&t=31&band_rank=3&Refer=top",
+      "source": "微博",
+      "ranks": [
+        3
+      ],
+      "current_rank": 3,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "美团因拼好饭违规被罚200万",
+      "url": "https://s.weibo.com/weibo?q=%E7%BE%8E%E5%9B%A2%E5%9B%A0%E6%8B%BC%E5%A5%BD%E9%A5%AD%E8%BF%9D%E8%A7%84%E8%A2%AB%E7%BD%9A200%E4%B8%87&t=31&band_rank=4&Refer=top",
+      "source": "微博",
+      "ranks": [
+        4
+      ],
+      "current_rank": 4,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "小米",
+      "url": "https://s.weibo.com/weibo?q=%E5%B0%8F%E7%B1%B3&t=31&band_rank=5&Refer=top",
+      "source": "微博",
+      "ranks": [
+        5
+      ],
+      "current_rank": 5,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "白虎宫百万吞咽功能受损",
+      "url": "https://s.weibo.com/weibo?q=%23%E7%99%BD%E8%99%8E%E5%AE%AB%E7%99%BE%E4%B8%87%E5%90%9E%E5%92%BD%E5%8A%9F%E8%83%BD%E5%8F%97%E6%8D%9F%23&t=31&band_rank=6&Refer=top",
+      "source": "微博",
+      "ranks": [
+        6
+      ],
+      "current_rank": 6,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "央视跨年阵容官宣",
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%AE%E8%A7%86%E8%B7%A8%E5%B9%B4%E9%98%B5%E5%AE%B9%E5%AE%98%E5%AE%A3%23&t=31&band_rank=7&Refer=top",
+      "source": "微博",
+      "ranks": [
+        7
+      ],
+      "current_rank": 7,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "洪磊任外交部副部长",
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B4%AA%E7%A3%8A%E4%BB%BB%E5%A4%96%E4%BA%A4%E9%83%A8%E5%89%AF%E9%83%A8%E9%95%BF%23&t=31&band_rank=8&Refer=top",
+      "source": "微博",
+      "ranks": [
+        8
+      ],
+      "current_rank": 8,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 78
+    },
+    {
+      "title": "多国提醒民众备现金",
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A4%9A%E5%9B%BD%E6%8F%90%E9%86%92%E6%B0%91%E4%BC%97%E5%A4%87%E7%8E%B0%E9%87%91%23&t=31&band_rank=9&Refer=top",
+      "source": "微博",
+      "ranks": [
+        9
+      ],
+      "current_rank": 9,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 104
+    },
+    {
+      "title": "轩染说钟意去DYG变心了",
+      "url": "https://s.weibo.com/weibo?q=%23%E8%BD%A9%E6%9F%93%E8%AF%B4%E9%92%9F%E6%84%8F%E5%8E%BBDYG%E5%8F%98%E5%BF%83%E4%BA%86%23&t=31&band_rank=10&Refer=top",
+      "source": "微博",
+      "ranks": [
+        10
+      ],
+      "current_rank": 10,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "孙怡回应与吴宜泽的恋情",
+      "url": "https://s.weibo.com/weibo?q=%23%E5%AD%99%E6%80%A1%E5%9B%9E%E5%BA%94%E4%B8%8E%E5%90%B4%E5%AE%9C%E6%B3%BD%E7%9A%84%E6%81%8B%E6%83%85%23&t=31&band_rank=11&Refer=top",
+      "source": "微博",
+      "ranks": [
+        11
+      ],
+      "current_rank": 11,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "谭秦东案办案民警处理结果未公开",
+      "url": "https://s.weibo.com/weibo?q=%E8%B0%AD%E7%A7%A6%E4%B8%9C%E6%A1%88%E5%8A%9E%E6%A1%88%E6%B0%91%E8%AD%A6%E5%A4%84%E7%90%86%E7%BB%93%E6%9E%9C%E6%9C%AA%E5%85%AC%E5%BC%80&t=31&band_rank=12&Refer=top",
+      "source": "微博",
+      "ranks": [
+        12
+      ],
+      "current_rank": 12,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "妈妈每月给女儿3000不催婚",
+      "url": "https://s.weibo.com/weibo?q=%E5%A6%88%E5%A6%88%E6%AF%8F%E6%9C%88%E7%BB%99%E5%A5%B3%E5%84%BF3000%E4%B8%8D%E5%82%AC%E5%A9%9A&t=31&band_rank=13&Refer=top",
+      "source": "微博",
+      "ranks": [
+        13
+      ],
+      "current_rank": 13,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "明星非正式跨年派对红包雨",
+      "url": "https://s.weibo.com/weibo?q=%23%E6%98%8E%E6%98%9F%E9%9D%9E%E6%AD%A3%E5%BC%8F%E8%B7%A8%E5%B9%B4%E6%B4%BE%E5%AF%B9%E7%BA%A2%E5%8C%85%E9%9B%A8%23&t=31&band_rank=14&Refer=top",
+      "source": "微博",
+      "ranks": [
+        14
+      ],
+      "current_rank": 14,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "王一博的新年惊喜",
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E4%B8%80%E5%8D%9A%E7%9A%84%E6%96%B0%E5%B9%B4%E6%83%8A%E5%96%9C%23&t=31&band_rank=15&Refer=top",
+      "source": "微博",
+      "ranks": [
+        15
+      ],
+      "current_rank": 15,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "爆料人还在锤孙怡",
+      "url": "https://s.weibo.com/weibo?q=%23%E7%88%86%E6%96%99%E4%BA%BA%E8%BF%98%E5%9C%A8%E9%94%A4%E5%AD%99%E6%80%A1%23&t=31&band_rank=16&Refer=top",
+      "source": "微博",
+      "ranks": [
+        16
+      ],
+      "current_rank": 16,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "琉玄说许飞根本就不惨",
+      "url": "https://s.weibo.com/weibo?q=%E7%90%89%E7%8E%84%E8%AF%B4%E8%AE%B8%E9%A3%9E%E6%A0%B9%E6%9C%AC%E5%B0%B1%E4%B8%8D%E6%83%A8&t=31&band_rank=17&Refer=top",
+      "source": "微博",
+      "ranks": [
+        17
+      ],
+      "current_rank": 17,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "小米机器人20小时折叠3294个料箱",
+      "url": "https://s.weibo.com/weibo?q=%23%E5%B0%8F%E7%B1%B3%E6%9C%BA%E5%99%A8%E4%BA%BA20%E5%B0%8F%E6%97%B6%E6%8A%98%E5%8F%A03294%E4%B8%AA%E6%96%99%E7%AE%B1%23&t=31&band_rank=18&Refer=top",
+      "source": "微博",
+      "ranks": [
+        18
+      ],
+      "current_rank": 18,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "不是所有沙漠都能长出牛奶",
+      "url": "https://s.weibo.com/weibo?q=%23%E4%B8%8D%E6%98%AF%E6%89%80%E6%9C%89%E6%B2%99%E6%BC%A0%E9%83%BD%E8%83%BD%E9%95%BF%E5%87%BA%E7%89%9B%E5%A5%B6%23&t=31&band_rank=19&Refer=top",
+      "source": "微博",
+      "ranks": [
+        19
+      ],
+      "current_rank": 19,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "高梓淇成功求婚女友",
+      "url": "https://s.weibo.com/weibo?q=%23%E9%AB%98%E6%A2%93%E6%B7%87%E6%88%90%E5%8A%9F%E6%B1%82%E5%A9%9A%E5%A5%B3%E5%8F%8B%23&t=31&band_rank=20&Refer=top",
+      "source": "微博",
+      "ranks": [
+        20
+      ],
+      "current_rank": 20,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "王嘉尔晒与苏炳添演唱会合照",
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E5%98%89%E5%B0%94%E6%99%92%E4%B8%8E%E8%8B%8F%E7%82%B3%E6%B7%BB%E6%BC%94%E5%94%B1%E4%BC%9A%E5%90%88%E7%85%A7%23&t=31&band_rank=21&Refer=top",
+      "source": "微博",
+      "ranks": [
+        21
+      ],
+      "current_rank": 21,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "鸿茅药酒官网黑屏仅剩谭秦东帖文",
+      "url": "https://s.weibo.com/weibo?q=%23%E9%B8%BF%E8%8C%85%E8%8D%AF%E9%85%92%E5%AE%98%E7%BD%91%E9%BB%91%E5%B1%8F%E4%BB%85%E5%89%A9%E8%B0%AD%E7%A7%A6%E4%B8%9C%E5%B8%96%E6%96%87%23&t=31&band_rank=22&Refer=top",
+      "source": "微博",
+      "ranks": [
+        22
+      ],
+      "current_rank": 22,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "李嘉格与男友领证",
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%8E%E5%98%89%E6%A0%BC%E4%B8%8E%E7%94%B7%E5%8F%8B%E9%A2%86%E8%AF%81%23&t=31&band_rank=23&Refer=top",
+      "source": "微博",
+      "ranks": [
+        23
+      ],
+      "current_rank": 23,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "沈腾贾冰早就提醒金晨祸从口出",
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B2%88%E8%85%BE%E8%B4%BE%E5%86%B0%E6%97%A9%E5%B0%B1%E6%8F%90%E9%86%92%E9%87%91%E6%99%A8%E7%A5%B8%E4%BB%8E%E5%8F%A3%E5%87%BA%23&t=31&band_rank=24&Refer=top",
+      "source": "微博",
+      "ranks": [
+        24
+      ],
+      "current_rank": 24,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "张凌赫年年都有妈妈牌毛衣",
+      "url": "https://s.weibo.com/weibo?q=%23%E5%BC%A0%E5%87%8C%E8%B5%AB%E5%B9%B4%E5%B9%B4%E9%83%BD%E6%9C%89%E5%A6%88%E5%A6%88%E7%89%8C%E6%AF%9B%E8%A1%A3%23&t=31&band_rank=25&Refer=top",
+      "source": "微博",
+      "ranks": [
+        25
+      ],
+      "current_rank": 25,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "上海地震",
+      "url": "https://s.weibo.com/weibo?q=%E4%B8%8A%E6%B5%B7%E5%9C%B0%E9%9C%87&t=31&band_rank=26&Refer=top",
+      "source": "微博",
+      "ranks": [
+        26
+      ],
+      "current_rank": 26,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "90岁老人把60岁子女熬干了",
+      "url": "https://s.weibo.com/weibo?q=90%E5%B2%81%E8%80%81%E4%BA%BA%E6%8A%8A60%E5%B2%81%E5%AD%90%E5%A5%B3%E7%86%AC%E5%B9%B2%E4%BA%86&t=31&band_rank=27&Refer=top",
+      "source": "微博",
+      "ranks": [
+        27
+      ],
+      "current_rank": 27,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "爽全曝青稚机场走V被临时加价2万",
+      "url": "https://s.weibo.com/weibo?q=%23%E7%88%BD%E5%85%A8%E6%9B%9D%E9%9D%92%E7%A8%9A%E6%9C%BA%E5%9C%BA%E8%B5%B0V%E8%A2%AB%E4%B8%B4%E6%97%B6%E5%8A%A0%E4%BB%B72%E4%B8%87%23&t=31&band_rank=28&Refer=top",
+      "source": "微博",
+      "ranks": [
+        28
+      ],
+      "current_rank": 28,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "为什么有的人手机一看就很有活力",
+      "url": "https://s.weibo.com/weibo?q=%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%89%E7%9A%84%E4%BA%BA%E6%89%8B%E6%9C%BA%E4%B8%80%E7%9C%8B%E5%B0%B1%E5%BE%88%E6%9C%89%E6%B4%BB%E5%8A%9B&t=31&band_rank=29&Refer=top",
+      "source": "微博",
+      "ranks": [
+        29
+      ],
+      "current_rank": 29,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "A股反转日",
+      "url": "https://s.weibo.com/weibo?q=%23A%E8%82%A1%E5%8F%8D%E8%BD%AC%E6%97%A5%23&t=31&band_rank=30&Refer=top",
+      "source": "微博",
+      "ranks": [
+        30
+      ],
       "current_rank": 30,
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分"
+      "time_info": "19时42分"
     },
     {
       "title": "副部级“老虎”倪强被判死缓",
@@ -6210,7 +8288,7 @@
         2
       ],
       "current_rank": null,
-      "previous_rank": 1,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -6222,13 +8300,14 @@
       "ranks": [
         2,
         4,
-        5
+        5,
+        28
       ],
-      "current_rank": 5,
-      "previous_rank": 4,
+      "current_rank": 28,
+      "previous_rank": 5,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "节前消费市场热起来了",
@@ -6238,7 +8317,7 @@
         3
       ],
       "current_rank": null,
-      "previous_rank": 3,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -6268,7 +8347,7 @@
       "is_new": false,
       "appearance_count": 1,
       "time_info": "00时27分",
-      "cluster": 314
+      "cluster": 424
     },
     {
       "title": "年末将至请健康请幸福请顺利",
@@ -6277,13 +8356,14 @@
       "ranks": [
         6,
         5,
-        7
+        7,
+        16
       ],
-      "current_rank": 7,
-      "previous_rank": 5,
+      "current_rank": 16,
+      "previous_rank": 7,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "2026不扫兴2027更尽兴",
@@ -6295,8 +8375,8 @@
         5,
         8
       ],
-      "current_rank": 8,
-      "previous_rank": 6,
+      "current_rank": null,
+      "previous_rank": 8,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -6342,15 +8422,11 @@
         12,
         14
       ],
-      "current_rank": 11,
-      "previous_rank": 14,
+      "current_rank": null,
+      "previous_rank": 11,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-29T16:00:00+08:00",
-        "samples": 9
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "长生永远在为美顺准备惊喜",
@@ -6362,8 +8438,8 @@
         14,
         18
       ],
-      "current_rank": 18,
-      "previous_rank": 12,
+      "current_rank": null,
+      "previous_rank": 18,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -6377,8 +8453,8 @@
         13,
         14
       ],
-      "current_rank": 14,
-      "previous_rank": 13,
+      "current_rank": null,
+      "previous_rank": 14,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -6393,11 +8469,11 @@
         10,
         14
       ],
-      "current_rank": null,
-      "previous_rank": 11,
+      "current_rank": 11,
+      "previous_rank": null,
       "is_new": false,
-      "appearance_count": 7,
-      "time_info": "[00时27分 ~ 08时00分]"
+      "appearance_count": 8,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "下周的事我们明年再聊",
@@ -6410,10 +8486,10 @@
         15
       ],
       "current_rank": 19,
-      "previous_rank": 15,
+      "previous_rank": 19,
       "is_new": false,
-      "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]"
+      "appearance_count": 9,
+      "time_info": "[00时27分 ~ 19时42分]"
     },
     {
       "title": "心诉大结局",
@@ -6468,8 +8544,8 @@
         20,
         21
       ],
-      "current_rank": 21,
-      "previous_rank": 20,
+      "current_rank": null,
+      "previous_rank": 21,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -6499,15 +8575,11 @@
         16,
         15
       ],
-      "current_rank": 15,
-      "previous_rank": 16,
+      "current_rank": null,
+      "previous_rank": 15,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "王者新赛季法师版天衡剑玩法",
@@ -6520,7 +8592,7 @@
         29
       ],
       "current_rank": null,
-      "previous_rank": 29,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -6536,15 +8608,11 @@
         23,
         30
       ],
-      "current_rank": 22,
-      "previous_rank": 30,
+      "current_rank": null,
+      "previous_rank": 22,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T00:27:00+08:00",
-        "samples": 8
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "做我的猫转场挑战",
@@ -6558,15 +8626,11 @@
         22,
         16
       ],
-      "current_rank": 16,
-      "previous_rank": 22,
+      "current_rank": null,
+      "previous_rank": 16,
       "is_new": false,
       "appearance_count": 8,
-      "time_info": "[00时27分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-29T16:00:00+08:00",
-        "samples": 9
-      }
+      "time_info": "[00时27分 ~ 11时22分]"
     },
     {
       "title": "美顺与长生观后感来了",
@@ -6605,7 +8669,7 @@
         25,
         24
       ],
-      "current_rank": 25,
+      "current_rank": null,
       "previous_rank": 25,
       "is_new": false,
       "appearance_count": 8,
@@ -6634,8 +8698,8 @@
         27,
         30
       ],
-      "current_rank": 30,
-      "previous_rank": null,
+      "current_rank": null,
+      "previous_rank": 30,
       "is_new": false,
       "appearance_count": 4,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -6651,7 +8715,7 @@
         27
       ],
       "current_rank": null,
-      "previous_rank": 27,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 4,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -6668,8 +8732,8 @@
         25,
         26
       ],
-      "current_rank": 29,
-      "previous_rank": 26,
+      "current_rank": null,
+      "previous_rank": 29,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -6684,7 +8748,7 @@
         19
       ],
       "current_rank": null,
-      "previous_rank": 19,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[03时10分 ~ 08时00分]"
@@ -6698,8 +8762,8 @@
         8,
         9
       ],
-      "current_rank": 9,
-      "previous_rank": 7,
+      "current_rank": null,
+      "previous_rank": 9,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[03时10分 ~ 11时22分]"
@@ -6715,7 +8779,7 @@
         17
       ],
       "current_rank": null,
-      "previous_rank": 17,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 5,
       "time_info": "[03时10分 ~ 08时00分]"
@@ -6729,8 +8793,8 @@
         17,
         27
       ],
-      "current_rank": 27,
-      "previous_rank": null,
+      "current_rank": null,
+      "previous_rank": 27,
       "is_new": false,
       "appearance_count": 4,
       "time_info": "[03时10分 ~ 11时22分]"
@@ -6743,13 +8807,14 @@
         20,
         21,
         17,
-        18
+        18,
+        22
       ],
-      "current_rank": 20,
-      "previous_rank": 18,
+      "current_rank": 22,
+      "previous_rank": 20,
       "is_new": false,
-      "appearance_count": 7,
-      "time_info": "[03时10分 ~ 11时22分]"
+      "appearance_count": 8,
+      "time_info": "[03时10分 ~ 19时42分]"
     },
     {
       "title": "总结一下我的年度旅游穿搭",
@@ -6760,15 +8825,11 @@
         10,
         6
       ],
-      "current_rank": 6,
-      "previous_rank": 10,
+      "current_rank": null,
+      "previous_rank": 6,
       "is_new": false,
       "appearance_count": 5,
-      "time_info": "[03时10分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T07:27:00+08:00",
-        "samples": 3
-      }
+      "time_info": "[03时10分 ~ 11时22分]"
     },
     {
       "title": "虞书欣在今天好好吃好开心",
@@ -6782,7 +8843,7 @@
         21
       ],
       "current_rank": null,
-      "previous_rank": 21,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[03时10分 ~ 08时00分]"
@@ -6798,7 +8859,7 @@
         21,
         23
       ],
-      "current_rank": 23,
+      "current_rank": null,
       "previous_rank": 23,
       "is_new": false,
       "appearance_count": 7,
@@ -6827,8 +8888,8 @@
         8,
         12
       ],
-      "current_rank": 12,
-      "previous_rank": 8,
+      "current_rank": null,
+      "previous_rank": 12,
       "is_new": false,
       "appearance_count": 5,
       "time_info": "[04时52分 ~ 11时22分]"
@@ -6858,7 +8919,7 @@
         24
       ],
       "current_rank": null,
-      "previous_rank": 24,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 4,
       "time_info": "[04时52分 ~ 08时00分]"
@@ -6872,7 +8933,7 @@
         2
       ],
       "current_rank": null,
-      "previous_rank": 2,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[07时27分 ~ 08时00分]"
@@ -6885,8 +8946,8 @@
         9,
         17
       ],
-      "current_rank": 17,
-      "previous_rank": 9,
+      "current_rank": null,
+      "previous_rank": 17,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[08时00分 ~ 11时22分]"
@@ -6899,15 +8960,11 @@
         28,
         24
       ],
-      "current_rank": 24,
-      "previous_rank": 28,
+      "current_rank": null,
+      "previous_rank": 24,
       "is_new": false,
       "appearance_count": 2,
-      "time_info": "[08时00分 ~ 11时22分]",
-      "run": {
-        "since": "2026-12-30T08:00:00+08:00",
-        "samples": 2
-      }
+      "time_info": "[08时00分 ~ 11时22分]"
     },
     {
       "title": "追梦结束14年勇士生涯",
@@ -6917,24 +8974,25 @@
         1
       ],
       "current_rank": 1,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分",
-      "cluster": 235
+      "previous_rank": 1,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]",
+      "cluster": 308
     },
     {
       "title": "浓眉加盟勇士",
       "url": "https://www.douyin.com/hot/2844498",
       "source": "抖音",
       "ranks": [
-        2
+        2,
+        4
       ],
-      "current_rank": 2,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "current_rank": 4,
+      "previous_rank": 2,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
     },
     {
       "title": "明年哪些消费能享“国补”",
@@ -6943,9 +9001,9 @@
       "ranks": [
         3
       ],
-      "current_rank": 3,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 3,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6954,13 +9012,14 @@
       "url": "https://www.douyin.com/hot/2844863",
       "source": "抖音",
       "ranks": [
-        4
+        4,
+        12
       ],
-      "current_rank": 4,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "current_rank": 12,
+      "previous_rank": 4,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
     },
     {
       "title": "大使看中国山海共赴约",
@@ -6969,9 +9028,9 @@
       "ranks": [
         10
       ],
-      "current_rank": 10,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 10,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6982,9 +9041,9 @@
       "ranks": [
         13
       ],
-      "current_rank": 13,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 13,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -6995,9 +9054,9 @@
       "ranks": [
         26
       ],
-      "current_rank": 26,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 26,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -7006,13 +9065,294 @@
       "url": "https://www.douyin.com/hot/2843990",
       "source": "抖音",
       "ranks": [
-        28
+        28,
+        27
       ],
-      "current_rank": 28,
+      "current_rank": 27,
+      "previous_rank": 28,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]",
+      "run": {
+        "since": "2026-12-30T11:22:00+08:00",
+        "samples": 2
+      }
+    },
+    {
+      "title": "洪磊任外交部副部长",
+      "url": "https://www.douyin.com/hot/2846374",
+      "source": "抖音",
+      "ranks": [
+        2
+      ],
+      "current_rank": 2,
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分"
+      "time_info": "19时42分",
+      "cluster": 78
+    },
+    {
+      "title": "我国财政金融促内需组合拳来了",
+      "url": "https://www.douyin.com/hot/2845899",
+      "source": "抖音",
+      "ranks": [
+        3
+      ],
+      "current_rank": 3,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "新闻联播",
+      "url": "https://www.douyin.com/hot/2846673",
+      "source": "抖音",
+      "ranks": [
+        5
+      ],
+      "current_rank": 5,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "福建省纪委原书记魏晓奎被查",
+      "url": "https://www.douyin.com/hot/2846057",
+      "source": "抖音",
+      "ranks": [
+        6
+      ],
+      "current_rank": 6,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 89
+    },
+    {
+      "title": "看这件国宝了解山西为什么简称晋",
+      "url": "https://www.douyin.com/hot/2846619",
+      "source": "抖音",
+      "ranks": [
+        7
+      ],
+      "current_rank": 7,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "2027KPL春季赛开战",
+      "url": "https://www.douyin.com/hot/2846336",
+      "source": "抖音",
+      "ranks": [
+        8
+      ],
+      "current_rank": 8,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "过年气氛组炒货已就位",
+      "url": "https://www.douyin.com/hot/2845545",
+      "source": "抖音",
+      "ranks": [
+        9
+      ],
+      "current_rank": 9,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "大麦哥年末再谈爱情与人生",
+      "url": "https://www.douyin.com/hot/2846066",
+      "source": "抖音",
+      "ranks": [
+        10
+      ],
+      "current_rank": 10,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "湖南耒阳供水注入有害物质系谣言",
+      "url": "https://www.douyin.com/hot/2846628",
+      "source": "抖音",
+      "ranks": [
+        13
+      ],
+      "current_rank": 13,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分",
+      "cluster": 87
+    },
+    {
+      "title": "后来就2027了",
+      "url": "https://www.douyin.com/hot/2845555",
+      "source": "抖音",
+      "ranks": [
+        14
+      ],
+      "current_rank": 14,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "湖人主场大胜火箭",
+      "url": "https://www.douyin.com/hot/2845731",
+      "source": "抖音",
+      "ranks": [
+        15
+      ],
+      "current_rank": 15,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "详解2027年“国补”政策",
+      "url": "https://www.douyin.com/hot/2845360",
+      "source": "抖音",
+      "ranks": [
+        17
+      ],
+      "current_rank": 17,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "总台央视跨年晚会来了",
+      "url": "https://www.douyin.com/hot/2846331",
+      "source": "抖音",
+      "ranks": [
+        18
+      ],
+      "current_rank": 18,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "心中之城的2026年终总结",
+      "url": "https://www.douyin.com/hot/2845670",
+      "source": "抖音",
+      "ranks": [
+        20
+      ],
+      "current_rank": 20,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "跨年就跳一7摇",
+      "url": "https://www.douyin.com/hot/2845827",
+      "source": "抖音",
+      "ranks": [
+        21
+      ],
+      "current_rank": 21,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "再见2026你好2027",
+      "url": "https://www.douyin.com/hot/2846455",
+      "source": "抖音",
+      "ranks": [
+        23
+      ],
+      "current_rank": 23,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "吴克群黄毛回村过年发红包",
+      "url": "https://www.douyin.com/hot/2846431",
+      "source": "抖音",
+      "ranks": [
+        24
+      ],
+      "current_rank": 24,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "跟宝石老舅新歌一起接好运",
+      "url": "https://www.douyin.com/hot/2846290",
+      "source": "抖音",
+      "ranks": [
+        25
+      ],
+      "current_rank": 25,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "周杰伦新歌摇滚圣徒上线",
+      "url": "https://www.douyin.com/hot/2844208",
+      "source": "抖音",
+      "ranks": [
+        26
+      ],
+      "current_rank": 26,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "展示我的跨年穿搭",
+      "url": "https://www.douyin.com/hot/2845630",
+      "source": "抖音",
+      "ranks": [
+        29
+      ],
+      "current_rank": 29,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "新英雄伏鹤究竟强不强",
+      "url": "https://www.douyin.com/hot/2845837",
+      "source": "抖音",
+      "ranks": [
+        30
+      ],
+      "current_rank": 30,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
     },
     {
       "title": "网传「南大碎尸案」疑告破，91 岁男子被捕，警方称以官方通报为准，有哪些已证实信息？这类悬案侦破难在哪？",
@@ -7022,7 +9362,7 @@
         1
       ],
       "current_rank": null,
-      "previous_rank": 1,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -7038,7 +9378,7 @@
         12
       ],
       "current_rank": null,
-      "previous_rank": 12,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -7056,7 +9396,7 @@
         6
       ],
       "current_rank": null,
-      "previous_rank": 8,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -7072,7 +9412,7 @@
         6
       ],
       "current_rank": null,
-      "previous_rank": 6,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -7147,7 +9487,7 @@
         10
       ],
       "current_rank": null,
-      "previous_rank": 10,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -7164,7 +9504,7 @@
         7
       ],
       "current_rank": null,
-      "previous_rank": 7,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -7180,7 +9520,7 @@
         13
       ],
       "current_rank": null,
-      "previous_rank": 13,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -7209,7 +9549,7 @@
         11
       ],
       "current_rank": null,
-      "previous_rank": 11,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -7252,8 +9592,8 @@
         8,
         12
       ],
-      "current_rank": 12,
-      "previous_rank": 9,
+      "current_rank": null,
+      "previous_rank": 12,
       "is_new": false,
       "appearance_count": 8,
       "time_info": "[00时27分 ~ 11时22分]"
@@ -7280,7 +9620,7 @@
         20
       ],
       "current_rank": null,
-      "previous_rank": 20,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 7,
       "time_info": "[00时27分 ~ 08时00分]"
@@ -7295,7 +9635,7 @@
         4,
         2
       ],
-      "current_rank": 2,
+      "current_rank": null,
       "previous_rank": 2,
       "is_new": false,
       "appearance_count": 7,
@@ -7327,7 +9667,7 @@
         15
       ],
       "current_rank": null,
-      "previous_rank": 15,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 6,
       "time_info": "[03时10分 ~ 08时00分]"
@@ -7396,7 +9736,7 @@
         15
       ],
       "current_rank": null,
-      "previous_rank": 19,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 3,
       "time_info": "[05时53分 ~ 08时00分]"
@@ -7410,8 +9750,8 @@
         5,
         8
       ],
-      "current_rank": 8,
-      "previous_rank": 5,
+      "current_rank": null,
+      "previous_rank": 8,
       "is_new": false,
       "appearance_count": 3,
       "time_info": "[07时27分 ~ 11时22分]"
@@ -7425,7 +9765,7 @@
         18
       ],
       "current_rank": null,
-      "previous_rank": 18,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 2,
       "time_info": "[07时27分 ~ 08时00分]"
@@ -7437,7 +9777,7 @@
       "ranks": [
         3
       ],
-      "current_rank": 3,
+      "current_rank": null,
       "previous_rank": 3,
       "is_new": false,
       "appearance_count": 2,
@@ -7449,13 +9789,14 @@
       "source": "知乎",
       "ranks": [
         4,
-        7
+        7,
+        15
       ],
-      "current_rank": 7,
-      "previous_rank": 4,
+      "current_rank": 15,
+      "previous_rank": 7,
       "is_new": false,
-      "appearance_count": 2,
-      "time_info": "[08时00分 ~ 11时22分]"
+      "appearance_count": 3,
+      "time_info": "[08时00分 ~ 19时42分]"
     },
     {
       "title": "美国一部分军力牵制在中东，现在又开始打击古巴，美国的军事能力能够维持多久？",
@@ -7465,7 +9806,7 @@
         16
       ],
       "current_rank": null,
-      "previous_rank": 16,
+      "previous_rank": null,
       "is_new": false,
       "appearance_count": 1,
       "time_info": "08时00分"
@@ -7478,10 +9819,10 @@
         1
       ],
       "current_rank": 1,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "previous_rank": 1,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
     },
     {
       "title": "鸿门宴上樊哙生吃了一个彘肩（猪前腿），为何没有感染细菌寄生虫等？",
@@ -7490,9 +9831,9 @@
       "ranks": [
         5
       ],
-      "current_rank": 5,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 5,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -7501,13 +9842,14 @@
       "url": "https://www.zhihu.com/question/2121374384489358798",
       "source": "知乎",
       "ranks": [
-        6
+        6,
+        16
       ],
-      "current_rank": 6,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "current_rank": 16,
+      "previous_rank": 6,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
     },
     {
       "title": "2027 年数码国补退出，会对数码消费市场产生怎样的影响？",
@@ -7516,9 +9858,9 @@
       "ranks": [
         9
       ],
-      "current_rank": 9,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 9,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -7529,9 +9871,9 @@
       "ranks": [
         10
       ],
-      "current_rank": 10,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 10,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -7542,9 +9884,9 @@
       "ranks": [
         11
       ],
-      "current_rank": 11,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 11,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -7555,9 +9897,9 @@
       "ranks": [
         13
       ],
-      "current_rank": 13,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 13,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -7568,9 +9910,9 @@
       "ranks": [
         14
       ],
-      "current_rank": 14,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 14,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -7581,9 +9923,9 @@
       "ranks": [
         15
       ],
-      "current_rank": 15,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 15,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -7594,9 +9936,9 @@
       "ranks": [
         16
       ],
-      "current_rank": 16,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 16,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -7605,13 +9947,14 @@
       "url": "https://www.zhihu.com/question/1991897614501835055",
       "source": "知乎",
       "ranks": [
-        17
+        17,
+        19
       ],
-      "current_rank": 17,
-      "previous_rank": null,
-      "is_new": true,
-      "appearance_count": 1,
-      "time_info": "11时22分"
+      "current_rank": 19,
+      "previous_rank": 17,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]"
     },
     {
       "title": "消息称中国大银行明年拟增加网络安全支出，工农建将提高约 10-15%，这笔投入能解决安全问题吗？",
@@ -7620,9 +9963,9 @@
       "ranks": [
         18
       ],
-      "current_rank": 18,
-      "previous_rank": null,
-      "is_new": true,
+      "current_rank": null,
+      "previous_rank": 18,
+      "is_new": false,
       "appearance_count": 1,
       "time_info": "11时22分"
     },
@@ -7631,14 +9974,214 @@
       "url": "https://www.zhihu.com/question/2054292511603135615",
       "source": "知乎",
       "ranks": [
+        20,
+        18
+      ],
+      "current_rank": 18,
+      "previous_rank": 20,
+      "is_new": false,
+      "appearance_count": 2,
+      "time_info": "[11时22分 ~ 19时42分]",
+      "run": {
+        "since": "2026-12-30T11:22:00+08:00",
+        "samples": 2
+      }
+    },
+    {
+      "title": "李阳街头下跪致敬环卫工人，网友质疑其博流量，为啥这件事会引起争议？这种 「致敬」算不算消费劳动者？",
+      "url": "https://www.zhihu.com/question/2121570204727645984",
+      "source": "知乎",
+      "ranks": [
+        2
+      ],
+      "current_rank": 2,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "当上领导之后，你们是不是也逐渐会发现，必须得去为难员工才可以？",
+      "url": "https://www.zhihu.com/question/2120135802193823565",
+      "source": "知乎",
+      "ranks": [
+        3
+      ],
+      "current_rank": 3,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "大疆前员工跳槽拓竹引发竞业纠纷，拓竹称承担违约金，这笔账双方是怎么算的？新东家替员工付违约金常见吗？",
+      "url": "https://www.zhihu.com/question/2121021731863319542",
+      "source": "知乎",
+      "ranks": [
+        4
+      ],
+      "current_rank": 4,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "如何看待浙大 × 腾讯混元 ECCV 论文 Stream3D-VLM 被指数据造假，作者承认并撤稿？",
+      "url": "https://www.zhihu.com/question/2120932934983197789",
+      "source": "知乎",
+      "ranks": [
+        5
+      ],
+      "current_rank": 5,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "人民日报评《复联 5》称「作品沦为自言自语，技术沦为机械表演」，你的观感一致吗？",
+      "url": "https://www.zhihu.com/question/2121208133477590513",
+      "source": "知乎",
+      "ranks": [
+        6
+      ],
+      "current_rank": 6,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "英伟达 RTX50 系列上市首年 Steam 占比破 10%，为何普及速度远超前三代？",
+      "url": "https://www.zhihu.com/question/2117786674180665762",
+      "source": "知乎",
+      "ranks": [
+        7
+      ],
+      "current_rank": 7,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "离职快两年了，原单位喊你回去，要不要回去?",
+      "url": "https://www.zhihu.com/question/2048355421212106760",
+      "source": "知乎",
+      "ranks": [
+        8
+      ],
+      "current_rank": 8,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "打假网红「铁头」敲诈勒索案二审维持原判获刑八年，该判罚的依据是什么？",
+      "url": "https://www.zhihu.com/question/2120921583426590427",
+      "source": "知乎",
+      "ranks": [
+        9
+      ],
+      "current_rank": 9,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "中公教育四连跌停，公司提示退市风险，何以至此？",
+      "url": "https://www.zhihu.com/question/2121185778281870462",
+      "source": "知乎",
+      "ranks": [
+        10
+      ],
+      "current_rank": 10,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "贾冰最新做饭视频提及午餐肉，为什么会被网友解读为力挺王楚然，隔空回应金晨？《现发 4》现在到底啥情况？",
+      "url": "https://www.zhihu.com/question/2121554923108295825",
+      "source": "知乎",
+      "ranks": [
+        11
+      ],
+      "current_rank": 11,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "怎么看《纽约时报》曝 Meta 首席 AI 官闭门录音，称人类太蠢了，AI 连创业者都能取代？",
+      "url": "https://www.zhihu.com/question/2121516307178861154",
+      "source": "知乎",
+      "ranks": [
+        12
+      ],
+      "current_rank": 12,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "如何看待小明剑魔起诉前房管荔花猫一审判决被驳回全部请求，法院认定「明狗」与「炫狗」均属玩梗调侃？",
+      "url": "https://www.zhihu.com/question/2121179904939258085",
+      "source": "知乎",
+      "ranks": [
+        13
+      ],
+      "current_rank": 13,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "台球厅里以赌球为生的人台球技术有多好？",
+      "url": "https://www.zhihu.com/question/51635339",
+      "source": "知乎",
+      "ranks": [
+        14
+      ],
+      "current_rank": 14,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "勇士交易 4 冠功臣格林换浓眉戴维斯，是不是有些不近人情？",
+      "url": "https://www.zhihu.com/question/2121559761779009372",
+      "source": "知乎",
+      "ranks": [
+        17
+      ],
+      "current_rank": 17,
+      "previous_rank": null,
+      "is_new": true,
+      "appearance_count": 1,
+      "time_info": "19时42分"
+    },
+    {
+      "title": "如何看待 GTA6 演员称 「 成年人玩游戏浪费时间 」，自己戏里用三年敬业演活反派、戏外坦言自己从不玩游戏？",
+      "url": "https://www.zhihu.com/question/2120932030812796463",
+      "source": "知乎",
+      "ranks": [
         20
       ],
       "current_rank": 20,
       "previous_rank": null,
       "is_new": true,
       "appearance_count": 1,
-      "time_info": "11时22分"
+      "time_info": "19时42分"
     }
   ],
-  "report_image_url": "https://joyce677.github.io/TrendRadar/img/news.jpg?v=20261230112251"
+  "report_image_url": "https://joyce677.github.io/TrendRadar/img/news.jpg?v=20261230194201"
 }
