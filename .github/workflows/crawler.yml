@@ -94,6 +94,8 @@ jobs:
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Auto update by GitHub Actions at $(TZ=Asia/Shanghai date)"
+            # 分析期间分支可能已有新提交。先同步，发生内容冲突时停止发布。
+            git pull --rebase origin "$GITHUB_REF_NAME"
             git push
           fi
 
@@ -117,6 +119,7 @@ jobs:
             git add -- output/.push_records
             if ! git diff --cached --quiet; then
               git commit -m "记录：更新每日推送状态"
+              git pull --rebase origin "$GITHUB_REF_NAME"
               git push
             fi
           fi

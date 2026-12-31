@@ -97,13 +97,18 @@ class EventTests(unittest.TestCase):
         self.assertIn("default_branch", update["if"])
         self.assertEqual([step for step in steps if step.get("continue-on-error")], [update])
         self.assertEqual(update["timeout-minutes"], 5)
-        interrupted, publish, notify, *_ = steps[steps.index(update) + 1:]
+        interrupted, publish, notify, record, *_ = steps[steps.index(update) + 1:]
         self.assertIn("always() && steps.events.outcome != 'success'", interrupted["if"])
         self.assertIn("GITHUB_STEP_SUMMARY", interrupted["run"])
         tests, = [step for step in steps if "unittest discover" in step.get("run", "")]
         self.assertIn("env -u GITHUB_STEP_SUMMARY", tests["run"])
         self.assertIn("events.html", publish["run"])
         self.assertIn("--notify-published", notify["run"])
+        for step in (publish, record):
+            script = step["run"]
+            sync = script.index('git pull --rebase origin "$GITHUB_REF_NAME"')
+            self.assertLess(script.index("git commit"), sync)
+            self.assertLess(sync, script.index("git push"))
         self.assertNotIn("if", publish)
         self.assertNotIn("if", notify)
 
@@ -131,13 +136,14 @@ class EventTests(unittest.TestCase):
         for line in report.splitlines():
             if line.startswith("- "):
                 self.assertIn(line[2:], logs.getvalue())
-        for secret in [*CONFIG.values(), "京沪高铁", "Authorization", "车次开通"]:
+        for secret in [*CONFIG.values(), *CF_CONFIG.values(), "京沪高铁", "Authorization", "车次开通"]:
             self.assertNotIn(secret, report + logs.getvalue())
         return report
 
     def test_action_logs_separate_success_skips_and_no_progress(self):
         report = self.action_log(self.first)
         self.assertIn("开始调用大模型，待分组 3 条", report)
+        self.assertIn("OpenAI 兼容的 Responses API", report)
         self.assertIn("HTTP 200，耗时", report)
         self.assertIn("大模型调用成功", report)
         self.assertIn("新增 1 个事件，更新 0 个已有事件，归入 2 条报道", report)
@@ -270,7 +276,7 @@ class EventTests(unittest.TestCase):
         for secret in (*CONFIG.values(), account, CF_CONFIG["EVENT_CF_API_TOKEN"], CF_CONFIG["EVENT_CF_MODEL_ID"]):
             self.assertNotIn(secret, public)
 
-    def test_cloudflare_matches_openai_history_with_default_reasoning(self):
+    def test_cloudflare_glm_matches_openai_history_without_extra_reasoning(self):
         previous = events.update_events(self.first)
         event_id = previous["events"][0]["id"]
         self.post.reset_mock()
@@ -279,11 +285,31 @@ class EventTests(unittest.TestCase):
             current = events.update_events(snapshot("29T00:10", item("京沪高铁公布新车次时刻")))
         self.post.assert_called_once()
         body = self.post.call_args.kwargs["json"]
-        self.assertNotIn("chat_template_kwargs", body)
+        self.assertEqual(body["chat_template_kwargs"], {"enable_thinking": False})
         inputs = json.loads(body["messages"][1]["content"])
         self.assertEqual(inputs["existing"][0]["id"], event_id)
         self.assertEqual(len(current["events"]), 1)
         self.assertEqual(len(current["events"][0]["steps"]), 2)
+
+    def test_other_cloudflare_models_do_not_receive_glm_options(self):
+        self.post.return_value = chat_response(group([1]))
+        with patch.dict(os.environ, CF_CONFIG, EVENT_CF_MODEL_ID="@cf/other/model"):
+            self.publish(self.first)
+        self.post.assert_called_once()
+        self.assertNotIn("chat_template_kwargs", self.post.call_args.kwargs["json"])
+
+    def test_cloudflare_http_timeout_keeps_archive_without_retry(self):
+        self.publish(self.first)
+        old = ARCHIVE.read_bytes()
+        self.post.reset_mock()
+        self.post.return_value = Mock(status_code=408, text=CF_CONFIG["EVENT_CF_API_TOKEN"])
+        with patch.dict(os.environ, CF_CONFIG):
+            report = self.action_log(snapshot("29T00:10", item("新报道")))
+        self.post.assert_called_once()
+        self.assertIn("Cloudflare Workers AI", report)
+        self.assertIn("模型服务返回 HTTP 408。模型服务端处理超时。耗时", report)
+        self.assertIn("沿用上次成功快照", report)
+        self.assertEqual(ARCHIVE.read_bytes(), old)
 
     def test_cloudflare_failures_keep_previous_snapshot_without_switching_provider(self):
         self.publish(self.first)
