@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:38:34.062881+08:00",
+  "generated_at": "2027-01-01T07:56:23.506286+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
   "legacy_keywords": [
@@ -47,7 +47,7 @@
         },
         {
           "date": "2027-01-01",
-          "match_count": 9,
+          "match_count": 10,
           "complete": true,
           "failed_sources": []
         }
@@ -85,7 +85,45 @@
         },
         {
           "date": "2027-01-01",
-          "match_count": 4,
+          "match_count": 6,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "美债",
+      "id": "美债",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 0,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 5,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-31",
+          "match_count": 2,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-01",
+          "match_count": 3,
           "complete": true,
           "failed_sources": []
         }
@@ -124,18 +162,18 @@
       ]
     },
     {
-      "keyword_group": "美债",
-      "id": "美债",
+      "keyword_group": "DeepSeek 梁文锋",
+      "id": "DeepSeek 梁文锋",
       "points": [
         {
           "date": "2026-12-28",
-          "match_count": 0,
+          "match_count": 3,
           "complete": true,
           "failed_sources": []
         },
         {
           "date": "2026-12-29",
-          "match_count": 0,
+          "match_count": 5,
           "complete": false,
           "failed_sources": [
             "weibo"
@@ -143,19 +181,19 @@
         },
         {
           "date": "2026-12-30",
-          "match_count": 5,
+          "match_count": 1,
           "complete": true,
           "failed_sources": []
         },
         {
           "date": "2026-12-31",
-          "match_count": 2,
+          "match_count": 0,
           "complete": true,
           "failed_sources": []
         },
         {
           "date": "2027-01-01",
-          "match_count": 2,
+          "match_count": 1,
           "complete": true,
           "failed_sources": []
         }
@@ -232,44 +270,6 @@
         {
           "date": "2027-01-01",
           "match_count": 1,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "DeepSeek 梁文锋",
-      "id": "DeepSeek 梁文锋",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 3,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 5,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 1,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-31",
-          "match_count": 0,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2027-01-01",
-          "match_count": 0,
           "complete": true,
           "failed_sources": []
         }
