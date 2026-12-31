@@ -62,11 +62,15 @@ jobs:
         id: events
         if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 5
         env:
+          EVENT_PROVIDER: ${{ secrets.EVENT_PROVIDER }}
           EVENT_API_URL: ${{ secrets.EVENT_API_URL }}
           EVENT_API_KEY: ${{ secrets.EVENT_API_KEY }}
           EVENT_MODEL_ID: ${{ secrets.EVENT_MODEL_ID }}
+          EVENT_CF_ACCOUNT_ID: ${{ secrets.EVENT_CF_ACCOUNT_ID }}
+          EVENT_CF_API_TOKEN: ${{ secrets.EVENT_CF_API_TOKEN }}
+          EVENT_CF_MODEL_ID: ${{ secrets.EVENT_CF_MODEL_ID }}
         run: python -u main.py --update-events
 
       - name: 记录事件追踪步骤跳过或中断的原因

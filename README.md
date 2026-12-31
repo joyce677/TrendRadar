@@ -46,17 +46,42 @@
 
 默认仅显示原有三个榜单。首次分析成功并部署后，首页右上角会出现「[事件追踪](https://news.fengpt.eu.org/events.html)」。打开后可以回看最近 7 天的采集快照，展开时间线核对原始报道，按平台筛选或给事件加星。星标只保存在当前浏览器。事件分组和进展摘要基于新闻标题，可能遗漏或误判，请通过「查看依据」核对原始来源。
 
-在仓库的 **Settings → Secrets and variables → Actions → Secrets → New repository secret** 分别添加以下三项。三项均从 **Repository secrets** 读取。原先使用 Variables 的用户，请将地址和模型 ID 按相同名称添加到 Secrets。请使用你信任且支持 [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) 的服务。
+在仓库的 **Settings → Secrets and variables → Actions → Secrets → New repository secret** 添加所选方式的配置。工作流只读取 **Repository secrets**，填在 **Variables** 下的值不会生效。本地测试可以在项目根目录的 `.env` 中填写同名变量，进程环境变量优先。
+
+两套配置可以同时保留。**`EVENT_PROVIDER` 决定使用哪一套**，每轮只请求所选服务，失败时沿用上次快照，不自动切换服务。
+
+| `EVENT_PROVIDER` 的值 | 使用的接口 |
+| --- | --- |
+| 未设置、留空或 `openai` | 方式一 · OpenAI 兼容的 Responses API 模型渠道 |
+| `cloudflare` | 方式二 · Cloudflare Workers AI |
+| 其他值 | 跳过调用并提示配置错误 |
+
+**方式一 · OpenAI 兼容的 Responses API 模型渠道**
+
+使用你信任且支持 [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) 的服务。已配置的用户无需改动。
 
 | Repository secret 名称 | 填写内容 |
 | --- | --- |
 | `EVENT_API_URL` | HTTPS 接口基础地址，例如 `https://api.openai.com/v1`。也可直接填完整的 `https://api.openai.com/v1/responses`。 |
 | `EVENT_MODEL_ID` | 服务商提供的、支持非流式 Responses 请求的模型 ID。 |
-| `EVENT_API_KEY` | API 密钥原值，省略 `Bearer` 前缀。避免写入网址、代码、配置文件和命令行。 |
+| `EVENT_API_KEY` | API 密钥原值，省略 `Bearer` 前缀。避免写入网址、代码或命令行。 |
 
-在默认分支运行 **Actions → Hot News Crawler → Run workflow**。工作流在抓取和截图完成后单独运行事件分析。第一次分析当前在榜标题，后续把待分组的标题、平台名和最近更新的最多 48 个事件的名称、编号与摘要交给模型。每轮至多请求一次，最多更新 12 个事件。同一平台的同一标题再次上榜时，只记录排名变化。时间表示收录时间，跨平台分开计数。
+**方式二 · [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/)**
 
-打开 **Actions → Hot News Crawler → 本次运行 → Summary**，查看「AI 事件追踪」。展开 **crawl → AI 事件追踪 · 模型调用与归档** 可查看逐步日志。只有事件分析步骤允许失败，最长运行 3 分钟。普通榜单和消息推送可继续执行，因此工作流显示成功时，事件页也可能仍在使用上次的快照。
+在 [Workers AI 控制台](https://dash.cloudflare.com/?to=/:account/ai/workers-ai) 选择 **Use REST API**，复制 Account ID，并通过 **Create a Workers AI API Token** 创建令牌。使用自定义令牌时，需要对应账户的 Workers AI 读取和编辑权限。
+
+```dotenv
+EVENT_PROVIDER=cloudflare
+EVENT_CF_ACCOUNT_ID=替换为32位账户ID
+EVENT_CF_API_TOKEN=替换为令牌原值
+EVENT_CF_MODEL_ID=@cf/zai-org/glm-4.7-flash
+```
+
+程序使用账户 ID 生成 Cloudflare 官方接口地址，调用非流式 Chat Completions。模型需支持 JSON 输出。使用示例中的 GLM-4.7-Flash 时，首次全量分析关闭额外推理，有历史事件需要匹配时使用模型默认推理设置。切换服务可沿用已有归档，已处理的榜单不会重复分析。
+
+在默认分支运行 **Actions → Hot News Crawler → Run workflow**。工作流在抓取和截图完成后单独运行事件分析。首次分析所有在榜标题，后续只发送待分组的标题（每条最多 240 个字符）、平台名和最近更新的最多 48 个事件的名称、编号与摘要。两种方式均不额外设置 token 上限，实际容量取决于服务商和模型。每轮最多更新 12 个事件。同一平台的同一标题再次上榜时，只记录排名变化。时间表示收录时间，跨平台分开计数。
+
+打开 **Actions → Hot News Crawler → 本次运行 → Summary**，查看「AI 事件追踪」。展开 **crawl → AI 事件追踪 · 模型调用与归档** 可查看逐步日志。只有事件分析步骤允许失败，最长运行 5 分钟。普通榜单和消息推送可继续执行，因此工作流显示成功时，事件页也可能仍在使用上次的快照。
 
 | 日志内容 | 如何判断 |
 | --- | --- |
@@ -66,11 +91,11 @@
 | 大模型调用成功，返回 0 个事件 | 模型完成了分析，本轮没有识别出可追踪的新进展。 |
 | 归档写入成功、事件页已生成 | 查看新增和更新事件数，以及事件页采用的快照时间。写入失败会单独提示。 |
 
-这三项配置只在分析步骤通过环境变量注入，密钥随 HTTPS 请求的授权头发送。请求设置 `store: false`，禁用重定向。请确认服务商的数据保留政策和计费规则。读者打开页面不会调用模型。公开产物包括 `events.html` 和用于跨轮追踪的 `api/events.json`，其中包含榜单标题、原始链接、排名和生成的摘要。
+工作流只在分析步骤注入模型配置。密钥随 HTTPS 请求的授权头发送，禁用重定向。Responses 请求设置 `store: false`。请确认服务商的数据保留政策和计费规则。读者打开页面不会调用模型。公开产物包括 `events.html` 和用于跨轮追踪的 `api/events.json`，其中包含榜单标题、原始链接、排名和生成的摘要。
 
 - **模型请求失败**时，例如遇到限流、连接超时或返回格式错误，已有事件页会保留上次成功的结果并提示延迟。首次调用失败时不显示入口。
-- **关闭追踪**时，删除任一配置项并重新运行默认分支工作流。页面、入口和当前事件归档会被移除，历史提交仍保留。再次启用后从当轮开始。
-- **本地运行**时，生成普通榜单后，在已安全注入这三个环境变量的进程里运行 `python main.py --update-events`。这一步读取已有的 `api/trends.json` 和 `api/history.json`，不会重新抓取或推送。普通抓取和浏览器请求都不会主动调用模型。
+- **关闭追踪**时，移除 `EVENT_PROVIDER` 和默认方式的三项配置，再运行默认分支工作流。页面、入口和当前事件归档会被移除，历史提交仍保留。选择 Cloudflare 但未填全凭据时会保留上次快照。
+- **本地运行**时，先执行 `python -m pip install -r requirements.txt`，填好根目录的 `.env`，再运行 `python main.py --update-events`。这一步读取已有的 `api/trends.json` 和 `api/history.json`，更新本地归档和页面，不会重新抓取或推送。`.env` 已被 Git 忽略，请勿提交或分享。
 
 本项目基于 [sansan0/TrendRadar](https://github.com/sansan0/TrendRadar) 扩展。欢迎通过 [Issues](https://github.com/joyce677/TrendRadar/issues) 反馈问题。
 

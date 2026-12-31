@@ -21,6 +21,12 @@ CONFIG = {
     "EVENT_API_URL": "https://relay.example/v1/",
     "EVENT_MODEL_ID": "test-model",
 }
+CF_CONFIG = {
+    "EVENT_PROVIDER": "cloudflare",
+    "EVENT_CF_ACCOUNT_ID": "ab" * 16,
+    "EVENT_CF_API_TOKEN": "test-only-cf-token",
+    "EVENT_CF_MODEL_ID": "@cf/zai-org/glm-4.7-flash",
+}
 ARCHIVE = Path("api/events.json")
 
 
@@ -48,6 +54,12 @@ def response(*groups):
     return Mock(status_code=200, json=Mock(return_value=result))
 
 
+def chat_response(*groups, finish="stop"):
+    content = json.dumps({"events": groups}, ensure_ascii=False)
+    result = {"choices": [{"finish_reason": finish, "message": {"content": content}}]}
+    return Mock(status_code=200, json=Mock(return_value=result))
+
+
 class EventTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -64,6 +76,8 @@ class EventTests(unittest.TestCase):
         env = patch.dict(os.environ, CONFIG, GITHUB_ACTIONS="false")
         env.start()
         self.addCleanup(env.stop)
+        for name in CF_CONFIG:
+            os.environ.pop(name, None)
         post = patch("events.requests.Session.post", return_value=response(group([1, 2])))
         self.post = post.start()
         self.addCleanup(post.stop)
@@ -74,14 +88,15 @@ class EventTests(unittest.TestCase):
 
     def test_workflow_isolates_event_failures_and_secrets(self):
         steps = yaml.safe_load((ROOT / ".github/workflows/crawler.yml").read_text())["jobs"]["crawl"]["steps"]
-        update, = [step for step in steps if any(name in str(step) for name in CONFIG)]
-        self.assertEqual(update["env"], {name: "${{ secrets." + name + " }}" for name in CONFIG})
+        names = CONFIG.keys() | CF_CONFIG.keys()
+        update, = [step for step in steps if any(name in str(step) for name in names)]
+        self.assertEqual(update["env"], {name: "${{ secrets." + name + " }}" for name in names})
         self.assertEqual(update["run"], "python -u main.py --update-events")
         self.assertIn("事件追踪", update["name"])
         self.assertEqual(update["id"], "events")
         self.assertIn("default_branch", update["if"])
         self.assertEqual([step for step in steps if step.get("continue-on-error")], [update])
-        self.assertEqual(update["timeout-minutes"], 3)
+        self.assertEqual(update["timeout-minutes"], 5)
         interrupted, publish, notify, *_ = steps[steps.index(update) + 1:]
         self.assertIn("always() && steps.events.outcome != 'success'", interrupted["if"])
         self.assertIn("GITHUB_STEP_SUMMARY", interrupted["run"])
@@ -208,6 +223,8 @@ class EventTests(unittest.TestCase):
         body = opts["json"]
         self.assertFalse(body["stream"])
         self.assertFalse(body["store"])
+        self.assertEqual(opts["timeout"], (10, 90))
+        self.assertTrue({"max_output_tokens", "max_tokens", "max_completion_tokens"}.isdisjoint(body))
         self.assertEqual(body["model"], CONFIG["EVENT_MODEL_ID"])
         self.assertNotIn("messages", body)
         inputs = json.loads(body["input"])
@@ -221,6 +238,100 @@ class EventTests(unittest.TestCase):
         reports = json.loads(ARCHIVE.read_text())["events"][0]["steps"][0]["reports"]
         self.assertEqual([r["source"] for r in reports], ["乙", "甲"])
         self.assertEqual(reports[0]["url"], "https://example.org/a?a=1&b=2")
+
+    def test_local_cloudflare_request_and_archive(self):
+        Path(".env").write_text("\n".join(f"{k}={v}" for k, v in CF_CONFIG.items()))
+        self.post.return_value = chat_response(group([2, 1]))
+        with redirect_stdout(io.StringIO()) as logs:
+            self.publish(self.first)
+            self.publish(self.first)
+        self.post.assert_called_once()
+        args, opts = self.post.call_args
+        account = CF_CONFIG["EVENT_CF_ACCOUNT_ID"]
+        self.assertEqual(args, (f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions",))
+        self.assertEqual(opts["headers"], {"Authorization": "Bearer " + CF_CONFIG["EVENT_CF_API_TOKEN"]})
+        self.assertFalse(opts["allow_redirects"])
+        body = opts["json"]
+        self.assertEqual(body["model"], CF_CONFIG["EVENT_CF_MODEL_ID"])
+        self.assertFalse(body["stream"])
+        self.assertEqual(body["response_format"], {"type": "json_object"})
+        self.assertTrue({"max_output_tokens", "max_tokens", "max_completion_tokens"}.isdisjoint(body))
+        self.assertEqual(body["chat_template_kwargs"], {"enable_thinking": False})
+        self.assertEqual(opts["timeout"], (10, 240))
+        self.assertEqual([m["role"] for m in body["messages"]], ["system", "user"])
+        inputs = json.loads(body["messages"][1]["content"])
+        self.assertEqual([h["title"] for h in inputs["headlines"]], ["京沪高铁可直达", "车次开通", "无关标题"])
+        self.assertNotIn("https://", str(body))
+        self.assertNotIn(CF_CONFIG["EVENT_CF_API_TOKEN"], str(body))
+        self.assertNotIn("EVENT_CF_API_TOKEN", os.environ)
+        archive = json.loads(ARCHIVE.read_text())
+        self.assertEqual(len(archive["events"]), 1)
+        public = self.page.read_text() + self.home.read_text() + ARCHIVE.read_text() + logs.getvalue()
+        for secret in (*CONFIG.values(), account, CF_CONFIG["EVENT_CF_API_TOKEN"], CF_CONFIG["EVENT_CF_MODEL_ID"]):
+            self.assertNotIn(secret, public)
+
+    def test_cloudflare_matches_openai_history_with_default_reasoning(self):
+        previous = events.update_events(self.first)
+        event_id = previous["events"][0]["id"]
+        self.post.reset_mock()
+        self.post.return_value = chat_response(group([1], event_id))
+        with patch.dict(os.environ, CF_CONFIG):
+            current = events.update_events(snapshot("29T00:10", item("京沪高铁公布新车次时刻")))
+        self.post.assert_called_once()
+        body = self.post.call_args.kwargs["json"]
+        self.assertNotIn("chat_template_kwargs", body)
+        inputs = json.loads(body["messages"][1]["content"])
+        self.assertEqual(inputs["existing"][0]["id"], event_id)
+        self.assertEqual(len(current["events"]), 1)
+        self.assertEqual(len(current["events"][0]["steps"]), 2)
+
+    def test_cloudflare_failures_keep_previous_snapshot_without_switching_provider(self):
+        self.publish(self.first)
+        old = ARCHIVE.read_bytes()
+        later = snapshot("29T00:10", item("新报道"))
+        self.post.reset_mock()
+        for override in [{"EVENT_PROVIDER": "responses"}, {"EVENT_CF_ACCOUNT_ID": "bad/id"},
+                         {"EVENT_CF_API_TOKEN": ""}, {"EVENT_CF_MODEL_ID": ""}]:
+            with self.subTest(override=override), patch.dict(os.environ, CF_CONFIG | override):
+                self.publish(later)
+                self.assertEqual(ARCHIVE.read_bytes(), old)
+        self.post.assert_not_called()
+        for bad in [chat_response(group([1]), finish="length"), chat_response(group([1]), group([1])),
+                    chat_response(group([1], brief=CF_CONFIG["EVENT_CF_API_TOKEN"])),
+                    Mock(status_code=200, json=Mock(return_value={"choices": []})), Mock(status_code=403)]:
+            with self.subTest(bad=bad), patch.dict(os.environ, CF_CONFIG):
+                self.post.reset_mock()
+                self.post.return_value = bad
+                self.publish(later)
+                self.post.assert_called_once()
+                self.assertEqual(ARCHIVE.read_bytes(), old)
+                self.assertIn('"stale": true', self.page.read_text())
+
+    def test_openai_environment_takes_precedence_over_local_cloudflare(self):
+        Path(".env").write_text("\n".join(f"{k}={v}" for k, v in CF_CONFIG.items()))
+        for override in [{"GITHUB_ACTIONS": "true"}, {"EVENT_PROVIDER": ""}, {"EVENT_PROVIDER": "openai"}]:
+            with self.subTest(override=override), patch.dict(os.environ, override):
+                self.post.reset_mock()
+                ARCHIVE.unlink(missing_ok=True)
+                self.publish(self.first)
+                self.post.assert_called_once()
+                self.assertEqual(self.post.call_args.args, ("https://relay.example/v1/responses",))
+
+    def test_actions_uses_only_the_selected_provider_with_both_sets_of_secrets(self):
+        for provider in ("", "openai", "cloudflare"):
+            with (self.subTest(provider=provider),
+                  patch.dict(os.environ, CF_CONFIG, GITHUB_ACTIONS="true", EVENT_PROVIDER=provider)):
+                self.post.reset_mock()
+                ARCHIVE.unlink(missing_ok=True)
+                cf = provider == "cloudflare"
+                self.post.return_value = chat_response(group([1])) if cf else response(group([1]))
+                self.publish(self.first)
+                self.post.assert_called_once()
+                url, = self.post.call_args.args
+                self.assertTrue(url.endswith("/chat/completions" if cf else "/responses"))
+                key = CF_CONFIG["EVENT_CF_API_TOKEN"] if cf else CONFIG["EVENT_API_KEY"]
+                self.assertEqual(self.post.call_args.kwargs["headers"], {"Authorization": "Bearer " + key})
+                self.assertTrue(ARCHIVE.exists())
 
     def test_cross_day_ranks_stable_id_idempotence_and_expiry(self):
         first = events.update_events(self.first)
