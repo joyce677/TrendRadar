@@ -333,6 +333,81 @@ class EventTests(unittest.TestCase):
                 self.assertEqual(ARCHIVE.read_bytes(), old)
                 self.assertIn('"stale": true', self.page.read_text())
 
+    @patch.dict(os.environ, CF_CONFIG)
+    def test_cloudflare_conflicting_groups_are_deferred_without_losing_other_events(self):
+        # #6593 的复现数据中，13 组里有一组分别与另外两组共享报道。
+        rows = [item(f"报道{n}") for n in range(1, 15)]
+        first = snapshot("31T00:11", *rows)
+        self.post.return_value = chat_response(
+            group([1, 2]), group([2, 3]), *(group([n], title=f"事件{n}") for n in range(4, 14)), group([3])
+        )
+        report = self.action_log(first)
+        self.assertIn("模型返回 13 组，保留 10 组", report)
+        self.assertIn("报道编号跨组重复 3 组", report)
+        self.assertIn("新增 10 个事件，更新 0 个已有事件，归入 10 条报道", report)
+        self.assertIn("使用本轮快照", report)
+        saved = json.loads(ARCHIVE.read_text())
+        self.assertEqual([e["title"] for e in saved["events"]], [f"事件{n}" for n in range(4, 14)])
+        self.assertEqual(saved["ignored"], [["甲", "报道14"]])
+        self.publish(first)
+        self.post.assert_called_once()
+
+        self.post.return_value = chat_response(group([1, 2]), group([3]))
+        self.publish(snapshot("31T01:11", *rows))
+        body = self.post.call_args.kwargs["json"]
+        pending = json.loads(body["messages"][1]["content"])["headlines"]
+        self.assertEqual([r["title"] for r in pending], ["报道1", "报道2", "报道3"])
+        self.assertEqual(len(json.loads(ARCHIVE.read_text())["events"]), 12)
+
+    def test_event_limit_applies_after_validation_and_preserves_report_order(self):
+        rows = [item(f"报道{n}") for n in range(1, 15)]
+        self.post.return_value = response(
+            group([0]), group([2, 1, 2]), *(group([n], title=f"事件{n}") for n in range(3, 15))
+        )
+        report = self.action_log(snapshot("30T00:20", *rows))
+        self.assertIn("超出 12 组上限 1 组", report)
+        self.assertIn("新增 12 个事件，更新 0 个已有事件，归入 13 条报道", report)
+        saved = json.loads(ARCHIVE.read_text())
+        reports = saved["events"][0]["steps"][0]["reports"]
+        self.assertEqual([r["title"] for r in reports], ["报道2", "报道1"])
+        self.assertEqual(saved["ignored"], [])
+
+    def test_invalid_groups_do_not_advance_history_or_expose_model_data(self):
+        self.publish(self.first)
+        previous = json.loads(ARCHIVE.read_text())["events"][0]
+        self.post.return_value = response(
+            group([1], previous["id"]), group([2], previous["id"]), group([3], CONFIG["EVENT_API_KEY"]),
+            group([4, True]), group([5], brief=" "), group([6], title="有效事件"),
+        )
+        data = snapshot("29T00:10", *(item(f"报道{n}") for n in range(1, 7)))
+        report = self.action_log(data)
+        self.assertIn("历史事件 ID 重复 2 组", report)
+        self.assertIn("事件 ID 无效 1 组", report)
+        self.assertIn("报道编号类型错误或越界 1 组", report)
+        self.assertIn("标题、进展或摘要无效 1 组", report)
+        self.assertIn("新增 1 个事件，更新 0 个已有事件，归入 1 条报道", report)
+        saved = json.loads(ARCHIVE.read_text())
+        self.assertEqual(saved["events"][1], previous)
+        self.assertEqual(saved["ignored"], [])
+
+    @patch.dict(os.environ, CF_CONFIG)
+    def test_unusable_model_output_preserves_last_snapshot_and_explains_why(self):
+        self.post.return_value = chat_response(group([1]))
+        self.publish(self.first)
+        old = ARCHIVE.read_bytes()
+        for text, reason in [
+            (CF_CONFIG["EVENT_CF_API_TOKEN"], "不是有效的 JSON"),
+            ('{"events":{}}', "缺少 events 数组或类型错误"),
+            (json.dumps({"events": [group([1]), group([1])]}), "报道编号跨组重复 2 组"),
+        ]:
+            with self.subTest(reason=reason):
+                self.post.return_value.json.return_value["choices"][0]["message"]["content"] = text
+                report = self.action_log(snapshot("29T00:10", item("后续报道")))
+                self.assertIn("模型输出校验失败", report)
+                self.assertIn(reason, report)
+                self.assertIn("沿用上次成功快照", report)
+                self.assertEqual(ARCHIVE.read_bytes(), old)
+
     def test_openai_environment_takes_precedence_over_local_cloudflare(self):
         Path(".env").write_text("\n".join(f"{k}={v}" for k, v in CF_CONFIG.items()))
         for override in [{"GITHUB_ACTIONS": "true"}, {"EVENT_PROVIDER": ""}, {"EVENT_PROVIDER": "openai"}]:
