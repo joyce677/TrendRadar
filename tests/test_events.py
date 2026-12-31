@@ -41,8 +41,9 @@ def snapshot(at, *rows):
             "other_titles": list(rows[1:])}
 
 
-def group(numbers, event_id="", title="京沪高铁一站直达", label="新车次公布", brief="京沪高铁开通一站直达车次"):
-    return dict(id=event_id, title=title, label=label, brief=brief, articles=numbers)
+def group(numbers, event_id="", title="京沪高铁一站直达", label="新车次公布", brief="京沪高铁开通一站直达车次",
+          same_as=0):
+    return dict(id=event_id, title=title, label=label, brief=brief, articles=numbers, same_as=same_as)
 
 
 def response(*groups):
@@ -280,16 +281,20 @@ class EventTests(unittest.TestCase):
         previous = events.update_events(self.first)
         event_id = previous["events"][0]["id"]
         self.post.reset_mock()
-        self.post.return_value = chat_response(group([1], event_id))
+        self.post.return_value = chat_response(group([1], event_id, same_as=1))
         with patch.dict(os.environ, CF_CONFIG):
-            current = events.update_events(snapshot("29T00:10", item("京沪高铁公布新车次时刻")))
+            current = events.update_events(snapshot("29T00:10", item("媒体报道京沪高铁开通直达车次")))
         self.post.assert_called_once()
         body = self.post.call_args.kwargs["json"]
         self.assertEqual(body["chat_template_kwargs"], {"enable_thinking": False})
         inputs = json.loads(body["messages"][1]["content"])
         self.assertEqual(inputs["existing"][0]["id"], event_id)
+        self.assertEqual(inputs["existing"][0]["progress"], [
+            {"number": 1, "label": "新车次公布", "brief": "京沪高铁开通一站直达车次"},
+        ])
         self.assertEqual(len(current["events"]), 1)
-        self.assertEqual(len(current["events"][0]["steps"]), 2)
+        initial, extra = current["events"][0]["steps"]
+        self.assertEqual(extra["coverage_of"], initial["at"])
 
     def test_other_cloudflare_models_do_not_receive_glm_options(self):
         self.post.return_value = chat_response(group([1]))
@@ -459,6 +464,88 @@ class EventTests(unittest.TestCase):
         later["generated_at"] = "2027-01-05T07:00:00+08:00"
         self.assertFalse(events.update_events(later)["events"])
 
+    def test_coverage_can_reference_earlier_progress_without_replacing_latest_summary(self):
+        first = events.update_events(self.first)
+        event_id = first["events"][0]["id"]
+        self.post.return_value = response(group([1], event_id, label="时刻表公布", brief="每天将增开两班"))
+        second = snapshot("29T00:10", item("京沪高铁每天新增两班", "乙"))
+        self.publish(second)
+        self.post.return_value = response(group([1], event_id, brief="另一媒体介绍新开的直达车次", same_as=1))
+        third = snapshot("29T01:10", item("京沪高铁一站直达新闻视频", "丙"))
+        self.publish(third)
+        payload = json.loads(self.post.call_args.kwargs["json"]["input"])
+        self.assertEqual([p["number"] for p in payload["existing"][0]["progress"]], [1, 2])
+        steps = json.loads(ARCHIVE.read_text())["events"][0]["steps"]
+        self.assertEqual([s["coverage_of"] for s in steps], [None, None, first["scans"][0]["at"]])
+        self.assertEqual(steps[-1]["reports"][0]["ranks"], {third["generated_at"]: 1})
+        self.post.return_value = response(group([1], event_id, same_as=2))
+        events.update_events(snapshot("29T02:10", item("另一媒体转述每天新增两班")))
+        payload = json.loads(self.post.call_args.kwargs["json"]["input"])
+        self.assertEqual([p["label"] for p in payload["existing"][0]["progress"]], ["新车次公布", "时刻表公布"])
+
+    def test_invalid_progress_number_skips_only_that_group(self):
+        first = events.update_events(self.first)
+        event_id = first["events"][0]["id"]
+        self.post.return_value = response(
+            group([1], event_id, same_as=True), group([2], event_id, same_as=2),
+            group([3], same_as=1), group([4], event_id, same_as=-1),
+            group([5], event_id, same_as="1"), group([6], event_id, same_as=1),
+        )
+        logs = self.action_log(snapshot("29T00:10", *(item(f"报道{n}") for n in range(1, 7))))
+        self.assertIn("进展编号类型错误或越界 5 组", logs)
+        self.assertIn("其中 1 条为已有进展的补充报道", logs)
+        saved = json.loads(ARCHIVE.read_text())
+        initial, extra = saved["events"][0]["steps"]
+        self.assertEqual(extra["coverage_of"], initial["at"])
+        self.assertEqual([r["title"] for r in extra["reports"]], ["报道6"])
+        self.assertFalse(saved["ignored"])
+
+    def test_identical_headlines_in_other_formats_attach_to_original_progress(self):
+        first = snapshot("28T23:15", item("直播丨京沪高铁开通直达车次"))
+        self.post.return_value = response(group([1]))
+        previous = events.update_events(first)
+        event_id = previous["events"][0]["id"]
+        self.post.return_value = response(group([1, 2], event_id, brief="两家媒体报道京沪直达车次"))
+        later = snapshot("29T00:10", item("视频丨京沪高铁开通直达车次", "乙"),
+                         item("京沪高铁开通直达车次", "丙"))
+        state = events.update_events(later)
+        self.assertEqual(state["events"][0]["steps"][-1]["coverage_of"], first["generated_at"])
+        self.post.return_value = response(group([1, 2], event_id, label="新增四班", brief="京沪高铁增开四班"))
+        state = events.update_events(snapshot("29T01:10", item("京沪高铁开通直达车次", "丁"),
+                                              item("京沪高铁开通四个直达车次", "甲")))
+        self.assertIsNone(state["events"][0]["steps"][-1]["coverage_of"])
+
+    def test_coverage_keeps_first_available_batch_after_original_progress_expires(self):
+        first = events.update_events(self.first)
+        event_id = first["events"][0]["id"]
+        for day in ("29T00:10", "30T00:10"):
+            self.post.return_value = response(group([1], event_id, same_as=1))
+            events.update_events(snapshot(day, item(f"其他媒体报道直达车次 {day}", "丙")))
+        later = snapshot("31T01:10")
+        later["generated_at"] = "2027-01-04T07:00:00+08:00"
+        state = events.update_events(later)
+        retained, extra = state["events"][0]["steps"]
+        self.assertEqual(retained["at"], "2026-12-29T00:10:00+08:00")
+        self.assertIsNone(retained["coverage_of"])
+        self.assertEqual(extra["coverage_of"], retained["at"])
+        self.assertEqual(extra["reports"][0]["ranks"], {"2026-12-30T00:10:00+08:00": 1})
+
+    def test_legacy_coverage_links_in_page_without_rewriting_archive_on_same_snapshot(self):
+        previous = events.update_events(self.first)
+        event_id = previous["events"][0]["id"]
+        self.post.return_value = response(group([1], event_id, label="其他平台报道直达车次"))
+        later = snapshot("29T00:10", item("另一家媒体报道直达车次"))
+        saved = events.update_events(later)
+        for step in saved["events"][0]["steps"]:
+            del step["coverage_of"]
+        ARCHIVE.write_text(json.dumps(saved))
+        old = ARCHIVE.read_bytes()
+        self.post.reset_mock()
+        self.publish(later)
+        self.post.assert_not_called()
+        self.assertEqual(ARCHIVE.read_bytes(), old)
+        self.assertIn(f'"coverage_of": "{self.first["generated_at"]}"', self.page.read_text())
+
     def test_endpoint_validation(self):
         for url in ["https://test.example","https://test.example/v1/", "https://test.example/v1/responses/"]:
             self.assertEqual(events.responses_url(url), "https://test.example/v1/responses")
@@ -566,4 +653,48 @@ class EventTests(unittest.TestCase):
             self.assertEqual(p.locator("#content .report").count(),2)
             self.assertEqual(p.evaluate("document.documentElement.scrollWidth"),390)
             self.assertFalse(errors)
+            browser.close()
+
+    def test_browser_coverage_preserves_snapshot_reporting_times_and_progress(self):
+        shutil.copytree(ROOT / "templates", "templates")
+        previous = events.update_events(self.first)
+        event_id = previous["events"][0]["id"]
+        self.post.return_value = response(group([1], event_id, label="时刻表公布", brief="每天将增开两班"))
+        self.publish(snapshot("29T00:10", item("京沪高铁每天新增两班", "乙")))
+        self.post.return_value = response(group([1], event_id, label="原直达车次报道", same_as=1))
+        self.publish(snapshot("29T01:10", item("其他媒体报道原直达车次", "丙"), item("京沪高铁每天新增两班", "乙")))
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            p = browser.new_page(offline=True, viewport={"width": 390, "height": 844})
+            p.set_default_timeout(3000)
+            p.goto(self.page.resolve().as_uri())
+            moments = p.locator(".moment")
+            expect(moments).to_have_count(2)
+            expect(p.locator("#brief")).to_have_text("每天将增开两班")
+            expect(moments.first.locator(".moment-title")).to_have_text("时刻表公布")
+            expect(moments.last.locator(".coverage-note")).to_have_text("本轮补充 1 条报道")
+            expect(moments.last.locator(".more")).to_contain_text("3 条报道")
+            expect(p.locator(".moment.latest")).to_have_count(0)
+            moments.last.locator(".more").click()
+            first = moments.last.locator(".report").first
+            expect(first).to_contain_text("12/29 01:10")
+            expect(first).to_contain_text("补充报道")
+            expect(first).to_contain_text("其他媒体报道原直达车次")
+            self.assertEqual(p.evaluate("document.documentElement.scrollWidth"), 390)
+            p.locator("#basis").click()
+            expect(p.locator("#dialog-body .report")).to_have_count(1)
+            expect(p.locator("#dialog-body .report")).to_contain_text("京沪高铁每天新增两班")
+            p.keyboard.press("Escape")
+            p.locator("#reports").click()
+            p.locator("#period").select_option("n2")
+            expect(p.locator("#content .report")).to_have_count(1)
+            expect(p.locator("#content .report")).to_contain_text("其他媒体报道原直达车次")
+            p.locator("#stats-toggle").click()
+            p.locator("[data-scan='2']").click()
+            expect(p.locator("#content .report")).to_have_count(2)
+            p.locator("#time").select_option("0")
+            expect(moments).to_have_count(1)
+            expect(moments.locator(".more")).to_contain_text("2 条报道")
+            expect(moments.locator(".coverage-note")).to_have_count(0)
+            expect(p.locator("#brief")).to_have_text("京沪高铁开通一站直达车次")
             browser.close()

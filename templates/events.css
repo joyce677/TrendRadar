@@ -117,6 +117,8 @@ h3 {font-size:16px;font-weight:670;line-height:1.55}
 .more[aria-expanded=true] svg,#stats-toggle[aria-expanded=true] .down {transform:rotate(180deg)}
 .moment-title {display:block;text-align:left;font-size:17px;line-height:1.56;font-weight:620;margin:8px 0 11px}
 .byline {gap:9px;font-size:12px;color:var(--quiet);line-height:1.6}
+.moment .byline {flex-wrap:wrap}
+.coverage-note {color:#92604f;font-weight:550}
 .avatars {display:flex;align-items:center;flex:none;padding-left:4px}
 .avatar {display:inline-flex;align-items:center;justify-content:center;flex:none;font-weight:680;font-size:12px;color:white;background:var(--source);height:21px;width:21px;border-radius:50%;line-height:1}
 .avatars .avatar {margin-left:-4px;width:23px;height:23px;border:1.5px solid white;font-size:11px}
@@ -167,7 +169,6 @@ h3 {font-size:16px;font-weight:670;line-height:1.55}
 .expand {margin:13px 0 0;background:#faf9f7;border-radius:10px;padding:0 17px}
 .expand .report {padding:14px 0}
 .expand .report a {font-size:14px}
-.rest {border-top:1px solid var(--line);color:#bc3932;width:100%;height:46px;font-size:13px}
 .empty {padding:26px 10px;color:var(--dim);font-size:13px;line-height:1.9;text-align:center}
 .empty button {margin:10px auto;color:var(--red);display:block}
 footer {margin-top:40px;border-top:1px solid #e5e3dd;padding:22px 0 30px;font-size:12px;color:var(--quiet)}

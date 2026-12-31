@@ -20,7 +20,7 @@ const saveKey = 'trendradar.tracked-events';
 let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem(saveKey) || '[]')); } catch {}
 let t = scans.length-1, tab = 'timeline', newest = true;
-let visible, story, steps, rows, groups, noticeTimer;
+let visible, story, steps, moments, rows, groups, noticeTimer;
 const dialog = $('#dialog');
 function modal(title, html) {
   $('#dialog-title').textContent = title;
@@ -65,6 +65,15 @@ function selectEvent(id) {
   }
 }
 
+function timeline(steps) {
+  const nodes = new Map();
+  for (const s of steps) {
+    if (s.coverage_of) nodes.get(s.coverage_of).reports.push(...s.reports);
+    else nodes.set(s.at, {...s, reports: s.reports.slice()});
+  }
+  return [...nodes.values()];
+}
+
 function refresh(id) {
   const at = scans[t].at;
   visible = events.map(e=>{
@@ -82,14 +91,19 @@ function refresh(id) {
   if (!story) return;
   rows = story.items;
   steps = story.past;
+  moments = timeline(steps);
+  const latest = moments.at(-1);
+  const lastBatch = steps.at(-1);
   groups = distinct(rows).map(source=>({source,n:rows.filter(a=>a.source===source).length})).sort((a,b)=>b.n-a.n);
   $('#title').textContent = story.title;
-  $('#meta').innerHTML = `<span>首次收录 ${stamp(steps[0].index)}</span><span>最近新增 ${stamp(steps.at(-1).index)}</span>`;
+  $('#meta').innerHTML = `<span>首次收录 ${stamp(steps[0].index)}</span>` +
+    (moments.length>1 ? `<span>最近进展 ${stamp(latest.index)}</span>` : '') +
+    (lastBatch.coverage_of ? `<span>补充收录 ${stamp(lastBatch.index)}</span>` : '');
   $('#count').textContent = rows.length;
   document.title = story.title + ' · 事件追踪 · TrendRadar';
   library();
   star();
-  $('#brief').textContent = steps.at(-1).brief;
+  $('#brief').textContent = latest.brief;
   renderStats();
   $('#platform').replaceChildren(new Option('全部平台',''), ...groups.map(g=>new Option(g.source,g.source)));
   $('#period').replaceChildren(new Option('全部时间',''), ...steps.slice().reverse().map(s=>new Option(stamp(s.index)+' 新增','n'+s.index)),
@@ -131,12 +145,12 @@ function renderStats() {
     </section>
     <section class="platforms"><div class="metric-title"><h3>报道来源</h3><button data-all>${groups.length} 家平台 ${icon('next')}</button></div>${sourceRows()}</section>`;
 }
-function report(a, at=a.first) {
+function report(a, at=a.first, supplemental=false) {
   const title = esc(a.title);
   const headline = /^https?:\/\//i.test(a.url)
     ? `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${title} ${icon('out')}</a>`
     : `<span class="report-title">${title}</span>`;
-  return `<li class="report"><div class="byline">${avatar(a.source)}<strong>${esc(a.source)}</strong><span>${stamp(at)}</span><span class="rank">第 ${a.ranks[scans[at].at]} 名</span></div>
+  return `<li class="report"><div class="byline">${avatar(a.source)}<strong>${esc(a.source)}</strong><span>${stamp(at)}</span><span class="rank">第 ${a.ranks[scans[at].at]} 名</span>${supplemental?'<span class="coverage-note">补充报道</span>':''}</div>
     ${headline}<button class="reason" data-ref="${rows.indexOf(a)}">上榜记录 ${icon('next')}</button></li>`;
 }
 function renderView() {
@@ -159,26 +173,28 @@ function renderView() {
       '<div class="empty">这次筛选没有匹配的报道。<button data-reset>查看全部报道</button></div>';
     return;
   }
-  const list = newest ? steps.slice().reverse() : steps;
+  const list = newest ? moments.slice().reverse() : moments;
   $('#content').innerHTML = '<ol class="moments">'+list.map(s=>{
     const names = distinct(s.reports);
     const caption = names.slice(0,2).join('、')+(names.length>2?`等 ${names.length} 家平台`:'');
-    const latest = s.index===t;
+    const first = s===moments[0], latest = s.index===t;
+    const thisRound = s.reports.filter(a=>a.first===t && a.first!==s.index).length;
+    const supplemental = s.reports.filter(a=>a.first!==s.index).length;
+    const note = thisRound ? `本轮补充 ${thisRound} 条报道` : supplemental ? `后续补充 ${supplemental} 条报道` : '';
     const [day,time] = stamp(s.index).split(' ');
     return `<li class="moment${latest?' latest':''}">
-      <div class="entry-head"><time>${day.replace('/','月')}日 <b>${time}</b>${latest?'<small>最新</small>':s===steps[0]?'<small>首次收录</small>':''}</time>
-        <button class="more" aria-expanded="false" aria-controls="list-${s.index}" data-expand="${s.index}">新增 ${s.reports.length} 条报道 ${icon('chevron','down')}</button></div>
+      <div class="entry-head"><time datetime="${s.at}">${day.replace('/','月')}日 <b>${time}</b>${first?'<small>首次收录</small>':latest?'<small>新进展</small>':''}</time>
+        <button class="more" aria-expanded="false" aria-controls="list-${s.index}" data-expand="${s.index}">${s.reports.length} 条报道 ${icon('chevron','down')}</button></div>
       <button class="moment-title" data-expand="${s.index}" aria-controls="list-${s.index}" aria-expanded="false">${esc(s.label)}</button>
-      <div class="byline"><span class="avatars">${names.slice(0,3).map(avatar).join('')}</span>${esc(caption)}</div>
+      <div class="byline"><span class="avatars">${names.slice(0,3).map(avatar).join('')}</span><span>${esc(caption)}</span>${note?`<span class="coverage-note">${note}</span>`:''}</div>
       <div id="list-${s.index}" class="expand" hidden></div></li>`;
   }).join('')+'</ol>';
 }
 function expand(n) {
   const panel = $('#list-'+n);
-  const picks = steps.find(s=>s.index===n).reports;
   panel.hidden = !panel.hidden;
-  panel.innerHTML = panel.hidden ? '' : `<ul class="articles">${picks.slice(0,3).map(a=>report(a)).join('')}</ul>` +
-    (picks.length>3?`<button class="rest" data-new="${n}">查看该轮全部 ${picks.length} 条报道 ${icon('next')}</button>`:'');
+  const picks = moments.find(s=>s.index===n).reports.slice().sort((a,b)=>b.first-a.first);
+  panel.innerHTML = panel.hidden ? '' : `<ul class="articles">${picks.map(a=>report(a,a.first,a.first!==n)).join('')}</ul>`;
   for (const b of document.querySelectorAll(`[data-expand="${n}"]`)) b.setAttribute('aria-expanded',!panel.hidden);
 }
 function showReports(source='',period='',move=true) {
@@ -198,7 +214,7 @@ function showRank(a) {
 }
 function explain() {
   modal('数据说明',`
-    <p><b>事件与摘要</b>AI 根据公开榜单标题归组并归纳进展，可能误分或遗漏。展开时间线核对标题，点击报道可访问原站。</p>
+    <p><b>事件与摘要</b>新事实会形成时间线节点。不同媒体补充报道同一进展时，归入原节点，仍保留各自的收录时间。AI 根据榜单标题归纳，可能误分或遗漏。展开节点可核对来源。</p>
     <p><b>近 7 天记录 · 北京时间</b>收录时间是抓取时间。同平台同标题在保留期内只计一次，跨平台分别统计。回看快照可查看当时的摘要和来源。</p>
     <p><b>在榜与新增</b>折线按抓取批次等距排列，最多展示最近 6 轮。点击圆点查看该轮在榜的相关报道。未更新平台不计入该轮在榜数。</p>
     <p><b>我的关注</b>星标保存在当前浏览器，不影响新闻推送。</p>`);
@@ -240,7 +256,10 @@ $('#save').onclick=()=>{
     notify(saved.has(story.id)?'已加入我的关注，仅保存在此浏览器':'已取消关注');
   } catch {notify('当前浏览器限制储存，选择仅在本页生效');}
 };
-$('#basis').onclick=()=>modal('本轮摘要依据',`<ul class="articles">${steps.at(-1).reports.map(a=>report(a)).join('')}</ul>`);
+$('#basis').onclick=()=>{
+  const latest = moments.at(-1);
+  modal('进展摘要依据',`<ul class="articles">${latest.reports.filter(a=>a.first===latest.index).map(a=>report(a)).join('')}</ul>`);
+};
 $('#explain').onclick=explain;
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{
@@ -273,7 +292,6 @@ document.addEventListener('click',e=>{
   if ('scan' in d) showReports('','r'+d.scan);
   if ('source' in d) showReports(d.source);
   if ('all' in d) modal('全部报道来源',sourceRows(true));
-  if ('new' in d) showReports('','n'+d.new);
   if ('info' in d) explain();
   if ('reset' in d) showReports();
 });
