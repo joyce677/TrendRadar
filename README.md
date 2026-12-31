@@ -66,7 +66,7 @@
 | `EVENT_MODEL_ID` | 服务商提供的、支持非流式 Responses 请求的模型 ID。 |
 | `EVENT_API_KEY` | API 密钥原值，省略 `Bearer` 前缀。避免写入网址、代码或命令行。 |
 
-**方式二 · [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/)**
+**方式二 · [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/)**（免费）
 
 在 [Workers AI 控制台](https://dash.cloudflare.com/?to=/:account/ai/workers-ai) 选择 **Use REST API**，复制 Account ID，并通过 **Create a Workers AI API Token** 创建令牌。使用自定义令牌时，需要对应账户的 Workers AI 读取和编辑权限。
 
@@ -76,12 +76,6 @@ EVENT_CF_ACCOUNT_ID=替换为32位账户ID
 EVENT_CF_API_TOKEN=替换为令牌原值
 EVENT_CF_MODEL_ID=@cf/zai-org/glm-4.7-flash
 ```
-
-程序使用账户 ID 生成 Cloudflare 官方接口地址，调用非流式 Chat Completions。模型需支持 JSON 输出。使用示例中的 GLM-4.7-Flash 时，首次全量分析关闭额外推理，有历史事件需要匹配时使用模型默认推理设置。切换服务可沿用已有归档，已处理的榜单不会重复分析。
-
-在默认分支运行 **Actions → Hot News Crawler → Run workflow**。工作流在抓取和截图完成后单独运行事件分析。首次分析所有在榜标题，后续只发送待分组的标题（每条最多 240 个字符）、平台名和最近更新的最多 48 个事件的名称、编号与摘要。两种方式均不额外设置 token 上限，实际容量取决于服务商和模型。每轮最多更新 12 个事件。同一平台的同一标题再次上榜时，只记录排名变化。时间表示收录时间，跨平台分开计数。
-
-打开 **Actions → Hot News Crawler → 本次运行 → Summary**，查看「AI 事件追踪」。展开 **crawl → AI 事件追踪 · 模型调用与归档** 可查看逐步日志。只有事件分析步骤允许失败，最长运行 5 分钟。普通榜单和消息推送可继续执行，因此工作流显示成功时，事件页也可能仍在使用上次的快照。
 
 | 日志内容 | 如何判断 |
 | --- | --- |
