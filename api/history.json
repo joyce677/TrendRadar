@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T00:11:26.824223+08:00",
+  "generated_at": "2027-01-01T00:30:34.112929+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
   "legacy_keywords": [
@@ -124,44 +124,6 @@
       ]
     },
     {
-      "keyword_group": "谷歌 google gemini",
-      "id": "谷歌 google gemini",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 0,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 3,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 5,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-31",
-          "match_count": 6,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2027-01-01",
-          "match_count": 1,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
       "keyword_group": "美债",
       "id": "美债",
       "points": [
@@ -188,6 +150,44 @@
         {
           "date": "2026-12-31",
           "match_count": 2,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-01",
+          "match_count": 2,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "谷歌 google gemini",
+      "id": "谷歌 google gemini",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 3,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 5,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-31",
+          "match_count": 6,
           "complete": true,
           "failed_sources": []
         },
