@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T09:44:52.916583+08:00",
+  "generated_at": "2026-12-31T10:45:37.417788+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
   "legacy_keywords": [
@@ -41,7 +41,33 @@
         },
         {
           "date": "2026-12-31",
-          "match_count": 11,
+          "match_count": 14,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "anthropic claude",
+      "id": "anthropic claude",
+      "points": [
+        {
+          "date": "2026-12-29",
+          "match_count": 4,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 5,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-31",
+          "match_count": 7,
           "complete": true,
           "failed_sources": []
         }
@@ -74,32 +100,6 @@
         {
           "date": "2026-12-31",
           "match_count": 7,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "anthropic claude",
-      "id": "anthropic claude",
-      "points": [
-        {
-          "date": "2026-12-29",
-          "match_count": 4,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 5,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-31",
-          "match_count": 6,
           "complete": true,
           "failed_sources": []
         }
