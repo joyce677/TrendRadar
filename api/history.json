@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T07:41:39.469392+08:00",
+  "generated_at": "2026-12-31T08:58:09.567349+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
   "legacy_keywords": [
@@ -41,7 +41,7 @@
         },
         {
           "date": "2026-12-31",
-          "match_count": 9,
+          "match_count": 11,
           "complete": true,
           "failed_sources": []
         }
@@ -80,6 +80,32 @@
       ]
     },
     {
+      "keyword_group": "anthropic claude",
+      "id": "anthropic claude",
+      "points": [
+        {
+          "date": "2026-12-29",
+          "match_count": 4,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 5,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-31",
+          "match_count": 6,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
       "keyword_group": "谷歌 google gemini",
       "id": "谷歌 google gemini",
       "points": [
@@ -105,33 +131,7 @@
         },
         {
           "date": "2026-12-31",
-          "match_count": 3,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "anthropic claude",
-      "id": "anthropic claude",
-      "points": [
-        {
-          "date": "2026-12-29",
           "match_count": 4,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 5,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-31",
-          "match_count": 3,
           "complete": true,
           "failed_sources": []
         }
