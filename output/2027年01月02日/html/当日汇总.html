@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f6">
+  <meta name="description" content="TrendRadar 热门新闻榜，查看我的关注、全部热点和飙升榜，追踪多平台新闻与七日趋势。">
+  <title>当日汇总 · TrendRadar</title>
+  <style>
+    :root { color-scheme: light; --red: #df2029; --red-soft: #fff0f0; --ink: #202020; --muted: #655f59; --line: #eaeae6; --paper: #f8f8f6; --header-height: 72px; --content-offset: calc(var(--header-height) + 24px); --panel-radius: 18px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); background: var(--paper); }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--content-offset); }
+    body { margin: 0; padding-top: var(--header-height); -webkit-font-smoothing: antialiased; }
+    button, input, select { color: inherit; font: inherit; }
+    button, select, summary { cursor: pointer; }
+    button { border: 0; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, summary:focus-visible, a:focus-visible { outline: none; color: var(--red); background-color: var(--red-soft); }
+    input:focus-visible, select:focus-visible { outline: 2px solid #df20294d; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    ::selection { color: #8b1017; background: #ffdadd; }
+    .shell { width: min(1480px, 100%); margin: 0 auto; padding: 0 48px; }
+    .site-header { position: fixed; z-index: 10; inset: 0 0 auto; height: var(--header-height); border-bottom: 1px solid var(--line); background: #fdfdfb; }
+    .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-mark { width: 36px; height: 36px; color: var(--red); }
+    .brand-name { font-size: 21px; font-weight: 760; letter-spacing: -.8px; }
+    .brand-name em { color: var(--red); font-style: normal; }
+    .brand-divider { width: 1px; height: 21px; margin: 0 5px 0 9px; background: #d9d9d5; }
+    .brand-caption { color: #777773; font-size: 12px; letter-spacing: 2px; }
+    .header-meta { display: flex; align-items: center; gap: 23px; color: #7e7e79; font-size: 12px; }
+    .event-link { padding: 8px 12px; border-radius: 8px; color: var(--red); background: var(--red-soft); font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .event-link:hover { background: #fbe0de; }
+    @media (max-width: 620px) {
+      .header-meta:has(.event-link) .live-label { display: none; }
+      .event-link { font-size: 13px; padding: 7px 10px; }
+    }
+    .live-label { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .live-label::before { content: ""; width: 6px; height: 6px; background: var(--red); border-radius: 50%; box-shadow: 0 0 0 4px #df20290b; }
+    .hero { position: relative; overflow: hidden; min-height: 216px; padding: 32px 0; isolation: isolate; }
+    .eyebrow { margin: 0 0 13px; color: var(--red); font-size: 10px; font-weight: 650; letter-spacing: 3.5px; }
+    h1 { display: flex; align-items: baseline; gap: 13px; margin: 0; font-size: clamp(38px, 4.4vw, 56px); font-weight: 850; letter-spacing: -2.5px; line-height: 1.35; }
+    .title-dot { width: 16px; height: 16px; border: 5px solid var(--red); border-radius: 50%; }
+    .hero-description { margin: 13px 0 0; color: var(--muted); font-size: 16px; letter-spacing: .2px; line-height: 1.75; }
+    .hero-art { position: absolute; z-index: -1; top: 0; right: 0; width: min(60%, 100% - 440px); height: 192px; overflow: hidden; border-bottom-right-radius: var(--panel-radius); pointer-events: none; }
+    .dashboard-grid { display: grid; grid-template-columns: 212px minmax(0, 1fr) 244px; align-items: start; gap: 28px; }
+    .keyword-sidebar, .summary-sidebar { position: sticky; top: var(--content-offset); min-width: 0; }
+    .keyword-sidebar { display: grid; grid-template-rows: auto minmax(0, 1fr); max-height: calc(100dvh - var(--content-offset) - 16px); }
+    .keyword-scroll { overflow-y: auto; scrollbar-width: none; }
+    .keyword-scrollbar { position: absolute; grid-row: 2; top: 0; right: -18px; width: 16px; height: 100%; margin: 0; appearance: none; writing-mode: vertical-lr; background: transparent; color: #c8c4bf; cursor: pointer; }
+    .keyword-scrollbar:hover, .keyword-scrollbar:focus-visible { color: #948e88; outline: none; }
+    .keyword-scrollbar::-webkit-slider-thumb { appearance: none; width: 4px; height: min(56px, 20%); border-radius: 4px; background: currentColor; }
+    .keyword-scrollbar::-moz-range-thumb { width: 4px; height: min(56px, 20%); border: 0; border-radius: 4px; background: currentColor; }
+    .sidebar-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0 19px; border-bottom: 1px solid #deded8; }
+    h2, h3, p { overflow-wrap: anywhere; }
+    .section-kicker { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .5px; }
+    .text-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 7px; border-radius: 4px; color: var(--muted); background: transparent; font-size: 13px; white-space: nowrap; }
+    .text-button:hover, .text-button[aria-expanded="true"] { color: var(--red); background: var(--red-soft); }
+    .text-button svg { width: 13px; height: 13px; }
+    .keyword-nav { display: grid; gap: 5px; padding: 16px 0; }
+    .keyword-link { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 43px; padding: 10px; border-radius: 7px; color: #36322f; transition: background-color .15s, color .15s; }
+    .keyword-link:hover { color: var(--red); background: #f1f1ed; }
+    .keyword-link[aria-current="location"] { color: var(--red); background: #fcebea; }
+    .nav-number { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .nav-label { font-size: 15px; font-weight: 550; line-height: 1.5; overflow-wrap: anywhere; }
+    .nav-count { min-width: 20px; color: var(--muted); text-align: right; font-size: 13px; font-weight: 550; font-variant-numeric: tabular-nums; }
+    .keyword-link[aria-current="location"] .nav-number,
+    .keyword-link[aria-current="location"] .nav-count { color: var(--red); }
+    .keyword-link[aria-disabled="true"] { color: var(--muted); cursor: default; }
+    .keyword-link[aria-disabled="true"] .nav-label { font-weight: 400; }
+    .nav-note { margin: 0; padding: 14px 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .keyword-settings { margin-top: 12px; padding: 14px 12px 9px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .settings-caption { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .keyword-options { display: grid; gap: 10px; }
+    .keyword-option { display: flex; align-items: start; gap: 7px; color: #403a36; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+    input[type="checkbox"] { width: 13px; height: 13px; margin: 2px 0 0; accent-color: var(--red); flex-shrink: 0; cursor: pointer; }
+    .settings-actions { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 7px; border-top: 1px solid var(--line); }
+    .settings-actions .done { color: var(--red); }
+    .keyword-empty { margin: 15px 10px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .news-column { min-width: 0; }
+    .ranking-panel, .history-panel, .summary-card { background: #fff; border: 1px solid var(--line); border-radius: var(--panel-radius); }
+    .ranking-heading { position: sticky; top: var(--header-height); z-index: 3; background: white; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 26px; border-bottom: 1px solid var(--line); }
+    .ranking-heading::before { content: ""; position: absolute; inset: 0 -26px; border-radius: var(--panel-radius) var(--panel-radius) 0 0; z-index: -1; background: white; }
+    .views { display: flex; gap: clamp(20px, 2vw, 32px); }
+    .view { position: relative; display: flex; align-items: center; gap: 7px; min-height: 65px; padding: 0; white-space: nowrap; color: #635f59; font-size: 16px; font-weight: 580; background: transparent; }
+    .view svg, .rise-preview svg { width: 18px; height: 18px; }
+    .view:hover, .view[aria-pressed="true"] { color: var(--red); }
+    .view[aria-pressed="true"] { font-weight: 700; }
+    .view[aria-pressed="true"]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; border-radius: 3px; background: currentColor; }
+    .merge-control { display: inline-flex; gap: 7px; align-items: center; white-space: nowrap; color: var(--muted); font-size: 12px; cursor: pointer; }
+    #merge-similar { appearance: none; width: 29px; height: 17px; border: 0; border-radius: 14px; margin: 0; background: #d2d0cc; transition: background .18s; }
+    #merge-similar::before { content: ""; display: block; width: 13px; height: 13px; margin: 2px; background: white; border-radius: 50%; transition: transform .18s; }
+    #merge-similar:checked { background: var(--red); }
+    #merge-similar:checked::before { transform: translateX(12px); }
+    .controls { padding: 16px 26px 14px; }
+    .search-field { display: flex; align-items: center; gap: 9px; min-height: 41px; padding: 0 12px; border: 1px solid #e9e9e4; border-radius: 8px; background: #f8f8f6; }
+    .search-field svg { width: 16px; height: 16px; flex-shrink: 0; color: #9c9c95; }
+    input[type="search"] { width: 100%; min-width: 0; height: 40px; padding: 0; border: 0; background: transparent; font-size: 14px; }
+    input[type="search"]::placeholder { color: #908d85; }
+    input[type="search"]:focus-visible { outline: none; }
+    .search-field:focus-within { border-color: #df20296b; background: #fff; }
+    .filter-row { display: flex; align-items: center; gap: 10px; margin-top: 11px; }
+    select { min-height: 34px; max-width: 100%; padding: 5px 12px 5px 9px; border: 1px solid var(--line); border-radius: 7px; background-color: #fff; font-size: 12px; }
+    .check { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; color: #655f59; font-size: 12px; white-space: nowrap; cursor: pointer; }
+    .check input { margin-top: 0; }
+    .results-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 26px; padding: 0 0 15px; border-bottom: 1px solid var(--line); }
+    .results-summary { margin: 0; color: #77756e; font-size: 12px; }
+    #reset-filters { padding: 0; color: var(--red); font-size: 11px; }
+    #trend-list { padding: 0 26px; }
+    .trend-group { padding-top: 20px; scroll-margin-top: 54px; }
+    .trend-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 2px; }
+    .group-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .group-mark { width: 3px; height: 15px; flex-shrink: 0; background: var(--red); }
+    .trend-heading h3 { margin: 0; font-size: 16px; font-weight: 650; line-height: 1.5; }
+    .match-count { color: #807c74; font-size: 12px; white-space: nowrap; }
+    .news-list { margin: 0; padding: 0; list-style: none; }
+    .news-item { display: grid; grid-template-columns: 29px minmax(0, 1fr); align-items: start; gap: 12px; padding: 20px 0 18px; border-bottom: 1px solid #efefeb; }
+    .news-rank { color: #999995; font-family: Arial, sans-serif; font-size: 23px; font-weight: 700; font-style: italic; line-height: 1.35; font-variant-numeric: tabular-nums; }
+    .news-rank.top-rank { color: var(--red); }
+    .news-body { min-width: 0; }
+    .news-title { font-size: 16px; font-weight: 550; line-height: 1.6; overflow-wrap: anywhere; }
+    .news-title:has(.rank-fire) { text-wrap: balance; }
+    .rank-fire { width: 1em; height: 1em; margin-left: 4px; vertical-align: -.12em; }
+    .news-title a { transition: color .15s; }
+    .news-title a:hover { color: var(--red); }
+    .new-badge { display: inline-block; margin-left: 7px; padding: 0 4px; border: 1px solid #f5cbcd; border-radius: 3px; color: var(--red); background: #fff3f3; font-family: Arial, sans-serif; font-size: 9px; font-weight: 700; line-height: 1.6; vertical-align: 2px; letter-spacing: .4px; }
+    .news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 0; margin-top: 8px; color: #837f78; font-size: 12px; line-height: 1.5; }
+    .news-meta span + span::before { content: "·"; margin: 0 8px; color: #c1c1ba; }
+    .news-meta .news-source { color: #615b55; }
+    .trend-group:last-child .news-item:last-child { border-bottom: 0; }
+    .scope-link { margin: 10px 0 0; padding: 4px 0; background: transparent; color: var(--red); font-size: 13px; }
+    .scope-link:hover { text-decoration: underline; }
+    .news-meta .run { white-space: nowrap; }
+    .news-row { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
+    .delta { display: inline-flex; gap: 3px; align-items: center; color: #cf222e; font: 650 15px/1.3 Arial, sans-serif; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .delta svg { width: 16px; height: 16px; flex: none; }
+    .news-row > .delta { flex: none; min-width: 52px; justify-content: center; padding: 4px 6px; border-radius: 6px; background: #fff1ee; }
+    .comparison { margin: 0 26px; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+    .related { margin-top: 9px; font-size: 12px; color: var(--muted); }
+    .related summary { display: flex; gap: 6px; align-items: center; width: fit-content; list-style: none; min-height: 23px; color: #975139; font-weight: 550; }
+    .related summary::-webkit-details-marker { display: none; }
+    .related summary::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.4px 1.4px 0; transform: translateY(-2px) rotate(45deg); margin-left: 3px; }
+    .related[open] summary::after { transform: translateY(1px) rotate(225deg); }
+    .related summary:hover { color: var(--red); }
+    .related svg { width: 15px; height: 15px; }
+    .related ul { padding: 4px 14px; list-style: none; margin-top: 9px; background: #f9f8f6; border-radius: 9px; }
+    .related li { display: flex; flex-direction: column; gap: 3px; padding: 10px 0; line-height: 1.6; }
+    .related li + li { border-top: 1px solid var(--line); }
+    .related li a, .related li span:last-child { color: #383530; font-size: 14px; overflow-wrap: anywhere; }
+    .related li a:hover { color: var(--red); }
+    .trend-group.flat { padding-top: 0; }
+    .trend-group.flat .news-item:nth-child(n+100) .news-rank { font-size: 16px; line-height: 1.8; }
+    .empty { padding: 58px 24px; color: #999992; text-align: center; font-size: 13px; line-height: 2; }
+    .history-panel { margin-top: 18px; overflow: hidden; }
+    .history-summary { display: flex; align-items: center; gap: 10px; padding: 20px 24px; list-style: none; }
+    .history-summary::-webkit-details-marker { display: none; }
+    .history-icon { width: 18px; height: 18px; flex-shrink: 0; color: var(--red); }
+    .history-summary h2 { margin: 0; font-size: 13px; font-weight: 600; }
+    .history-subtitle { margin-left: auto; color: #a4a49c; font-size: 10px; }
+    .history-toggle { display: flex; align-items: center; gap: 7px; margin-left: auto; color: #8b8b83; font-size: 10px; }
+    .history-toggle::before { content: "展开"; }
+    .history-toggle svg { width: 12px; height: 12px; transition: transform .2s; }
+    .history-panel[open] .history-toggle::before { content: "收起"; }
+    .history-panel[open] .history-toggle svg { transform: rotate(180deg); }
+    .history-body { padding: 20px 24px 19px; border-top: 1px solid var(--line); }
+    .history-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .history-head label { color: #999992; font-size: 11px; }
+    .history-select { width: min(220px, 60%); }
+    .chart-wrap { width: 100%; margin-top: 14px; }
+    #history-chart { display: block; width: 100%; height: 240px; overflow: visible; }
+    .chart-grid { stroke: #efefeb; stroke-width: 1; stroke-dasharray: 3 4; }
+    .chart-label { fill: #a0a098; font-size: 10px; }
+    .chart-area { fill: #df202908; }
+    .chart-line { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-point { fill: var(--red); stroke: #fff; stroke-width: 2; }
+    .chart-point.partial { fill: #fff; stroke: #bf7c1a; }
+    .history-note { margin: 8px 0 0; color: #999992; font-size: 10px; line-height: 1.8; }
+    .summary-card { padding: 23px 22px 19px; }
+    .summary-card h2 { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 7px; }
+    .summary-card h2 svg { width: 17px; height: 17px; color: #766d65; }
+    .stat { padding: 21px 0 19px; border-bottom: 1px solid var(--line); }
+    .stat-label { margin: 0 0 9px; color: #403a36; font-size: 14px; font-weight: 600; line-height: 1.4; }
+    .stat-number { margin: 0; font-family: Arial, sans-serif; font-size: 44px; font-weight: 650; letter-spacing: -1.5px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stat-number .unit { margin-left: 6px; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 400; letter-spacing: 0; }
+    .stat.new-stat .stat-number { color: var(--red); }
+    .stat-note { margin: 9px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .sync-block { padding-top: 21px; }
+    .sync-label { display: flex; align-items: center; gap: 5px; margin: 0 0 9px; color: #403a36; font-size: 14px; font-weight: 600; line-height: 1.4; }
+    .sync-label svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .sync-zone { color: var(--muted); font-size: 12px; font-weight: 400; }
+    .sync-value { display: block; font-family: Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: .5px; font-variant-numeric: tabular-nums; }
+    .sync-date { margin: 7px 0 0; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .summary-meta { display: grid; gap: 10px; margin: 20px 0 0; padding-top: 17px; border-top: 1px solid var(--line); }
+    .summary-meta div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+    .summary-meta dt { color: var(--muted); }
+    .summary-meta dd { margin: 0; color: #403a36; font-variant-numeric: tabular-nums; }
+    .status { position: relative; margin: 18px 0 0; padding-left: 12px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .status::before { content: ""; position: absolute; top: 7px; left: 0; width: 5px; height: 5px; border-radius: 50%; background: #7a8474; }
+    .status.warning { color: #895a20; }
+    .status.warning::before { background: #a77431; }
+    .rise-preview { margin-top: 20px; padding: 0 5px; }
+    .rise-preview button { display: flex; align-items: center; gap: 7px; width: 100%; padding: 5px 0 12px; border-bottom: 1px solid #deded8; background: transparent; font-size: 15px; font-weight: 650; }
+    .rise-preview button svg { color: var(--red); }
+    .rise-preview button:hover { color: var(--red); }
+    .rise-preview button span { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 450; }
+    .rise-preview ol { list-style: none; margin: 0; padding: 4px 0 0; }
+    .rise-preview li { display: flex; align-items: center; gap: 10px; padding-top: 12px; color: #58534c; font-size: 13px; }
+    .rise-preview a { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .rise-preview a:hover { color: var(--red); }
+    .rise-preview .delta { min-width: 33px; font-size: 13px; }
+    @media (min-width: 961px) and (max-height: 865px) {
+      .summary-card { padding-block: 17px 14px; }
+      .stat { padding-block: 14px; }
+      .stat-number { font-size: 38px; }
+      .stat-note { margin-top: 5px; }
+      .sync-block { padding-top: 14px; }
+      .summary-meta { margin-top: 13px; padding-top: 12px; }
+      .status { margin-top: 12px; }
+      .rise-preview { margin-top: 12px; }
+      .rise-preview li { padding-top: 9px; }
+    }
+    @media (min-width: 961px) and (max-height: 760px) {
+      .rise-preview ol { display: none; }
+    }
+    @media (min-width: 961px) and (max-height: 650px) {
+      .summary-sidebar { position: static; }
+    }
+    .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 46px; padding: 23px 0 28px; border-top: 1px solid #e5e5df; color: #aaa99f; font-size: 10px; letter-spacing: .5px; }
+    .footer-brand { color: #85857a; font-weight: 600; }
+    .site-footer a:hover { color: var(--red); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .skip-link { position: fixed; z-index: 20; top: -60px; left: 20px; padding: 12px 18px; border-radius: 4px; background: #fff; color: var(--red); font-size: 13px; }
+    .skip-link:focus { top: 12px; }
+    @media (min-width: 961px) and (max-width: 1200px) {
+      .views { gap: 18px; }
+      .view { gap: 5px; font-size: 15px; }
+      .view svg { width: 16px; height: 16px; }
+      .merge-control { font-size: 11px; }
+      .ranking-heading::before { inset-inline: -22px; }
+      .comparison { margin: 0 22px; }
+      .shell { padding: 0 30px; }
+      .dashboard-grid { grid-template-columns: 180px minmax(0, 1fr) 214px; gap: 20px; }
+      .summary-card { padding: 21px 18px 18px; }
+      .ranking-heading, .results-toolbar { margin-right: 22px; margin-left: 22px; }
+      .controls { padding-right: 22px; padding-left: 22px; }
+      #trend-list { padding: 0 22px; }
+      .keyword-link { grid-template-columns: 18px minmax(0, 1fr) auto; gap: 5px; padding-inline: 6px; }
+      .nav-count { min-width: 16px; }
+      .nav-label { font-size: 14px; }
+      .nav-note, .settings-caption { font-size: 12px; }
+      .keyword-settings { padding-inline: 10px; }
+      .filter-row { gap: 7px; }
+      select { padding-right: 16px; padding-left: 6px; font-size: 10px; }
+      .check { gap: 5px; font-size: 11px; }
+    }
+    @media all {
+      :root { --header-height: 74px; }
+      .shell { padding: 0 28px; }
+      .hero { min-height: 224px; padding: 32px 0; }
+      .hero-art { width: max(182px, 100% - 426px); height: auto; aspect-ratio: 1.6; max-height: 202px; }
+      .dashboard-grid { display: flex; flex-direction: column; gap: 21px; }
+      .keyword-sidebar, .summary-sidebar { position: static; width: 100%; }
+      .keyword-sidebar { display: block; max-height: none; order: 1; }
+      .keyword-scroll { overflow: visible; }
+      .keyword-scrollbar { display: none; }
+      .summary-sidebar { order: 0; }
+      .news-column { order: 2; width: 100%; }
+      .summary-card { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 0 20px; padding: 21px 23px 16px; }
+      .summary-card h2, .summary-meta, .rise-preview { display: none; }
+      .stat { padding: 0; border: 0; border-right: 1px solid var(--line); }
+      .stat-number { font-size: 35px; }
+      .stat-note { margin-top: 6px; }
+      .sync-block { padding-top: 0; }
+      .status { grid-column: 1 / -1; margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+      .status::before { top: 19px; }
+      .sidebar-heading { padding: 0 0 10px; }
+      .keyword-nav { display: flex; gap: 7px; padding: 12px 0 1px; overflow-x: auto; scrollbar-width: none; }
+      .keyword-nav::-webkit-scrollbar { display: none; }
+      .keyword-link { display: inline-flex; flex-shrink: 0; gap: 10px; min-height: 36px; padding: 8px 12px; background: #efefeb; }
+      .nav-number, .nav-note { display: none; }
+      .nav-label { font-size: 14px; }
+      .nav-count { min-width: 0; font-size: 12px; }
+      .keyword-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .keyword-settings { margin-bottom: 3px; }
+      .history-subtitle { margin-left: auto; }
+      .history-toggle { margin-left: 15px; }
+    }
+    .daily-report { padding: 24px 0; }
+    .daily-report .shell { max-width: 888px; }
+    .daily-report :is(.skip-link, .site-header, .hero, .keyword-sidebar, .controls, .results-toolbar,
+      .history-panel, .view[aria-pressed="false"], .merge-control, .site-footer) { display: none; }
+    .daily-report #overview-title { display: flex; grid-column: 1 / -1; padding-bottom: 18px; }
+    .daily-report .ranking-heading { position: relative; top: auto; }
+    .daily-report .view { cursor: default; }
+    @media (max-width: 560px) {
+      .daily-report { padding: 16px 0; }
+      .daily-report .view svg { display: block; }
+      :root { --header-height: 67px; --panel-radius: 16px; }
+      .shell { padding: 0 18px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 29px; height: 29px; }
+      .brand-name { font-size: 19px; }
+      .brand-caption, .brand-divider, #header-date { display: none; }
+      .header-meta { font-size: 10px; }
+      .hero { min-height: 151px; padding: 22px 0 20px; }
+      .eyebrow { margin-bottom: 14px; font-size: 8px; letter-spacing: 2.8px; }
+      h1 { gap: 10px; font-size: clamp(33px, 10.5vw, 42px); letter-spacing: -2px; }
+      .title-dot { width: 12px; height: 12px; border-width: 4px; }
+      .hero-description { margin-top: 13px; font-size: clamp(11px, 3.35vw, 15px); letter-spacing: 0; }
+      .hero-art { width: clamp(90px, 100% - 230px, 208px); max-height: 111px; }
+      .dashboard-grid { gap: 18px; }
+      .summary-card { grid-template-columns: 1fr 1fr 1.12fr; gap: 0 8px; padding: 18px 12px 13px; }
+      .stat-label, .sync-label { font-size: 12px; }
+      .stat-number { font-size: 32px; }
+      .stat-number .unit { margin-left: 4px; font-size: 11px; }
+      .stat-note { display: none; }
+      .sync-label { gap: 4px; }
+      .sync-label svg { display: none; }
+      .sync-zone { font-size: 10px; }
+      .sync-value { font-size: 19px; letter-spacing: 0; }
+      .sync-date { margin-top: 5px; font-size: 11px; }
+      .status { margin-top: 13px; }
+      .section-kicker { font-size: 15px; }
+      .keyword-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ranking-heading { margin: 0 16px; gap: 6px; }
+      .ranking-heading::before { inset-inline: -16px; }
+      .views { gap: 17px; }
+      .view { min-height: 54px; font-size: 14px; }
+      .view svg { display: none; }
+      .merge-control { font-size: 11px; gap: 5px; }
+      #merge-similar { width: 26px; height: 16px; }
+      #merge-similar::before { width: 12px; height: 12px; }
+      #merge-similar:checked::before { transform: translateX(10px); }
+      .comparison { margin: 0 18px; font-size: 11px; }
+      .news-row { gap: 6px; }
+      .news-meta .run { flex-basis: 100%; }
+      .news-meta span.run::before { display: none; }
+      .news-row > .delta { min-width: 41px; padding: 4px; font-size: 13px; }
+      .news-row > .delta svg { width: 13px; height: 13px; }
+      .controls { padding: 16px 18px 13px; }
+      .filter-row { flex-wrap: wrap; gap: 8px; }
+      select { min-width: 0; padding-inline: 5px; font-size: 11px; }
+      .filter-row > label:not(.check) { min-width: 0; }
+      .check { gap: 5px; font-size: 11px; }
+      .results-toolbar { margin: 0 18px; padding-bottom: 13px; }
+      .results-summary, #reset-filters { font-size: 11px; }
+      #trend-list { padding: 0 18px; }
+      .trend-group { padding-top: 22px; scroll-margin-top: 42px; }
+      .trend-heading h3 { font-size: 15px; }
+      .match-count { font-size: 11px; }
+      .news-item { grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 18px 0 16px; }
+      .news-rank { font-size: 21px; }
+      .trend-group.flat .news-item:nth-child(n+100) .news-rank { font-size: 13px; }
+      .news-title { font-size: 15px; }
+      .news-meta { font-size: 11px; }
+      .news-meta span + span::before { margin: 0 6px; }
+      .history-summary { gap: 8px; padding: 19px 18px; }
+      .history-summary h2 { font-size: 12px; }
+      .history-subtitle { display: none; }
+      .history-toggle { margin-left: auto; }
+      .history-body { padding: 18px 15px; }
+      .site-footer { margin-top: 29px; padding: 21px 0; font-size: 9px; }
+      .footer-caption { display: none; }
+    }
+    @media (max-width: 360px) {
+      .shell { padding: 0 13px; }
+      .ranking-heading { margin: 0 13px; }
+      .ranking-heading::before { inset-inline: -13px; }
+      .views { gap: 12px; }
+      .view { font-size: 13px; }
+      .controls { padding-inline: 13px; }
+      .filter-row { gap: 5px; }
+      #source-filter { max-width: 88px; }
+      .sync-zone { display: none; }
+      .sync-label { font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="daily-report">
+  <a class="skip-link" href="#results-title">跳至新闻榜单</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="TrendRadar 返回顶部">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="currentColor"/>
+          <g stroke="white" stroke-width="2.5" transform="rotate(-28 20 20)">
+            <ellipse cx="20" cy="10" rx="13.8" ry="4.8"/>
+            <path d="M2.5 16c4 11 31 11 35 0M3.5 24c6 10 27 10 33 0M10 33c5 3.8 15 3.8 20 0"/>
+          </g>
+        </svg>
+        <span class="brand-name">Trend<em>Radar</em></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-caption">热点新闻聚合</span>
+      </a>
+      <div class="header-meta"><span id="header-date"></span><span class="live-label">每小时更新</span></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR DAILY NEWS RADAR</p>
+      <h1 id="page-title">热门新闻榜<span class="title-dot" aria-hidden="true"></span></h1>
+      <p class="hero-description">浏览多平台热点，追踪你关心的新闻和排名变化。</p>
+      <svg class="hero-art" fill="none" aria-hidden="true">
+        <!-- 山形横向适配，右侧印章保留原比例。 -->
+        <svg viewBox="0 0 820 224" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="landscape-scarlet" x1="390" y1="32" x2="806" y2="161" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f44c36"/><stop offset=".55" stop-color="#de2931"/><stop offset="1" stop-color="#b4172c"/>
+            </linearGradient>
+            <linearGradient id="landscape-haze">
+              <stop stop-color="#f8f8f6"/><stop offset=".43" stop-color="#f4dfcb"/><stop offset="1" stop-color="#f8e9d8"/>
+            </linearGradient>
+            <linearGradient id="landscape-rock" x1="70" y1="154" x2="798" y2="209" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#edbc9e"/><stop offset=".56" stop-color="#ce7059"/><stop offset="1" stop-color="#a74440"/>
+            </linearGradient>
+            <linearGradient id="landscape-ink" x1="220" y1="122" x2="246" y2="260" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a94b43"/><stop offset=".6" stop-color="#733541"/><stop offset="1" stop-color="#492e3b"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#landscape-scarlet)" d="M554 0H820V182H244C346 164 363 97 469 70C535 53 584 38 554 0Z"/>
+          <path fill="#ff9c68" opacity=".23" d="M554 0H602C629 47 487 67 481 96C476 122 575 132 591 182H244C346 164 363 97 469 70C535 53 584 38 554 0Z"/>
+          <path fill="url(#landscape-haze)" d="M0 204C87 197 102 130 177 133C225 135 250 159 303 142S375 99 420 100C481 101 510 146 555 142C605 138 633 101 683 109C724 116 740 135 775 122C792 115 804 108 820 110V224H0Z"/>
+          <path fill="#eac0a1" d="M0 224C95 203 108 156 181 154C232 153 270 179 320 152S374 125 402 130C481 145 496 107 549 124C598 140 623 163 689 146C741 133 788 111 820 129V224Z"/>
+          <path fill="url(#landscape-rock)" d="M75 224C157 185 203 157 259 165C349 178 358 135 416 139C459 142 473 163 518 159C569 155 606 129 648 140C691 151 702 176 751 155C788 139 803 132 820 138V224Z"/>
+          <path fill="url(#landscape-ink)" d="M140 224C254 213 333 160 420 171C489 180 524 200 584 186C637 174 684 146 730 159C768 170 791 187 820 175V224Z"/>
+          <path stroke="#efc697" stroke-opacity=".8" d="M204 224C292 206 354 172 420 181C489 190 524 210 584 196C637 184 684 156 730 169C768 180 791 197 820 185"/>
+        </svg>
+        <svg viewBox="0 0 820 224" preserveAspectRatio="xMaxYMin slice">
+          <g transform="translate(764 80)">
+            <rect width="27" height="48" rx="4" fill="#af2030"/>
+            <rect x="2" y="2" width="23" height="44" rx="2.5" stroke="#ffe1b3" stroke-width=".9"/>
+            <text x="13.5" y="19" fill="#fff1d3" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, SimSun, serif" font-size="13">观<tspan x="13.5" dy="16">澜</tspan></text>
+          </g>
+        </svg>
+      </svg>
+    </section>
+
+    <div class="dashboard-grid">
+      <aside class="keyword-sidebar" aria-labelledby="keywords-title">
+        <div class="sidebar-heading">
+          <h2 id="keywords-title" class="section-kicker">我的关键词</h2>
+          <button id="customize-keywords" class="text-button" type="button" aria-expanded="false" aria-controls="keyword-settings">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 4h12M2 12h12"/><circle cx="6" cy="4" r="2" fill="var(--paper)"/><circle cx="10" cy="12" r="2" fill="var(--paper)"/></svg>自选
+          </button>
+        </div>
+        <div id="keyword-scroll" class="keyword-scroll">
+          <div id="keyword-settings" class="keyword-settings" hidden>
+            <p class="settings-caption">勾选后同步更新热点和概览<br>选择会自动保存在当前浏览器</p>
+            <div id="keyword-options" class="keyword-options" role="group" aria-label="自选关键词"></div>
+            <div class="settings-actions"><button id="select-all-keywords" class="text-button" type="button">全选</button><button id="finish-keywords" class="text-button done" type="button">完成</button></div>
+          </div>
+          <nav id="keyword-nav" class="keyword-nav" aria-label="关键词新闻快捷定位"></nav>
+          <p id="keyword-empty" class="keyword-empty" hidden>点击「自选」，勾选你关注的关键词。</p>
+          <p class="nav-note">点击关键词，直达我的关注。<br>灰色关键词暂无匹配新闻。</p>
+        </div>
+        <input type="range" class="keyword-scrollbar" value="0" aria-label="滚动我的关键词" aria-controls="keyword-scroll" hidden>
+      </aside>
+
+      <div class="news-column">
+        <section class="ranking-panel" aria-labelledby="results-title">
+          <h2 id="results-title" class="sr-only">新闻榜单</h2>
+          <div class="ranking-heading">
+            <div class="views" role="group" aria-label="切换榜单">
+              <button type="button" class="view" data-view="following" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.8 6.4.9-4.6 4.6 1.1 6.4L12 17.6l-5.7 3.1 1.1-6.4-4.6-4.6 6.4-.9Z"/></svg>我的关注
+              </button>
+              <button type="button" class="view" data-view="all" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M3 12h18"/></svg>全部热点
+              </button>
+              <button type="button" class="view" data-view="rising" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="m3 18 6-7 4 4 8-10m-7 0h7v7"/></svg>飙升榜
+              </button>
+            </div>
+            <label class="merge-control">合并相似<input type="checkbox" id="merge-similar" role="switch" checked></label>
+          </div>
+          <div class="controls">
+            <label class="search-field">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.6"/><path d="m13 13 4 4"/></svg>
+              <span class="sr-only">搜索标题、关键词或来源</span>
+              <input id="search" type="search" placeholder="搜索新闻、关键词或来源…" autocomplete="off">
+            </label>
+            <button type="button" id="search-all" class="scope-link" hidden></button>
+            <div class="filter-row">
+              <label><span class="sr-only">按来源筛选</span><select id="source-filter"><option value="">全部来源</option></select></label>
+              <label><span class="sr-only">排序方式</span><select id="sort-order"><option value="count">按匹配数</option><option value="rank">按最佳排名</option></select></label>
+              <label class="check"><input id="new-only" type="checkbox">仅看新增</label>
+            </div>
+          </div>
+          <div class="results-toolbar"><p id="results-summary" class="results-summary" aria-live="polite"></p><button id="reset-filters" class="text-button" type="button" hidden>清除筛选 ×</button></div>
+          <p id="comparison" class="comparison" hidden></p>
+          <div id="trend-list"></div>
+          <div id="empty-state" class="empty" hidden></div>
+        </section>
+
+        <details id="history-panel" class="history-panel">
+          <summary class="history-summary">
+            <svg class="history-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 3v14h14M5 12l4-4 3 2 5-6"/></svg>
+            <h2 id="history-title">近 7 天关键词趋势</h2>
+            <span class="history-subtitle">看见热点的起伏</span>
+            <span class="history-toggle"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></span>
+          </summary>
+          <div class="history-body">
+            <div class="history-head"><label for="history-keyword">每日匹配新闻 · 条</label><select id="history-keyword" class="history-select" aria-label="选择趋势关键词组"></select></div>
+            <div class="chart-wrap"><svg id="history-chart" viewBox="0 0 600 240" role="img" aria-label="关键词每日匹配数量折线趋势图"></svg></div>
+            <p id="history-note" class="history-note" aria-live="polite"></p>
+          </div>
+        </details>
+      </div>
+
+      <aside class="summary-sidebar" aria-labelledby="overview-title">
+        <section class="summary-card">
+          <h2 id="overview-title" class="section-kicker">今日概览<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4M7 11h2M11 11h2M7 14h2"/></svg></h2>
+          <div class="stat"><p class="stat-label">今日新闻总量</p><p class="stat-number"><span id="total-titles">--</span><span class="unit">条</span></p><p class="stat-note" id="total-note"></p></div>
+          <div class="stat new-stat"><p class="stat-label">本次新增新闻</p><p class="stat-number"><span id="new-titles">--</span><span class="unit">条</span></p><p class="stat-note" id="new-note"></p></div>
+          <div class="sync-block"><p class="sync-label"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M8 4.5V8l2.4 1.6"/></svg>最近同步<span class="sync-zone">· 北京时间</span></p><time id="generated-at" class="sync-value">--:--:--</time><p id="sync-date" class="sync-date">--</p></div>
+          <dl class="summary-meta"><div><dt>命中关键词</dt><dd id="matched-keywords">--</dd></div><div><dt>匹配新闻</dt><dd id="matched-titles">--</dd></div></dl>
+          <p id="data-status" class="status" aria-live="polite"></p>
+        </section>
+        <section class="rise-preview" id="rise-preview">
+          <button type="button" id="open-rising">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 18 6-7 4 4 8-10m-7 0h7v7"/></svg>
+            飙升速览<span>查看全部 →</span>
+          </button>
+          <ol id="top-rising"></ol>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="site-footer"><span><span class="footer-brand">TrendRadar</span> <span class="footer-caption">/ v2.3.0</span></span><span>数据由项目自动生成</span><a href="#top">回到顶部 ↑</a></footer>
+  </main>
+
+  <template id="rank-fire"><svg class="rank-fire" viewBox="0 0 1024 1024" role="img" aria-label="最高排名第 1" xmlns="http://www.w3.org/2000/svg"><path fill="#F4420A" d="M410.882359 26.903266c-15.700967 50.217495-58.451969 140.455389-174.715923 260.132596-200.57132 206.715177-227.152033 539.72074 81.02211 703.471586 25.300743 13.439686 46.42025 5.162546 62.291879-11.4344 52.478775-54.782722 75.262244-135.164846 68.435737-241.061042-1.919955-29.183319 11.093074-36.777809 36.86314-16.810274 73.086295 56.57468 120.786515 143.740646 120.786515 237.43446 0 31.871256 12.757036 48.724196 42.495008 42.964331 196.518081-38.100444 436.000493-319.864536 177.915849-732.441577-15.444973-20.99151-38.271107-20.99151-37.887116 7.850484 0.426657 35.412507-3.626582 70.739683-12.117051 105.128213-5.845197 23.892776-28.330006 23.55145-33.620549 0-32.169916-143.313989-121.597163-265.12448-268.324405-365.644801-39.593743-27.092701-53.972074-18.772895-63.145194 10.453089z"/></svg></template>
+  <template id="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5"/></svg></template>
+  <template id="layers"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 2 7 3.5L9 9 2 5.5ZM2 9l7 3.5L16 9M2 12.5 9 16l7-3.5"/></svg></template>
+  <script type="application/json" id="trends-data">{"generated_at": "2027-01-02T04:50:16.069255+08:00", "compared_at": "2027-01-01T20:39:00+08:00", "total_titles_processed": 255, "total_new_titles": 129, "failed_sources": [], "keyword_groups": ["特朗普", "美债", "美股", "openai gpt", "anthropic claude", "伊朗", "DeepSeek 梁文锋", "谷歌 google gemini", "智驾", "黄金", "美元"], "trends": [{"keyword_group": "特朗普", "match_count": 7, "titles": [{"title": "海湖庄园跨年现场特朗普打趣记者，梅拉尼娅掌控全场", "url": "https://news.ifeng.com/c/8zKz0y9ngxB", "source": "凤凰网", "ranks": [1], "current_rank": 1, "previous_rank": null, "is_new": true, "appearance_count": 1, "time_info": "04时50分"}, {"title": "赫格塞思带7娃赴特朗普跨年宴，网友：美版“葫芦娃他爹”", "url": "https://news.ifeng.com/c/8zKstYH6Nue", "source": "凤凰网", "ranks": [2], "current_rank": 2, "previous_rank": null, "is_new": true, "appearance_count": 1, "time_info": "04时50分"}, {"title": "特朗普：美国正在撤侨", "url": "https://news.ifeng.com/c/8zKLFQgQP4r", "source": "凤凰网", "ranks": [3], "current_rank": 3, "previous_rank": 1, "is_new": false, "appearance_count": 1, "time_info": "04时50分"}, {"title": "【早报】国常会重磅部署，要深入实施就业优先战略；特朗普：尚未决定是否打击伊朗", "url": "https://www.cls.cn/detail/2579095", "source": "财联社热门", "ranks": [5], "current_rank": 5, "previous_rank": 4, "is_new": false, "appearance_count": 1, "time_info": "04时50分"}, {"title": "特朗普称不排除向古巴派遣地面部队", "url": "https://www.baidu.com/s?wd=%E7%89%B9%E6%9C%97%E6%99%AE%E7%A7%B0%E4%B8%8D%E6%8E%92%E9%99%A4%E5%90%91%E5%8F%A4%E5%B7%B4%E6%B4%BE%E9%81%A3%E5%9C%B0%E9%9D%A2%E9%83%A8%E9%98%9F", "source": "百度热搜", "ranks": [7], "current_rank": 7, "previous_rank": null, "is_new": true, "appearance_count": 1, "time_info": "04时50分"}, {"title": "美国弗吉尼亚州因网络攻击宣布进入紧急状态 特朗普称尚未决定是否再袭伊朗 | 环球市场", "url": "https://www.cls.cn/detail/2579094", "source": "财联社热门", "ranks": [11], "current_rank": 11, "previous_rank": 7, "is_new": false, "appearance_count": 1, "time_info": "04时50分"}, {"title": "特朗普禁止中国汽车进入美国市场", "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28389891\u0026amp;topic_name=%E7%89%B9%E6%9C%97%E6%99%AE%E7%A6%81%E6%AD%A2%E4%B8%AD%E5%9B%BD%E6%B1%BD%E8%BD%A6%E8%BF%9B%E5%85%A5%E7%BE%8E%E5%9B%BD%E5%B8%82%E5%9C%BA", "source": "贴吧", "ranks": [15], "current_rank": 15, "previous_rank": 12, "is_new": false, "appearance_count": 1, "time_info": "04时50分"}]}, {"keyword_group": "美债", "match_count": 2, "titles": [{"title": "美股四连跌收官2026、标普全年仍涨6%，油价与美铜暴涨，通胀预期重挫美债，美元全年涨超9%", "url": "https://wallstreetcn.com/articles/3789302", "source": "华尔街见闻", "ranks": [1], "current_rank": 1, "previous_rank": 1, "is_new": false, "appearance_count": 1, "time_info": "04时50分"}, {"title": "美债年末大抛售，10年期收益率逼近5.2%，创1999年来最高年终水平", "url": "https://wallstreetcn.com/articles/3789356", "source": "华尔街见闻", "ranks": [10], "current_rank": 10, "previous_rank": null, "is_new": true, "appearance_count": 1, "time_info": "04时50分"}]}, {"keyword_group": "美股", "match_count": 2, "titles": [{"title": "美股收盘：三大股指全年涨幅创四年来最小 AI交易疑虑与货币紧缩压制风险偏好", "url": "https://www.cls.cn/detail/2579083", "source": "财联社热门", "ranks": [6], "current_rank": 6, "previous_rank": 5, "is_new": false, "appearance_count": 1, "time_info": "04时50分"}, {"title": "通胀担忧扼杀“圣诞行情”！美股年末四连跌，险创1996年以来最差收官日", "url": "https://wallstreetcn.com/articles/3789343", "source": "华尔街见闻", "ranks": [8], "current_rank": 8, "previous_rank": 7, "is_new": false, "appearance_count": 1, "time_info": "04时50分"}]}, {"keyword_group": "openai gpt", "match_count": 1, "titles": [{"title": "怎么看待 OpenAI 宣称证伪了宇宙监督猜想？", "url": "https://www.zhihu.com/question/2122245020744996650", "source": "知乎", "ranks": [16], "current_rank": 16, "previous_rank": 16, "is_new": false, "appearance_count": 1, "time_info": "04时50分"}]}, {"keyword_group": "anthropic claude", "match_count": 1, "titles": [{"title": "偷扫电脑、外传数据，Anthropic跨年夜道歉", "url": "https://news.ifeng.com/c/8zKrAAJuzJj", "source": "凤凰网", "ranks": [7], "current_rank": 7, "previous_rank": null, "is_new": true, "appearance_count": 1, "time_info": "04时50分"}]}, {"keyword_group": "伊朗", "match_count": 1, "titles": [{"title": "凤凰记者夜访伊朗阿巴斯港，战争阴影下的人民向中国送上祝福", "url": "https://original.ifeng.com/c/8zL6BQgGjrg", "source": "凤凰网", "ranks": [5], "current_rank": 5, "previous_rank": null, "is_new": true, "appearance_count": 1, "time_info": "04时50分"}]}]}</script>
+  <script type="application/json" id="history-data">{}</script>
+  <script>
+const trends = JSON.parse(document.getElementById("trends-data").textContent);
+const history = JSON.parse(document.getElementById("history-data").textContent);
+const dailyReport = document.body.classList.contains("daily-report");
+const newsGroups = trends.trends || [];
+const historySeries = (history.series || []).slice().sort((a, b) => {
+  const sum = (series) => series.points.reduce((total, point) => total + point.match_count, 0);
+  return sum(b) - sum(a) || a.keyword_group.localeCompare(b.keyword_group, "zh-CN");
+});
+const configuredKeywords = trends.keyword_groups.slice();
+const groupsByKeyword = new Map(newsGroups.map((group) => [group.keyword_group, group]));
+const groupIds = new Map(historySeries.map(({ keyword_group, id }) => [keyword_group, id]));
+const idOf = keyword => groupIds.get(keyword) || keyword;
+for (const group of newsGroups) {
+  for (const article of group.titles) article.keyword = group.keyword_group;
+}
+const allNews = newsGroups.flatMap(group => group.titles).concat(trends.other_titles || []);
+const gain = article => article.current_rank && article.previous_rank ? article.previous_rank - article.current_rank : 0;
+const rising = allNews.filter(article => gain(article) > 0)
+  .sort((a, b) => gain(b) - gain(a) || a.current_rank - b.current_rank);
+const views = [...document.querySelectorAll(".view")];
+const mergeSimilar = document.getElementById("merge-similar");
+const searchAll = document.getElementById("search-all");
+const comparison = document.getElementById("comparison");
+const firstSort = { following: "按匹配数", all: "按平台数", rising: "按上升名次" };
+const stamp = iso => iso.slice(5, 16).replace("-", "/").replace("T", " ");
+let view;
+configuredKeywords.sort((a, b) => (groupsByKeyword.get(b)?.match_count || 0) - (groupsByKeyword.get(a)?.match_count || 0) || a.localeCompare(b, "zh-CN"));
+const keywordIds = new Map(configuredKeywords.map((keyword, index) => [keyword, `keyword-${index}`]));
+const searchInput = document.getElementById("search");
+const sourceFilter = document.getElementById("source-filter");
+const sortOrder = document.getElementById("sort-order");
+const newOnly = document.getElementById("new-only");
+const resetButton = document.getElementById("reset-filters");
+const trendList = document.getElementById("trend-list");
+const siteHeader = document.querySelector(".site-header");
+const rankingPanel = document.querySelector(".ranking-panel");
+const rankingHeading = document.querySelector(".ranking-heading");
+const historyPanel = document.getElementById("history-panel");
+const emptyState = document.getElementById("empty-state");
+const keywordNav = document.getElementById("keyword-nav");
+const keywordOptions = document.getElementById("keyword-options");
+const keywordScroll = document.getElementById("keyword-scroll");
+const keywordScrollbar = document.querySelector(".keyword-scrollbar");
+const customizeButton = document.getElementById("customize-keywords");
+const historySelect = document.getElementById("history-keyword");
+const svgNamespace = "http://www.w3.org/2000/svg";
+const preferenceKey = "trendradar.navigation-keywords";
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+function readKeywords() {
+  const all = new Set(configuredKeywords);
+  if (dailyReport) return all;
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem(preferenceKey));
+  } catch { return all; }
+  if (!saved || saved.all) return all;
+
+  // 老版本将“全选”存为当时的完整词表，不能直接与改名后的新词表求交集。
+  if (Array.isArray(saved)) {
+    const original = history.legacy_keywords;
+    if (original?.length && original.every(key => saved.includes(key))) return all;
+    return new Set(configuredKeywords.filter(key => saved.includes(idOf(key)) || saved.includes(key)));
+  }
+  if (!Array.isArray(saved.ids)) return all;
+  return new Set(configuredKeywords.filter(key => saved.ids.includes(idOf(key))));
+}
+
+let selectedKeywords = readKeywords();
+let selectedGroups = [];
+let pendingNavigation = null;
+
+function addText(parent, tag, className, value) {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = value;
+  parent.appendChild(element);
+  return element;
+}
+
+function safeLink(value) {
+  try {
+    const url = new URL(value);
+    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+  } catch { return ""; }
+}
+
+function rankOf(title) {
+  const ranks = (title.ranks || []).map(Number).filter(Number.isFinite);
+  return ranks.length ? Math.min(...ranks) : Infinity;
+}
+
+function setActiveKeyword(keyword) {
+  for (const link of keywordNav.children) {
+    if (link.dataset.keyword === keyword) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+function updateActiveKeyword() {
+  const sections = [...trendList.children];
+  const activationLine = siteHeader.offsetHeight + rankingHeading.offsetHeight + 24;
+  if (pendingNavigation) {
+    const target = document.getElementById(keywordIds.get(pendingNavigation));
+    if (target && target.getBoundingClientRect().top > activationLine) {
+      setActiveKeyword(pendingNavigation);
+      return;
+    }
+    pendingNavigation = null;
+  }
+  let active = sections[0];
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top <= activationLine) active = section;
+  }
+  if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3) active = sections.at(-1);
+  setActiveKeyword(active?.dataset.keyword);
+}
+
+function resetFilters() {
+  searchInput.value = "";
+  sourceFilter.value = "";
+  newOnly.checked = false;
+  sortOrder.value = "count";
+  renderResults();
+}
+
+const keywordResize = new ResizeObserver(() => {
+  const max = keywordScroll.scrollHeight - keywordScroll.clientHeight;
+  keywordScrollbar.hidden = max <= 0;
+  keywordScrollbar.max = max;
+  keywordScrollbar.value = keywordScroll.scrollTop;
+});
+keywordResize.observe(keywordScroll);
+for (const child of keywordScroll.children) keywordResize.observe(child);
+keywordScroll.addEventListener("scroll", () => { keywordScrollbar.value = keywordScroll.scrollTop; });
+keywordScrollbar.addEventListener("input", () => { keywordScroll.scrollTop = keywordScrollbar.valueAsNumber; });
+
+function renderNavigation() {
+  keywordNav.replaceChildren();
+  let number = 0;
+  for (const keyword of configuredKeywords) {
+    if (!selectedKeywords.has(keyword)) continue;
+    const count = groupsByKeyword.get(keyword)?.titles.length || 0;
+    const link = document.createElement("a");
+    link.className = "keyword-link";
+    link.href = `#${keywordIds.get(keyword)}`;
+    link.dataset.keyword = keyword;
+    addText(link, "span", "nav-number", String(++number).padStart(2, "0"));
+    addText(link, "span", "nav-label", keyword);
+    addText(link, "span", "nav-count", String(count));
+    if (!count) {
+      link.setAttribute("aria-disabled", "true");
+      link.title = "今日暂无匹配新闻";
+    }
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (!count) return;
+      if (view !== "following") switchView("following");
+      let target = document.getElementById(keywordIds.get(keyword));
+      if (!target) {
+        resetFilters();
+        target = document.getElementById(keywordIds.get(keyword));
+      }
+      window.history.replaceState(null, "", `#${keywordIds.get(keyword)}`);
+      pendingNavigation = keyword;
+      setActiveKeyword(keyword);
+      target.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
+    });
+    keywordNav.appendChild(link);
+  }
+  document.getElementById("keyword-empty").hidden = number > 0;
+}
+
+function switchView(next, changeHash = true) {
+  view = next;
+  pendingNavigation = null;
+  for (const button of views) button.setAttribute("aria-pressed", String(button.dataset.view === view));
+  if (changeHash) window.history.replaceState(null, "", "#" + view);
+  const isRising = view === "rising";
+  newOnly.closest("label").hidden = isRising;
+  if (isRising) newOnly.checked = false;
+  sortOrder.options[0].textContent = firstSort[view];
+  sortOrder.options[1].textContent = isRising ? "按当前排名" : "按最佳排名";
+  sortOrder.value = "count";
+  searchInput.placeholder = view === "all" ? "搜索全部热点、关键词或来源…" :
+    isRising ? "搜索排名上升的新闻或来源…" : "搜索关注的新闻、关键词或来源…";
+  comparison.hidden = !isRising || !trends.compared_at;
+  if (!comparison.hidden) {
+    comparison.textContent = "同平台排名对比　" + stamp(trends.compared_at) + " → " + stamp(trends.generated_at);
+  }
+  renderSelection();
+}
+
+function renderSelection() {
+  selectedGroups = newsGroups.filter(group => selectedKeywords.has(group.keyword_group));
+  const titles = selectedGroups.flatMap(group => group.titles);
+  const options = view === "following" ? titles : view === "all" ? allNews : rising;
+  const previousSource = sourceFilter.value;
+  const sources = [...new Set(options.map(t => t.source))].sort((a, b) => a.localeCompare(b, "zh-CN"));
+  sourceFilter.replaceChildren(sourceFilter.options[0], ...sources.map(source => new Option(source, source)));
+  if (sources.includes(previousSource)) sourceFilter.value = previousSource;
+
+  const all = view !== "following" || (selectedKeywords.size === configuredKeywords.length && selectedKeywords.size > 0);
+  const total = all ? trends.total_titles_processed : titles.length;
+  const added = all ? trends.total_new_titles : titles.filter(t => t.is_new).length;
+  document.getElementById("total-titles").textContent = total.toLocaleString("zh-CN");
+  document.getElementById("new-titles").textContent = added.toLocaleString("zh-CN");
+  document.getElementById("total-note").textContent = all ? "各平台当日累计新闻" : "已选关键词的当日新闻";
+  document.getElementById("new-note").textContent = all ? "相较上次同步 · 全部来源" : "已选关键词的本次新增";
+  document.getElementById("matched-keywords").textContent = selectedGroups.length + " / " + selectedKeywords.size;
+  document.getElementById("matched-titles").textContent = titles.length + " 条";
+  renderNavigation();
+  renderResults();
+}
+
+function saveKeywords() {
+  const saved = selectedKeywords.size === configuredKeywords.length
+    ? { all: true } : { ids: [...selectedKeywords].map(idOf) };
+  try { localStorage.setItem(preferenceKey, JSON.stringify(saved)); } catch { /* 无存储权限时保持当前选择。 */ }
+  if (view !== "following") switchView("following");
+  else renderSelection();
+}
+
+for (const keyword of configuredKeywords) {
+  const label = document.createElement("label");
+  label.className = "keyword-option";
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.value = keyword;
+  input.checked = selectedKeywords.has(keyword);
+  input.addEventListener("change", () => {
+    if (input.checked) selectedKeywords.add(keyword);
+    else selectedKeywords.delete(keyword);
+    saveKeywords();
+  });
+  label.appendChild(input);
+  addText(label, "span", "", keyword);
+  keywordOptions.appendChild(label);
+}
+
+function toggleKeywordSettings(open) {
+  customizeButton.setAttribute("aria-expanded", String(open));
+  document.getElementById("keyword-settings").hidden = !open;
+  keywordScroll.scrollTop = 0;
+}
+customizeButton.addEventListener("click", () => toggleKeywordSettings(customizeButton.getAttribute("aria-expanded") !== "true"));
+document.getElementById("finish-keywords").addEventListener("click", () => { toggleKeywordSettings(false); customizeButton.focus(); });
+document.getElementById("select-all-keywords").addEventListener("click", () => {
+  selectedKeywords = new Set(configuredKeywords);
+  keywordOptions.querySelectorAll("input").forEach((input) => { input.checked = true; });
+  saveKeywords();
+});
+
+function addHeadline(parent, article) {
+  const href = safeLink(article.url);
+  const node = addText(parent, href ? "a" : "span", "", article.title);
+  if (rankOf(article) === 1) node.append(document.getElementById("rank-fire").content.cloneNode(true));
+  if (href) {
+    node.href = href;
+    node.target = "_blank";
+    node.rel = "noopener noreferrer";
+  }
+  return node;
+}
+
+function addDelta(parent, article) {
+  const delta = addText(parent, "span", "delta", gain(article));
+  delta.prepend(document.getElementById("arrow").content.cloneNode(true));
+  delta.setAttribute("aria-label", "上升 " + gain(article) + " 名");
+}
+
+function renderRisingPreview() {
+  document.getElementById("rise-preview").hidden = !rising.length;
+  const list = document.getElementById("top-rising");
+  for (const article of rising.slice(0, 3)) {
+    const item = addText(list, "li", "", "");
+    addDelta(item, article);
+    addHeadline(item, article).title = article.title;
+  }
+  document.getElementById("open-rising").addEventListener("click", () => {
+    searchInput.value = sourceFilter.value = "";
+    switchView("rising");
+    rankingPanel.scrollIntoView({block: "start"});
+  });
+}
+
+function rankLabel(article) {
+  if (view === "rising") return "第 " + article.previous_rank + " → 第 " + article.current_rank + " 名";
+  const best = rankOf(article);
+  return Number.isFinite(best) ? "最高排名 " + best : "";
+}
+
+function renderRelated(parent, articles) {
+  const details = addText(parent, "details", "related", "");
+  const summary = addText(details, "summary", "", articles.length + " 家平台报道");
+  summary.prepend(document.getElementById("layers").content.cloneNode(true));
+  const list = addText(details, "ul", "", "");
+  for (const article of articles) {
+    const entry = addText(list, "li", "", "");
+    addText(entry, "span", "", [article.source, rankLabel(article), article.time_info].filter(Boolean).join(" · "));
+    addHeadline(entry, article);
+  }
+}
+
+function renderItem(list, articles, index) {
+  const lead = articles[0];
+  const item = addText(list, "li", "news-item", "");
+  const number = addText(item, "span", "news-rank" + (index < 3 ? " top-rank" : ""), index + 1);
+  number.setAttribute("aria-hidden", "true");
+  const body = addText(item, "div", "news-body", "");
+  const row = addText(body, "div", "news-row", "");
+  const headline = addText(row, "div", "news-title", "");
+  addHeadline(headline, lead);
+  if (articles.some(t => t.is_new)) {
+    const badge = addText(headline, "span", "new-badge", "NEW");
+    badge.setAttribute("aria-label", "本次新增新闻");
+    badge.title = "本次同步有新增报道";
+  }
+  if (view === "rising") addDelta(row, lead);
+  const meta = addText(body, "div", "news-meta", "");
+  addText(meta, "span", "news-source", lead.source);
+  const rank = rankLabel(lead);
+  if (rank) addText(meta, "span", "", rank);
+  if (view === "rising" && lead.run) {
+    addText(meta, "span", "run", "自 " + stamp(lead.run.since) + " 连续上榜 " + lead.run.samples + " 次");
+  } else {
+    if (lead.time_info) addText(meta, "span", "", lead.time_info);
+    if (lead.appearance_count > 1) addText(meta, "span", "", "上榜 " + lead.appearance_count + " 次");
+  }
+  if (articles.length > 1) renderRelated(body, articles);
+}
+
+function rowsFor(titles) {
+  const byRank = view === "rising"
+    ? (a, b) => a.current_rank - b.current_rank
+    : (a, b) => rankOf(a) - rankOf(b);
+  const byGain = view === "rising" && sortOrder.value === "count";
+  const compare = byGain ? (a, b) => gain(b) - gain(a) || byRank(a, b) : byRank;
+  const groups = new Map();
+  for (const article of titles.sort(compare)) {
+    const key = mergeSimilar.checked ? article.cluster ?? article : article;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(article);
+  }
+  const rows = [...groups.values()];
+  if (view === "all" && sortOrder.value === "count" && mergeSimilar.checked) {
+    rows.sort((a, b) => b.length - a.length || byRank(a[0], b[0]));
+  }
+  return rows;
+}
+
+function renderResults() {
+  const query = searchInput.value.trim().toLocaleLowerCase();
+  const following = view === "following";
+  const ungrouped = view === "all" && !mergeSimilar.checked;
+  sortOrder.options[0].disabled = ungrouped;
+  if (ungrouped) sortOrder.value = "rank";
+  sortOrder.closest("label").hidden = ungrouped;
+  const matches = t => {
+    if (sourceFilter.value && sourceFilter.value !== t.source) return false;
+    if (newOnly.checked && !t.is_new) return false;
+    return !query || [t.title, t.source, t.keyword].some(text => text?.toLocaleLowerCase().includes(query));
+  };
+
+  // 在过滤后再聚合，筛选到的每个标题和来源都能直接看到。
+  const groups = following ? selectedGroups : [{ titles: view === "all" ? allNews : rising }];
+  const visible = [];
+  let count = 0, rowCount = 0;
+  for (const group of groups) {
+    const titles = group.titles.filter(matches);
+    if (!titles.length) continue;
+    const rows = rowsFor(titles);
+    visible.push({ group, rows, matched: titles.length });
+    count += titles.length;
+    rowCount += rows.length;
+  }
+  if (following) {
+    visible.sort((a, b) => {
+      const rank = sortOrder.value === "rank" ? rankOf(a.rows[0][0]) - rankOf(b.rows[0][0]) : 0;
+      return rank || b.matched - a.matched || a.group.keyword_group.localeCompare(b.group.keyword_group, "zh-CN");
+    });
+  }
+  const list = document.createDocumentFragment();
+  for (const { group, rows, matched } of visible) {
+    const section = addText(list, "section", "trend-group", "");
+    if (following) {
+      section.id = keywordIds.get(group.keyword_group);
+      section.dataset.keyword = group.keyword_group;
+      const heading = addText(section, "div", "trend-heading", "");
+      const title = addText(heading, "div", "group-title", "");
+      addText(title, "span", "group-mark", "").setAttribute("aria-hidden", "true");
+      addText(title, "h3", "", group.keyword_group).id = section.id + "-title";
+      section.setAttribute("aria-labelledby", section.id + "-title");
+      const label = matched === group.match_count ? matched : matched + " / " + group.match_count;
+      addText(heading, "span", "match-count", label + " 条新闻");
+    } else {
+      section.classList.add("flat");
+    }
+    const items = addText(section, "ol", "news-list", "");
+    rows.forEach((articles, index) => renderItem(items, articles, index));
+  }
+  trendList.replaceChildren(list);
+  const extra = query && view !== "all" ? allNews.filter(matches).length : 0;
+  searchAll.hidden = extra <= count;
+  searchAll.textContent = "查看全部热点中的 " + extra + " 条匹配新闻 →";
+  emptyState.hidden = count > 0;
+  emptyState.textContent = "暂时没有符合条件的新闻，试试调整关键词或清除筛选。";
+  if (following && !selectedKeywords.size) emptyState.textContent = "还没有选择关键词。点击「自选」勾选你关注的关键词。";
+  if (dailyReport) emptyState.textContent = "今日暂无关注新闻。";
+  if (view === "rising" && !rising.length) {
+    emptyState.textContent = trends.compared_at ? "与上次同步相比，没有同平台排名上升的新闻。" : "还没有可对比的上一批数据，下一次同步后再来看。";
+  }
+  resetButton.hidden = !(query || sourceFilter.value || newOnly.checked || (!ungrouped && sortOrder.value !== "count"));
+  const summary = ["共 " + count + " 条新闻"];
+  if (following) summary.push(visible.length + " 个关键词");
+  if (rowCount < count) summary.push("合并后显示 " + rowCount + " 条");
+  document.getElementById("results-summary").textContent = summary.join(" · ");
+  updateActiveKeyword();
+}
+
+function svgElement(name, attributes = {}) {
+  const element = document.createElementNS(svgNamespace, name);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  return element;
+}
+
+function dateWindow(endDate, days) {
+  const [year, month, day] = endDate.split("-").map(Number);
+  const end = Date.UTC(year, month - 1, day);
+  return Array.from({ length: days }, (_, index) => new Date(end - (days - index - 1) * 86400000).toISOString().slice(0, 10));
+}
+
+function renderHistory() {
+  const chart = document.getElementById("history-chart");
+  const note = document.getElementById("history-note");
+  chart.replaceChildren();
+  const series = historySeries.find((item) => item.keyword_group === historySelect.value);
+  if (!series || !series.points.length) {
+    note.textContent = "趋势数据将在抓取运行后开始积累。";
+    return;
+  }
+  chart.setAttribute("aria-label", `${series.keyword_group}近七天每日匹配新闻数量折线图`);
+  const dates = dateWindow(history.generated_at.slice(0, 10), 7);
+  const byDate = new Map(series.points.map((point) => [point.date, point]));
+  const points = dates.map((date) => byDate.get(date));
+  const maxValue = Math.max(1, Math.ceil(Math.max(0, ...points.filter(Boolean).map((point) => point.match_count)) / 4)) * 4;
+  const width = Math.max(chart.clientWidth, 280);
+  const height = 240;
+  const left = 30;
+  const right = 20;
+  const top = 20;
+  const baseline = height - 32;
+  chart.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  const yFor = (value) => baseline - (value / maxValue) * (baseline - top);
+  for (let step = 0; step <= 4; step++) {
+    const value = maxValue * step / 4;
+    const y = yFor(value);
+    chart.appendChild(svgElement("line", { x1: left, y1: y, x2: width - right, y2: y, class: "chart-grid" }));
+    const label = svgElement("text", { x: left - 10, y: y + 3, "text-anchor": "end", class: "chart-label" });
+    label.textContent = String(value);
+    chart.appendChild(label);
+  }
+  const lines = svgElement("g");
+  const markers = svgElement("g");
+  chart.append(lines, markers);
+  let segment = [];
+  function finishSegment() {
+    if (segment.length > 1) {
+      const area = [[segment[0][0], baseline], ...segment, [segment.at(-1)[0], baseline]];
+      lines.appendChild(svgElement("polygon", { points: area.map((point) => point.join(",")).join(" "), class: "chart-area" }));
+      lines.appendChild(svgElement("polyline", { points: segment.map((point) => point.join(",")).join(" "), class: "chart-line" }));
+    }
+    segment = [];
+  }
+  points.forEach((point, index) => {
+    const x = left + index * (width - left - right) / 6;
+    const dateLabel = svgElement("text", { x, y: height - 7, "text-anchor": "middle", class: "chart-label" });
+    dateLabel.textContent = dates[index].slice(5).replace("-", "/");
+    chart.appendChild(dateLabel);
+    if (!point) { finishSegment(); return; }
+    const y = yFor(point.match_count);
+    segment.push([x, y]);
+    const marker = svgElement("circle", { cx: x, cy: y, r: 4, class: point.complete ? "chart-point" : "chart-point partial" });
+    const title = svgElement("title");
+    title.textContent = `${point.date}：${point.match_count} 条${point.complete ? "" : "（部分来源失败）"}`;
+    marker.appendChild(title);
+    markers.appendChild(marker);
+  });
+  finishSegment();
+  const partialDays = points.filter((point) => point && !point.complete).length;
+  note.textContent = `${points.filter(Boolean).length} / 7 天有记录 · 缺失日期不连线${partialDays ? ` · ${partialDays} 天部分来源失败（空心点）` : ""}`;
+}
+
+const generatedAt = new Date(trends.generated_at);
+const validTime = !Number.isNaN(generatedAt.getTime());
+const generatedTime = document.getElementById("generated-at");
+if (validTime) {
+  generatedTime.dateTime = trends.generated_at;
+  generatedTime.textContent = generatedAt.toLocaleTimeString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
+  document.getElementById("sync-date").textContent = generatedAt.toLocaleDateString("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).replaceAll("/", ".");
+  document.getElementById("header-date").textContent = generatedAt.toLocaleDateString("zh-CN", { timeZone: "Asia/Shanghai", month: "long", day: "numeric", weekday: "long" });
+} else generatedTime.textContent = "时间未知";
+
+const failedSources = trends.failed_sources || [];
+const status = document.getElementById("data-status");
+const statusParts = [];
+if (!validTime) statusParts.push("同步时间未知");
+else if (!dailyReport && Date.now() - generatedAt.getTime() > 3 * 60 * 60 * 1000) statusParts.push("数据可能已超过 3 小时未更新");
+if (failedSources.length) statusParts.push(`部分来源失败：${failedSources.join("、")}`);
+status.textContent = statusParts.length ? statusParts.join(" · ") : "所有配置来源均已更新";
+status.classList.toggle("warning", statusParts.length > 0);
+
+for (const series of historySeries) {
+  const option = addText(historySelect, "option", "", series.keyword_group);
+  option.value = series.keyword_group;
+}
+historySelect.disabled = !historySeries.length;
+[searchInput, sourceFilter, sortOrder, newOnly].forEach((control) => control.addEventListener("input", renderResults));
+resetButton.addEventListener("click", resetFilters);
+historySelect.addEventListener("change", renderHistory);
+historyPanel.addEventListener("toggle", () => { if (historyPanel.open) renderHistory(); });
+window.addEventListener("resize", () => { if (historyPanel.open) renderHistory(); updateActiveKeyword(); });
+let scrollQueued = false;
+window.addEventListener("scroll", () => {
+  if (scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => { updateActiveKeyword(); scrollQueued = false; });
+}, { passive: true });
+mergeSimilar.addEventListener("change", () => {
+  if (view === "all") sortOrder.value = "count";
+  renderResults();
+});
+for (const button of views) button.addEventListener("click", () => {
+  const scrolled = rankingPanel.getBoundingClientRect().top < siteHeader.offsetHeight;
+  switchView(button.dataset.view);
+  if (scrolled) rankingPanel.scrollIntoView({ behavior: "instant", block: "start" });
+});
+searchAll.addEventListener("click", () => switchView("all"));
+function route() {
+  const chosen = views.find(button => button.dataset.view === location.hash.slice(1));
+  switchView(chosen?.dataset.view || "following", false);
+}
+if (dailyReport) {
+  for (const button of views) button.disabled = true;
+  switchView("following", false);
+} else {
+  window.addEventListener("hashchange", route);
+  renderRisingPreview();
+  route();
+  if (historyPanel.open) renderHistory();
+}
+
+  </script>
+</body>
+</html>
