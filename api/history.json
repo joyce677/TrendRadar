@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T17:01:07.351710+08:00",
+  "generated_at": "2027-01-03T00:11:31.446152+08:00",
   "window_days": 7,
   "time_zone": "Asia/Shanghai",
   "legacy_keywords": [
@@ -56,6 +56,12 @@
           "match_count": 81,
           "complete": true,
           "failed_sources": []
+        },
+        {
+          "date": "2027-01-03",
+          "match_count": 52,
+          "complete": true,
+          "failed_sources": []
         }
       ]
     },
@@ -98,6 +104,12 @@
         {
           "date": "2027-01-02",
           "match_count": 25,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-03",
+          "match_count": 15,
           "complete": true,
           "failed_sources": []
         }
@@ -144,130 +156,10 @@
           "match_count": 4,
           "complete": true,
           "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "anthropic claude",
-      "id": "anthropic claude",
-      "points": [
-        {
-          "date": "2026-12-29",
-          "match_count": 4,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
         },
         {
-          "date": "2026-12-30",
-          "match_count": 5,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-31",
-          "match_count": 8,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2027-01-01",
-          "match_count": 2,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2027-01-02",
-          "match_count": 2,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "美债",
-      "id": "美债",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 0,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 0,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 5,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-31",
-          "match_count": 2,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2027-01-01",
+          "date": "2027-01-03",
           "match_count": 3,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2027-01-02",
-          "match_count": 2,
-          "complete": true,
-          "failed_sources": []
-        }
-      ]
-    },
-    {
-      "keyword_group": "美股",
-      "id": "美股",
-      "points": [
-        {
-          "date": "2026-12-28",
-          "match_count": 0,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-29",
-          "match_count": 6,
-          "complete": false,
-          "failed_sources": [
-            "weibo"
-          ]
-        },
-        {
-          "date": "2026-12-30",
-          "match_count": 5,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2026-12-31",
-          "match_count": 9,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2027-01-01",
-          "match_count": 7,
-          "complete": true,
-          "failed_sources": []
-        },
-        {
-          "date": "2027-01-02",
-          "match_count": 2,
           "complete": true,
           "failed_sources": []
         }
@@ -311,6 +203,12 @@
         },
         {
           "date": "2027-01-02",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-03",
           "match_count": 0,
           "complete": true,
           "failed_sources": []
@@ -358,6 +256,56 @@
           "match_count": 0,
           "complete": true,
           "failed_sources": []
+        },
+        {
+          "date": "2027-01-03",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "anthropic claude",
+      "id": "anthropic claude",
+      "points": [
+        {
+          "date": "2026-12-29",
+          "match_count": 4,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 5,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-31",
+          "match_count": 8,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-01",
+          "match_count": 2,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-02",
+          "match_count": 2,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-03",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
         }
       ]
     },
@@ -393,6 +341,12 @@
         },
         {
           "date": "2027-01-02",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-03",
           "match_count": 0,
           "complete": true,
           "failed_sources": []
@@ -440,6 +394,112 @@
           "match_count": 0,
           "complete": true,
           "failed_sources": []
+        },
+        {
+          "date": "2027-01-03",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "美债",
+      "id": "美债",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 0,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 5,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-31",
+          "match_count": 2,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-01",
+          "match_count": 3,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-02",
+          "match_count": 2,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-03",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        }
+      ]
+    },
+    {
+      "keyword_group": "美股",
+      "id": "美股",
+      "points": [
+        {
+          "date": "2026-12-28",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-29",
+          "match_count": 6,
+          "complete": false,
+          "failed_sources": [
+            "weibo"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "match_count": 5,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2026-12-31",
+          "match_count": 9,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-01",
+          "match_count": 7,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-02",
+          "match_count": 2,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-03",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
         }
       ]
     },
@@ -481,6 +541,12 @@
         },
         {
           "date": "2027-01-02",
+          "match_count": 0,
+          "complete": true,
+          "failed_sources": []
+        },
+        {
+          "date": "2027-01-03",
           "match_count": 0,
           "complete": true,
           "failed_sources": []
