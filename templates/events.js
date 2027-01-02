@@ -1,6 +1,6 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
-const {scans, events, stale, platforms} = JSON.parse($('#data').textContent);
+let {scans, events, stale, platforms} = JSON.parse($('#data').textContent);
 const icon = (id, cls='') => `<svg aria-hidden="true" class="ico ${cls}"><use href="#i-${id}"/></svg>`;
 const esc = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const stamp = i => scans[i].at.slice(5,16).replace('-','/').replace('T',' ');
@@ -220,19 +220,22 @@ function explain() {
     <p><b>我的关注</b>星标保存在当前浏览器，不影响新闻推送。</p>`);
 }
 
-const scanIndex = new Map(scans.map((s,i)=>[s.at,i]));
-for (const e of events) {
-  for (const step of e.steps) {
-    step.index = scanIndex.get(step.at);
-    for (const row of step.reports) row.first = step.index;
+function indexEvents() {
+  const scanIndex = new Map(scans.map((s,i)=>[s.at,i]));
+  for (const e of events) {
+    for (const step of e.steps) {
+      step.index = scanIndex.get(step.at);
+      for (const row of step.reports) row.first = step.index;
+    }
   }
+  $('#stale').hidden=!stale;
+  if (stale) {
+    $('#stale').textContent='本轮尚未更新事件分析。最近一次分析于 '+stamp(scans.length-1)+'（北京时间）。';
+  }
+  $('#time').replaceChildren(...scans.map((s,i)=>new Option(s.at.slice(0,16).replace('T',' ')+(i===scans.length-1?' · 最新':''),i)).reverse());
+  $('#time').value = t;
 }
-if (stale) {
-  $('#stale').hidden=false;
-  $('#stale').textContent='本轮事件分析未成功，保留上次结果。最近成功更新于 '+stamp(t)+'（北京时间）。';
-}
-$('#time').replaceChildren(...scans.map((s,i)=>new Option(s.at.slice(0,16).replace('T',' ')+(i===t?' · 最新':''),i)).reverse());
-$('#time').value = t;
+indexEvents();
 $('#time').onchange = e=>{
   t=Number(e.target.value);
   $('#query').value='';
@@ -295,4 +298,33 @@ document.addEventListener('click',e=>{
   if ('info' in d) explain();
   if ('reset' in d) showReports();
 });
-refresh();
+refresh(location.hash.slice(1));
+
+window.trendLive?.subscribe(async (next, changed)=>{
+  if (!next.hasEvents) { location.replace('index.html'); return; }
+  if (!changed('events','trends','config')) return;
+  const fresh = await window.trendLive.read('/events');
+  if (dialog.open) return false;
+  const pinned = t === scans.length-1 ? null : scans[t].at;
+  const source = $('#platform').value, period = $('#period').value;
+  const time = period && scans[Number(period.slice(1))]?.at;
+  const expanded = [...document.querySelectorAll('.more[aria-expanded=true]')].map(el=>scans[+el.dataset.expand].at);
+  const scroll = $('#events').scrollTop;
+  const id = story?.id;
+  ({scans,events,stale,platforms}=fresh);
+  t = pinned ? scans.findIndex(s=>s.at===pinned) : scans.length-1;
+  if (t<0) {t=scans.length-1;notify('所选快照已过期，已切换到最新一轮');}
+  indexEvents();
+  refresh(id);
+  if (story && story.id===id){
+    if (tab==='reports'){
+      const index = scans.findIndex(s=>s.at===time);
+      const choice=period[0]+index;
+      showReports(groups.some(g=>g.source===source)?source:'',
+        [...$('#period').options].some(o=>o.value===choice)?choice:'',false);
+    } else {
+      for (const moment of moments) if (expanded.includes(moment.at)) expand(moment.index);
+    }
+    $('#events').scrollTop = scroll;
+  }
+});

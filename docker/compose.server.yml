@@ -1,0 +1,52 @@
+name: trendradar-server
+x-runtime: &runtime
+  image: trendradar-server:local
+  build:
+    context: ..
+    dockerfile: docker/Dockerfile.server
+  restart: unless-stopped
+  volumes:
+    - radar:/data
+
+services:
+  web:
+    <<: *runtime
+    ports:
+      - "127.0.0.1:8766:8766"
+    environment:
+      RADAR_ADMIN_PASSWORD: ${RADAR_ADMIN_PASSWORD:?请设置管理员密码}
+      RADAR_HTTPS: ${RADAR_HTTPS:-0}
+      RADAR_BASE_URL: ${RADAR_BASE_URL:-}
+      RADAR_SOURCE: ${RADAR_SOURCE:-direct}
+      RADAR_GROUP_READY: ${FEISHU_WEBHOOK_URL:+1}
+      RADAR_PRIVATE_READY: ${FEISHU_OPEN_ID:+1}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8766/api/session',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+  collector:
+    <<: *runtime
+    command: ["python", "collector.py"]
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      RADAR_BASE_URL: ${RADAR_BASE_URL:-}
+      RADAR_SOURCE: ${RADAR_SOURCE:-direct}
+      RADAR_GITHUB_URL: ${RADAR_GITHUB_URL:-https://raw.githubusercontent.com/joyce677/TrendRadar/main/api/trends.json}
+      FEISHU_WEBHOOK_URL: ${FEISHU_WEBHOOK_URL:-}
+      FEISHU_APP_ID: ${FEISHU_APP_ID:-}
+      FEISHU_APP_SECRET: ${FEISHU_APP_SECRET:-}
+      FEISHU_OPEN_ID: ${FEISHU_OPEN_ID:-}
+      EVENT_PROVIDER: ${EVENT_PROVIDER:-}
+      EVENT_API_URL: ${EVENT_API_URL:-}
+      EVENT_API_KEY: ${EVENT_API_KEY:-}
+      EVENT_MODEL_ID: ${EVENT_MODEL_ID:-}
+      EVENT_CF_ACCOUNT_ID: ${EVENT_CF_ACCOUNT_ID:-}
+      EVENT_CF_API_TOKEN: ${EVENT_CF_API_TOKEN:-}
+      EVENT_CF_MODEL_ID: ${EVENT_CF_MODEL_ID:-}
+
+volumes:
+  radar:

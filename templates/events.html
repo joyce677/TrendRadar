@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f8f6">
 <title>事件追踪 · TrendRadar</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; __CONNECT_POLICY__style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'">
 <link rel="stylesheet" href="templates/events.css?v=2">
 </head>
 <body>
@@ -36,7 +36,7 @@
       <span>Trend<em>Radar</em></span><small>返回新闻榜</small>
     </a>
     <div class="actions">
-      <label class="snapshot">
+      __TOPIC_LINK__<label class="snapshot">
         <svg class="ico"><use href="#i-clock"/></svg>
         <span class="long">回看快照</span><b id="date"></b>
         <svg class="ico down"><use href="#i-chevron"/></svg>

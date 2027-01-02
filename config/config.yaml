@@ -29,7 +29,11 @@ report:
   mode: "daily" # 可选: "daily"|"incremental"|"current"
   rank_threshold: 5 # 排名高亮阈值
 
+topics:
+  enabled: false # 启用热点选题、选题库与创作提示词。默认只展示新闻榜和已配置的事件追踪。
+
 notification:
+  topic_push: false # 飞书选题精选与爆发提醒，需要同时开启 topics.enabled 和通知总开关
   enable_notification: true # 是否启用通知功能，false 时不发送手机通知
   message_batch_size: 4000 # 消息分批大小（字节）(这个配置别动)
   batch_send_interval: 1 # 批次发送间隔（秒）

@@ -1,22 +1,28 @@
-const trends = JSON.parse(document.getElementById("trends-data").textContent);
-const history = JSON.parse(document.getElementById("history-data").textContent);
+let trends = JSON.parse(document.getElementById("trends-data").textContent);
+let history = JSON.parse(document.getElementById("history-data").textContent);
 const dailyReport = document.body.classList.contains("daily-report");
-const newsGroups = trends.trends || [];
-const historySeries = (history.series || []).slice().sort((a, b) => {
-  const sum = (series) => series.points.reduce((total, point) => total + point.match_count, 0);
-  return sum(b) - sum(a) || a.keyword_group.localeCompare(b.keyword_group, "zh-CN");
-});
-const configuredKeywords = trends.keyword_groups.slice();
-const groupsByKeyword = new Map(newsGroups.map((group) => [group.keyword_group, group]));
-const groupIds = new Map(historySeries.map(({ keyword_group, id }) => [keyword_group, id]));
+let newsGroups, historySeries, configuredKeywords, groupsByKeyword, groupIds, allNews, rising, keywordIds;
 const idOf = keyword => groupIds.get(keyword) || keyword;
-for (const group of newsGroups) {
-  for (const article of group.titles) article.keyword = group.keyword_group;
-}
-const allNews = newsGroups.flatMap(group => group.titles).concat(trends.other_titles || []);
 const gain = article => article.current_rank && article.previous_rank ? article.previous_rank - article.current_rank : 0;
-const rising = allNews.filter(article => gain(article) > 0)
-  .sort((a, b) => gain(b) - gain(a) || a.current_rank - b.current_rank);
+function indexNews() {
+  newsGroups = trends.trends || [];
+  historySeries = (history.series || []).slice().sort((a, b) => {
+    const sum = (series) => series.points.reduce((total, point) => total + point.match_count, 0);
+    return sum(b) - sum(a) || a.keyword_group.localeCompare(b.keyword_group, "zh-CN");
+  });
+  configuredKeywords = trends.keyword_groups.slice();
+  groupsByKeyword = new Map(newsGroups.map((group) => [group.keyword_group, group]));
+  groupIds = new Map(historySeries.map(({ keyword_group, id }) => [keyword_group, id]));
+  for (const group of newsGroups) {
+    for (const article of group.titles) article.keyword = group.keyword_group;
+  }
+  allNews = newsGroups.flatMap(group => group.titles).concat(trends.other_titles || []);
+  rising = allNews.filter(article => gain(article) > 0)
+    .sort((a, b) => gain(b) - gain(a) || a.current_rank - b.current_rank);
+  configuredKeywords.sort((a, b) => (groupsByKeyword.get(b)?.match_count || 0) - (groupsByKeyword.get(a)?.match_count || 0) || a.localeCompare(b, "zh-CN"));
+  keywordIds = new Map(configuredKeywords.map((keyword, index) => [keyword, `keyword-${index}`]));
+}
+indexNews();
 const views = [...document.querySelectorAll(".view")];
 const mergeSimilar = document.getElementById("merge-similar");
 const searchAll = document.getElementById("search-all");
@@ -24,8 +30,6 @@ const comparison = document.getElementById("comparison");
 const firstSort = { following: "按匹配数", all: "按平台数", rising: "按上升名次" };
 const stamp = iso => iso.slice(5, 16).replace("-", "/").replace("T", " ");
 let view;
-configuredKeywords.sort((a, b) => (groupsByKeyword.get(b)?.match_count || 0) - (groupsByKeyword.get(a)?.match_count || 0) || a.localeCompare(b, "zh-CN"));
-const keywordIds = new Map(configuredKeywords.map((keyword, index) => [keyword, `keyword-${index}`]));
 const searchInput = document.getElementById("search");
 const sourceFilter = document.getElementById("source-filter");
 const sortOrder = document.getElementById("sort-order");
@@ -170,7 +174,7 @@ function renderNavigation() {
   document.getElementById("keyword-empty").hidden = number > 0;
 }
 
-function switchView(next, changeHash = true) {
+function switchView(next, changeHash = true, preserveSort = false) {
   view = next;
   pendingNavigation = null;
   for (const button of views) button.setAttribute("aria-pressed", String(button.dataset.view === view));
@@ -180,7 +184,7 @@ function switchView(next, changeHash = true) {
   if (isRising) newOnly.checked = false;
   sortOrder.options[0].textContent = firstSort[view];
   sortOrder.options[1].textContent = isRising ? "按当前排名" : "按最佳排名";
-  sortOrder.value = "count";
+  if (!preserveSort) sortOrder.value = "count";
   searchInput.placeholder = view === "all" ? "搜索全部热点、关键词或来源…" :
     isRising ? "搜索排名上升的新闻或来源…" : "搜索关注的新闻、关键词或来源…";
   comparison.hidden = !isRising || !trends.compared_at;
@@ -220,22 +224,26 @@ function saveKeywords() {
   else renderSelection();
 }
 
-for (const keyword of configuredKeywords) {
-  const label = document.createElement("label");
-  label.className = "keyword-option";
-  const input = document.createElement("input");
-  input.type = "checkbox";
-  input.value = keyword;
-  input.checked = selectedKeywords.has(keyword);
-  input.addEventListener("change", () => {
-    if (input.checked) selectedKeywords.add(keyword);
-    else selectedKeywords.delete(keyword);
-    saveKeywords();
-  });
-  label.appendChild(input);
-  addText(label, "span", "", keyword);
-  keywordOptions.appendChild(label);
+function renderOptions() {
+  keywordOptions.replaceChildren();
+  for (const keyword of configuredKeywords) {
+    const label = document.createElement("label");
+    label.className = "keyword-option";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = keyword;
+    input.checked = selectedKeywords.has(keyword);
+    input.addEventListener("change", () => {
+      if (input.checked) selectedKeywords.add(keyword);
+      else selectedKeywords.delete(keyword);
+      saveKeywords();
+    });
+    label.appendChild(input);
+    addText(label, "span", "", keyword);
+    keywordOptions.appendChild(label);
+  }
 }
+renderOptions();
 
 function toggleKeywordSettings(open) {
   customizeButton.setAttribute("aria-expanded", String(open));
@@ -271,11 +279,14 @@ function addDelta(parent, article) {
 function renderRisingPreview() {
   document.getElementById("rise-preview").hidden = !rising.length;
   const list = document.getElementById("top-rising");
+  list.replaceChildren();
   for (const article of rising.slice(0, 3)) {
     const item = addText(list, "li", "", "");
     addDelta(item, article);
     addHeadline(item, article).title = article.title;
   }
+}
+if (!dailyReport) {
   document.getElementById("open-rising").addEventListener("click", () => {
     searchInput.value = sourceFilter.value = "";
     switchView("rising");
@@ -304,6 +315,7 @@ function renderRelated(parent, articles) {
 function renderItem(list, articles, index) {
   const lead = articles[0];
   const item = addText(list, "li", "news-item", "");
+  item.dataset.identity = lead.source + "\n" + lead.title;
   const number = addText(item, "span", "news-rank" + (index < 3 ? " top-rank" : ""), index + 1);
   number.setAttribute("aria-hidden", "true");
   const body = addText(item, "div", "news-body", "");
@@ -490,30 +502,36 @@ function renderHistory() {
   note.textContent = `${points.filter(Boolean).length} / 7 天有记录 · 缺失日期不连线${partialDays ? ` · ${partialDays} 天部分来源失败（空心点）` : ""}`;
 }
 
-const generatedAt = new Date(trends.generated_at);
-const validTime = !Number.isNaN(generatedAt.getTime());
-const generatedTime = document.getElementById("generated-at");
-if (validTime) {
-  generatedTime.dateTime = trends.generated_at;
-  generatedTime.textContent = generatedAt.toLocaleTimeString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
-  document.getElementById("sync-date").textContent = generatedAt.toLocaleDateString("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).replaceAll("/", ".");
-  document.getElementById("header-date").textContent = generatedAt.toLocaleDateString("zh-CN", { timeZone: "Asia/Shanghai", month: "long", day: "numeric", weekday: "long" });
-} else generatedTime.textContent = "时间未知";
+function renderOverview() {
+  const generatedAt = new Date(trends.generated_at);
+  const validTime = !Number.isNaN(generatedAt.getTime());
+  const generatedTime = document.getElementById("generated-at");
+  if (validTime) {
+    generatedTime.dateTime = trends.generated_at;
+    generatedTime.textContent = generatedAt.toLocaleTimeString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
+    document.getElementById("sync-date").textContent = generatedAt.toLocaleDateString("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).replaceAll("/", ".");
+    document.getElementById("header-date").textContent = generatedAt.toLocaleDateString("zh-CN", { timeZone: "Asia/Shanghai", month: "long", day: "numeric", weekday: "long" });
+  } else generatedTime.textContent = "时间未知";
 
-const failedSources = trends.failed_sources || [];
-const status = document.getElementById("data-status");
-const statusParts = [];
-if (!validTime) statusParts.push("同步时间未知");
-else if (!dailyReport && Date.now() - generatedAt.getTime() > 3 * 60 * 60 * 1000) statusParts.push("数据可能已超过 3 小时未更新");
-if (failedSources.length) statusParts.push(`部分来源失败：${failedSources.join("、")}`);
-status.textContent = statusParts.length ? statusParts.join(" · ") : "所有配置来源均已更新";
-status.classList.toggle("warning", statusParts.length > 0);
+  const failedSources = trends.failed_sources || [];
+  const status = document.getElementById("data-status");
+  const statusParts = [];
+  if (!validTime) statusParts.push(window.trendLive ? "等待首次采集，请在「更多」查看运行记录" : "同步时间未知");
+  else if (!dailyReport && Date.now() - generatedAt.getTime() > 3 * 60 * 60 * 1000) statusParts.push("数据可能已超过 3 小时未更新");
+  if (failedSources.length) statusParts.push(`部分来源失败：${failedSources.join("、")}`);
+  status.textContent = statusParts.length ? statusParts.join(" · ") : "所有配置来源均已更新";
+  status.classList.toggle("warning", statusParts.length > 0);
 
-for (const series of historySeries) {
-  const option = addText(historySelect, "option", "", series.keyword_group);
-  option.value = series.keyword_group;
+  const previous = historySelect.value;
+  historySelect.replaceChildren();
+  for (const series of historySeries) {
+    const option = addText(historySelect, "option", "", series.keyword_group);
+    option.value = series.keyword_group;
+  }
+  if (historySeries.some(s => s.keyword_group === previous)) historySelect.value = previous;
+  historySelect.disabled = !historySeries.length;
 }
-historySelect.disabled = !historySeries.length;
+renderOverview();
 [searchInput, sourceFilter, sortOrder, newOnly].forEach((control) => control.addEventListener("input", renderResults));
 resetButton.addEventListener("click", resetFilters);
 historySelect.addEventListener("change", renderHistory);
@@ -548,3 +566,30 @@ if (dailyReport) {
   route();
   if (historyPanel.open) renderHistory();
 }
+
+window.trendLive?.subscribe(async (_, changed) => {
+  if (!changed("trends", "history")) return;
+  const next = await window.trendLive.read("/news");
+  const items = [...trendList.querySelectorAll(".news-item")];
+  const open = new Set(items.filter(i => i.querySelector(".related[open]")).map(i => i.dataset.identity));
+  const anchor = scrollY > 0 && items.find(i => i.getBoundingClientRect().bottom > siteHeader.offsetHeight + rankingHeading.offsetHeight);
+  const top = anchor && anchor.getBoundingClientRect().top;
+  const left = keywordScroll.scrollLeft;
+  const scroll = keywordScroll.scrollTop;
+  trends = next.trends;
+  history = next.history;
+  indexNews();
+  selectedKeywords = readKeywords();
+  renderOptions();
+  renderOverview();
+  renderRisingPreview();
+  switchView(view, false, true);
+  if (historyPanel.open) renderHistory();
+  keywordScroll.scrollLeft = left;
+  keywordScroll.scrollTop = scroll;
+  for (const item of trendList.querySelectorAll(".news-item")) {
+    if (open.has(item.dataset.identity)) item.querySelector(".related")?.setAttribute("open", "");
+    if (anchor && anchor.dataset.identity === item.dataset.identity)
+      window.scrollBy({top:item.getBoundingClientRect().top-top, behavior:"instant"});
+  }
+});

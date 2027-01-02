@@ -1,0 +1,7 @@
+.live-sync{font-size:12px;white-space:nowrap;color:#557263}
+.live-sync:before{content:"";display:inline-block;background:#418262;border-radius:50%;width:6px;height:6px;margin-right:5px;vertical-align:2px}
+.live-sync[data-offline=true]{color:#a66716}
+.live-sync[data-offline=true]:before{background:#b67923}
+.live-label.live-sync:before{background:currentColor;box-shadow:none;margin-right:0}
+footer:has(.live-sync){flex-wrap:wrap;gap:10px}
+@media(max-width:600px){footer>.live-sync{width:100%}}

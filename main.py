@@ -18,6 +18,7 @@ import yaml
 from feishu import APP_KEYS as FEISHU_APP_KEYS, send_feishu
 from notifications import following_groups, send_following, source_report, wait_for_publication
 from radar import mark_related, previous_groups
+import topics
 
 # API 功能为可选依赖，尝试导入 Flask
 try:
@@ -63,6 +64,8 @@ def load_config():
         "USE_PROXY": config_data["crawler"]["use_proxy"],
         "DEFAULT_PROXY": config_data["crawler"]["default_proxy"],
         "ENABLE_CRAWLER": config_data["crawler"]["enable_crawler"],
+        "TOPICS_ENABLED": config_data.get("topics", {}).get("enabled") is True,
+        "TOPIC_PUSH": config_data["notification"].get("topic_push", False),
         "ENABLE_NOTIFICATION": config_data["notification"]["enable_notification"],
         "MESSAGE_BATCH_SIZE": config_data["notification"]["message_batch_size"],
         "BATCH_SEND_INTERVAL": config_data["notification"]["batch_send_interval"],
@@ -497,9 +500,9 @@ class DataFetcher:
 
 
 # === 数据处理 ===
-def save_titles_to_file(results: Dict, id_to_name: Dict, failed_ids: List) -> str:
+def save_titles_to_file(results: Dict, id_to_name: Dict, failed_ids: List, file_path=None) -> str:
     """保存标题到文件"""
-    file_path = get_output_path("txt", f"{format_time_filename()}.txt")
+    file_path = file_path or get_output_path("txt", f"{format_time_filename()}.txt")
 
     with open(file_path, "w", encoding="utf-8") as f:
         for id_value, title_data in results.items():
@@ -563,6 +566,10 @@ def load_frequency_words(
     with open(frequency_path, "r", encoding="utf-8") as f:
         content = f.read()
 
+    return parse_frequency_words(content)
+
+
+def parse_frequency_words(content):
     word_groups = [group.strip() for group in content.split("\n\n") if group.strip()]
 
     processed_groups = []
@@ -671,9 +678,9 @@ def parse_file_titles(file_path: Path) -> Tuple[Dict, Dict]:
     return titles_by_id, id_to_name
 
 
-def snapshots(day: datetime, platform_ids: List[str], *, newest_first=False):
+def snapshots(day: datetime, platform_ids: List[str], *, newest_first=False, output="output"):
     """按北京时间顺序读取快照，保留各批次的原始排名。"""
-    folder = Path("output") / day.strftime("%Y年%m月%d日") / "txt"
+    folder = Path(output) / day.strftime("%Y年%m月%d日") / "txt"
     for file in sorted(folder.glob("*.txt"), reverse=newest_first):
         records, names = parse_file_titles(file)
         sources = records.keys() & set(platform_ids)
@@ -683,11 +690,11 @@ def snapshots(day: datetime, platform_ids: List[str], *, newest_first=False):
                {key: names[key] for key in sources})
 
 
-def read_all_today_titles(platform_ids: List[str], day: Optional[datetime] = None):
+def read_all_today_titles(platform_ids: List[str], day: Optional[datetime] = None, output="output"):
     """汇总当日新闻，同时保存按批次排列的排名，避免从去重后的排名列表反推涨幅。"""
     all_results, final_id_to_name, title_info = {}, {}, {}
     timeline = []
-    for stamp, records, names in snapshots(day or get_beijing_time(), platform_ids):
+    for stamp, records, names in snapshots(day or get_beijing_time(), platform_ids, output=output):
         final_id_to_name.update(names)
         timeline.append((stamp, records))
         for source_id, titles in records.items():
@@ -2771,7 +2778,7 @@ class NewsAnalyzer:
 
 # === API 功能部分 ===
 
-def ranking_snapshots(day: datetime, platforms: List[str], timeline):
+def ranking_snapshots(day: datetime, platforms: List[str], timeline, output="output"):
     """仅跨到前一自然日。任一快照缺席就中断连续上榜记录。"""
     if not timeline:
         return {}, {}, None, {}
@@ -2782,7 +2789,7 @@ def ranking_snapshots(day: datetime, platforms: List[str], timeline):
 
     def earlier():
         yield from reversed(timeline[:-1])
-        for time, records, _ in snapshots(day - timedelta(days=1), platforms, newest_first=True):
+        for time, records, _ in snapshots(day - timedelta(days=1), platforms, newest_first=True, output=output):
             yield time, records
 
     previous, compared_at = {}, None
@@ -2803,13 +2810,14 @@ def generate_api_data(
     id_to_name: Dict[str, str],
     failed_ids: List[str],
     generated_at: Optional[datetime] = None,
+    *, rules=None, output="output",
 ) -> Tuple[Dict, List, int, List, Dict]:
     """保留原有关键词 API，未命中的新闻单独存放，每条报道只保存一次。"""
     day = generated_at or get_beijing_time()
     platforms = list(id_to_name)
-    all_results, names, title_info, timeline = read_all_today_titles(platforms, day)
+    all_results, names, title_info, timeline = read_all_today_titles(platforms, day, output)
     names = {**id_to_name, **names}
-    current, previous, compared_at, runs = ranking_snapshots(day, platforms, timeline)
+    current, previous, compared_at, runs = ranking_snapshots(day, platforms, timeline, output)
     articles = {}
     new_titles = {}
     for source, titles in title_info.items():
@@ -2836,7 +2844,7 @@ def generate_api_data(
                 articles[source, title]["run"] = runs[source, title]
 
     mark_related(articles.values())
-    word_groups, filter_words = load_frequency_words()
+    word_groups, filter_words = rules or load_frequency_words()
     stats, total_titles = count_word_frequency(
         all_results, word_groups, filter_words, names, title_info, analyzer.rank_threshold,
         new_titles, mode="daily",
@@ -2920,7 +2928,9 @@ def daily_report_path(api_data: Dict) -> Path:
     return Path("output") / day.strftime("%Y年%m月%d日") / "html" / "当日汇总.html"
 
 
-def render_dashboard_html(api_data: Dict, history_data: Dict, *, events_enabled=False, daily=False) -> str:
+def render_dashboard_html(
+    api_data: Dict, history_data: Dict, *, events_enabled=False, daily=False, topics_enabled=None, server=False
+) -> str:
     """首页和单栏日报共用榜单组件。日报只嵌入关注新闻，不受首页自选设置影响。"""
     if daily:
         api_data = {key: value for key, value in api_data.items() if key not in ("other_titles", "report_image_url")}
@@ -2928,8 +2938,17 @@ def render_dashboard_html(api_data: Dict, history_data: Dict, *, events_enabled=
     folder = Path(__file__).resolve().parent / "templates"
     template = (folder / "dashboard.html").read_text(encoding="utf-8")
 
+    if topics_enabled is None:
+        topics_enabled = CONFIG["TOPICS_ENABLED"]
     replacements = {
+        "SERVER_MENU": (
+            '<details class="server-menu"><summary aria-label="更多功能">更多 ▾</summary>'
+            '<nav><a href="/early">早期发现</a><a href="/history">历史复盘</a>'
+            '<a href="/admin">管理后台</a></nav></details>'
+        ) if server else "",
+        "VERSION": html_escape(VERSION),
         "PAGE_TITLE": "当日汇总" if daily else "热门新闻榜",
+        "TOPIC_LINK": '<a class="topic-link" href="topics.html">热点选题</a>' if topics_enabled and not daily else "",
         "PAGE_CLASS": "daily-report" if daily else "dashboard",
         "SINGLE_COLUMN": "all" if daily else "(max-width: 960px)",
         "EVENT_LINK": '<a class="event-link" href="events.html">事件追踪 ↗</a>' if events_enabled else "",
@@ -2944,6 +2963,13 @@ def render_dashboard_html(api_data: Dict, history_data: Dict, *, events_enabled=
     ).rstrip("\n") + "\n"
 
 
+def render_events_html(data, *, topics_enabled, server=False):
+    template = (Path(__file__).resolve().parent / "templates/events.html").read_text(encoding="utf-8")
+    link = '<a href="topics.html" class="long">热点选题</a>' if topics_enabled else ""
+    template = template.replace("__CONNECT_POLICY__", "connect-src 'self'; " if server else "")
+    return template.replace("__TOPIC_LINK__", link).replace("__EVENT_DATA__", embed_json(data))
+
+
 def publish_events():
     """只读已生成的榜单，在独立进程中更新事件页和首页入口。"""
     from events import event_log, update_events
@@ -2951,24 +2977,26 @@ def publish_events():
     event_log("开始读取榜单和七日历史。")
     trends = json.loads(Path("api/trends.json").read_text(encoding="utf-8"))
     history = json.loads(Path("api/history.json").read_text(encoding="utf-8"))
-    state = update_events(trends)
+    selection = topics.read_json("api/topics.json") if CONFIG["TOPICS_ENABLED"] else None
+    scans = selection.get("scans", []) if selection else []
+    state = update_events(trends, shortlist=scans[-1]["cards"] if scans else [])
+    if selection:
+        topics.publish(topics.enrich(selection, state))
     page = Path("events.html")
     if state:
-        folder = Path(__file__).resolve().parent / "templates"
-        template = (folder / "events.html").read_text(encoding="utf-8")
         data = {
             "scans": state["scans"], "events": state["events"],
             "stale": state["scans"][-1]["at"] != trends["generated_at"],
             "platforms": {p["id"]: p.get("name", p["id"]) for p in CONFIG["PLATFORMS"]},
         }
-        page.write_text(template.replace("__EVENT_DATA__", embed_json(data)), encoding="utf-8")
+        page.write_text(render_events_html(data, topics_enabled=bool(selection)), encoding="utf-8")
         latest = datetime.fromisoformat(state["scans"][-1]["at"])
         source = "沿用上次成功快照" if data["stale"] else "使用本轮快照"
         event_log(f"事件页已生成，{source}（{latest:%Y-%m-%d %H:%M:%S}）。")
     else:
         page.unlink(missing_ok=True)
         event_log("无可用事件快照，首页不显示事件追踪入口。")
-    dashboard = render_dashboard_html(trends, history, events_enabled=bool(state))
+    dashboard = render_dashboard_html(trends, history, events_enabled=bool(state), topics_enabled=bool(selection))
     Path("index.html").write_text(dashboard, encoding="utf-8")
 
 
@@ -3020,6 +3048,7 @@ def generate_static_api_files(
         json.dump(history_data, f, ensure_ascii=False, indent=2)
 
     Path("index.html").write_text(render_dashboard_html(api_data, history_data), encoding="utf-8")
+    topics.generate(generated_at, CONFIG["PLATFORMS"], enabled=CONFIG["TOPICS_ENABLED"])
     image_groups = generate_image_from_html(str(daily_path), image_path)
     return api_data, image_groups
 
@@ -3031,24 +3060,10 @@ if FLASK_AVAILABLE:
     @app.route('/api/trends.json')
     @app.route('/api/trends')
     def get_trends():
-        """
-        API端点，实时生成并返回趋势数据。
-        注意：这是一个耗时操作，每次请求都会重新爬取、分析和渲染图片。
-        """
-        try:
-            analyzer = NewsAnalyzer()
-            # 运行完整的静态文件生成流程
-            generate_static_api_files(analyzer)
-            # 读取刚刚生成的文件并返回
-            api_file = Path("api/trends.json")
-            if api_file.exists():
-                with open(api_file, "r", encoding="utf-8") as f:
-                    return jsonify(json.load(f))
-            else:
-                return jsonify({"error": "API文件生成失败"}), 500
-        except Exception as e:
-            print(f"API请求处理失败: {e}")
-            return jsonify({"error": "内部服务器错误", "message": str(e)}), 500
+        """只读取最近一次采集的结果，HTTP 访问不触发采集。"""
+        if not Path("api/trends.json").exists():
+            return jsonify({"error": "尚无已发布的快照"}), 404
+        return send_from_directory(Path.cwd() / "api", "trends.json")
 
     @app.route('/img/<path:filename>')
     def serve_image(filename):
@@ -3090,6 +3105,10 @@ def main():
                 return
             notification = json.loads(args.notify_published.read_text(encoding="utf-8"))
             results = send_to_webhooks(**notification, wait_for_pages=True)
+            if CONFIG["TOPICS_ENABLED"] and CONFIG["TOPIC_PUSH"]:
+                scans = topics.read_json("api/topics.json")["scans"]
+                if scans and scans[-1]["at"][:16] == notification["api_data"]["generated_at"][:16]:
+                    results.update(topics.dispatch(scans[-1], CONFIG))
             if not all(results.values()):
                 raise SystemExit("本轮有通知未送达，请查看上方对应渠道和批次的日志。")
 

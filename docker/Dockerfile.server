@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 RADAR_DATA=/data TZ=Asia/Shanghai
+COPY requirements.txt requirements-server.txt ./
+RUN pip install --no-cache-dir -r requirements-server.txt && \
+    useradd --create-home --uid 10001 radar && mkdir /data && chown radar:radar /data
+COPY main.py radar.py notifications.py feishu.py events.py topics.py store.py collector.py server.py version ./
+COPY config/ ./config/
+COPY templates/ ./templates/
+USER radar
+CMD ["gunicorn","--no-control-socket","--bind","0.0.0.0:8766","--threads","4","server:create_app()"]

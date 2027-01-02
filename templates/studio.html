@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f7f4">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+<title>TrendRadar</title>
+<link rel="stylesheet" href="templates/studio.css">
+</head>
+<body>
+<header><div class="wrap mast">
+  <a class="logo" href="index.html" aria-label="TrendRadar 热门新闻">
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="19" fill="currentColor"/>
+      <g stroke="#fff" stroke-width="2.4" transform="rotate(-28 20 20)">
+        <ellipse cx="20" cy="10" rx="13" ry="4.8"/>
+        <path d="M2.5 16c4 11 31 11 35 0M3.5 24c6 10 27 10 33 0M10 33c5 3.8 15 3.8 20 0"/>
+      </g>
+    </svg>
+    <span>Trend<em>Radar</em></span>
+  </a>
+  <nav id="nav"></nav>
+  <div id="tools"></div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="scape"><img src="templates/event-landscape.webp" alt=""></div>
+    <div class="kicker" id="kicker"></div>
+    <h1 id="title"></h1>
+    <div id="intro"></div>
+  </section>
+  <div id="workspace"></div>
+  <footer><span id="edition"></span><button data-action="help">数据说明</button></footer>
+</main>
+<dialog id="dialog"><div class="modal-bar"><h2 id="dialog-title"></h2><button id="close" aria-label="关闭"></button></div><div id="inside"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="data">__TOPICS__</script>
+<script src="templates/studio.js"></script>
+</body></html>

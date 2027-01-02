@@ -31,7 +31,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          playwright install --with-deps
+          playwright install --with-deps chromium
 
       - name: Run offline tests without sending notifications
         # 离线测试会模拟模型成功与故障，不能写入真实运行摘要。
@@ -89,9 +89,11 @@ jobs:
           git config user.name 'GitHub Actions'
           git config user.email 'actions@github.com'
           git add -- api img/news.jpg index.html output
-          if [ -f events.html ] || git ls-files --error-unmatch events.html >/dev/null 2>&1; then
-            git add -- events.html
-          fi
+          for page in events.html topics.html; do
+            if [ -f "$page" ] || git ls-files --error-unmatch "$page" >/dev/null 2>&1; then
+              git add -- "$page"
+            fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "Auto update by GitHub Actions at $(TZ=Asia/Shanghai date)"
             # 分析期间分支可能已有新提交。先同步，发生内容冲突时停止发布。

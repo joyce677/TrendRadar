@@ -250,3 +250,21 @@ def send_feishu(data, groups, report_type, config, update_info=None, proxy_url=N
     if not missing:
         results["feishu_private"] = _deliver(cards, config, proxies, private=True)
     return results
+
+
+def selection_card(picks, heading, base_url):
+    """选题推送只使用经过本地规则验证的排名、链接与来源。"""
+    elements = [_markdown(f"**TrendRadar · {_text(heading)}**", "heading")]
+    for item in picks:
+        elements.append({"tag": "hr"})
+        title = _text(item["title"][:120])
+        if base_url and not item.get("feed"):
+            title = _link(title, base_url.rstrip("/") + "/topics.html#topic/" + item["id"])
+        links = []
+        for r in item["reports"][:4]:
+            label = r["source"][:24] + (f" #{r['rank']}" if r.get("rank") else "")
+            links.append(_link(_text(label), r["url"] if len(r["url"]) < 450 else ""))
+        elements.extend([_markdown(f"**{title}**\n{_text(item['reason'][:120])}", "normal"),
+                         _markdown(" · ".join(links), "notation")])
+    return {"schema": "2.0", "config": {"summary": {"content": f"TrendRadar · {heading}"}},
+            "body": {"elements": elements}}

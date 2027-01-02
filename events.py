@@ -47,6 +47,34 @@ brief：简体中文摘要，最多 180 字。仅依据本组报道和对应的�
 COVERAGE_INSTRUCTIONS = """same_as：填写整数。对照该事件的 progress，若本组只是同一事实的其他来源、迟到报道或评论，填对应 progress 的 number（不是报道编号），即使那条进展更早。比如同一场致辞的全文、视频和转引都归入原进展。若有明确的新行动、决定、结果或事实变化，填 0，并在 label 中写明新事实。新事件也填 0。"""
 
 
+IDEA_INSTRUCTIONS = """只为含 selected=true 报道的事件写 ideas。根据新闻标题中的具体人物、产品、行动或数字，给自媒体博主两种互补的选题。不要把平台热度当作新闻事实。证据不足时省略 ideas，优先完成事件分组。
+ideas 是长度为 2 的数组。每项格式 {"format":"体裁","title":"推荐标题","angle":"面向哪些读者，解答什么具体问题","difference":"区别于常见报道的独特切口和可查证的材料","outline":["开篇","展开","收束"]}。
+体裁最多 6 字，标题最多 48 字，角度和差异化切入点各最多 65 字，提纲每步最多 40 字。两份提纲在对象、证据或写法上应有明显区别。保留报道的限定语，将待查证内容写成采访或查证计划，禁止编造事实、引语、链接或结论。"""
+
+
+def validate_ideas(items):
+    """可选创作建议的校验独立于事件分组。"""
+    if not isinstance(items, list) or len(items) != 2:
+        return []
+    result = []
+    try:
+        for raw in items:
+            outline = raw["outline"]
+            if not isinstance(outline, list) or len(outline) != 3:
+                return []
+            item = {k: _text(raw[k], limit) for k, limit in
+                    (("format", 6), ("title", 48), ("angle", 65), ("difference", 65))}
+            item["outline"] = [_text(line, 40) for line in outline]
+            if len(set(item["outline"])) != 3 or "://" in str(item):
+                return []
+            result.append(item)
+    except (ValueError, TypeError, KeyError):
+        return []
+    if any(result[0][field] == result[1][field] for field in ("title", "difference", "outline")):
+        return []
+    return result
+
+
 def _progress(event):
     return [s for s in event["steps"] if s["coverage_of"] is None]
 
@@ -134,6 +162,10 @@ def request_model(config, existing, candidates):
     """只向选定的服务发送一次非流式请求。"""
     headlines = [{"number": i, "source": row["source"], "title": row["title"][:240]}
                  for i, row in enumerate(candidates, 1)]
+    for item, row in zip(headlines, candidates):
+        if row.get("selected"):
+            item["selected"] = True
+    extra = "\n" + IDEA_INSTRUCTIONS if any(h.get("selected") for h in headlines) else ""
     history = [
         {"id": e["id"], "title": e["title"], "progress": [
             {"number": i, "label": s["label"], "brief": s["brief"]}
@@ -145,7 +177,7 @@ def request_model(config, existing, candidates):
     body = {"model": config.model, "stream": False}
     if cloudflare:
         content = json.dumps({"existing": history, "headlines": headlines}, ensure_ascii=False, indent=2)
-        body["messages"] = [{"role": "system", "content": CF_INSTRUCTIONS + "\n" + COVERAGE_INSTRUCTIONS},
+        body["messages"] = [{"role": "system", "content": CF_INSTRUCTIONS + "\n" + COVERAGE_INSTRUCTIONS + extra},
                             {"role": "user", "content": content}]
         body["response_format"] = {"type": "json_object"}
         body["temperature"] = 0
@@ -154,7 +186,7 @@ def request_model(config, existing, candidates):
             body["chat_template_kwargs"] = {"enable_thinking": False}
     else:
         content = json.dumps({"headlines": headlines, "existing": history}, ensure_ascii=False, separators=(",", ":"))
-        body.update(store=False, instructions=INSTRUCTIONS + "\n" + COVERAGE_INSTRUCTIONS, input=content)
+        body.update(store=False, instructions=INSTRUCTIONS + "\n" + COVERAGE_INSTRUCTIONS + extra, input=content)
     with requests.Session() as session:
         session.trust_env = False
         channel = "Cloudflare Workers AI" if cloudflare else "OpenAI 兼容的 Responses API"
@@ -247,6 +279,7 @@ def _select_groups(groups, context, count):
                 "title": _text(group.get("title"), 48) if not event_id else None,
                 "label": _text(group.get("label"), 100),
                 "brief": _text(group.get("brief"), 320),
+                "ideas": validate_ideas(group.get("ideas")),
             })
         except ValueError:
             skipped["标题、进展或摘要无效"] += 1
@@ -273,7 +306,7 @@ def _select_groups(groups, context, count):
     return selected, mentioned
 
 
-def advance(previous, trends, config):
+def advance(previous, trends, config, shortlist=()):
     """按平台和标题更新排名，新标题由模型分配给已有事件或新事件。"""
     at = trends["generated_at"]
     cutoff = (datetime.fromisoformat(at).date() - timedelta(days=6)).isoformat()
@@ -291,6 +324,7 @@ def advance(previous, trends, config):
 
     items = [a for group in trends["trends"] for a in group["titles"]] + trends["other_titles"]
     current = {(a["source"], a["title"]): a for a in items if a["current_rank"] is not None}
+    selected = {(r["source"], r["title"]) for c in shortlist[:10] for r in c["reports"]}
     candidates = []
     for identity, article in current.items():
         rank = article["current_rank"]
@@ -298,6 +332,7 @@ def advance(previous, trends, config):
             known[identity]["ranks"][at] = rank
         elif identity not in ignored:
             candidates.append({
+                **({"selected": True} if identity in selected else {}),
                 "source": article["source"], "title": article["title"],
                 "url": unescape(article["url"]), "ranks": {at: rank},
             })
@@ -314,6 +349,11 @@ def advance(previous, trends, config):
         groups, mentioned = _select_groups(groups, context, len(candidates))
         ignored.update((row["source"], row["title"]) for n, row in enumerate(candidates, 1)
                        if n not in mentioned)
+        for group in groups:
+            if not any(candidates[n - 1].get("selected") for n in group["articles"]):
+                group.pop("ideas", None)
+        for row in candidates:
+            row.pop("selected", None)
         matched, supplemental = _merge_groups(groups, candidates, active, at)
         created = len(active) - before
         if groups:
@@ -343,6 +383,7 @@ def _merge_groups(groups, candidates, active, at):
         steps.append({
             "at": at, "label": group["label"], "brief": group["brief"], "reports": reports,
             "coverage_of": group["coverage_of"],
+            **({"ideas": group["ideas"]} if group.get("ideas") else {}),
         })
         _link_coverage(steps)
         if steps[-1]["coverage_of"]:
@@ -350,10 +391,10 @@ def _merge_groups(groups, candidates, active, at):
     return matched, supplemental
 
 
-def update_events(trends, archive_path=Path("api/events.json")):
+def update_events(trends, archive_path=Path("api/events.json"), *, environ=None, shortlist=()):
     """不把凭据、原始响应、请求异常或供应商错误正文写入日志和发布物。"""
-    env = os.environ
-    if env.get("GITHUB_ACTIONS") != "true":
+    env = os.environ if environ is None else environ
+    if environ is None and env.get("GITHUB_ACTIONS") != "true":
         env = {**dotenv_values(".env", interpolate=False), **env}
     provider = (env.get("EVENT_PROVIDER") or "").strip().lower() or "openai"
     names = MODEL_FIELDS.get(provider, ())
@@ -387,7 +428,7 @@ def update_events(trends, archive_path=Path("api/events.json")):
             raise ModelError("未调用大模型，请补充 " + "、".join(missing) + "。")
         config = _model_config(provider, *values)
         # 失败时不能让本轮的排名或半份模型输出进入上次成功快照。
-        state = advance(deepcopy(previous) if previous else {}, trends, config)
+        state = advance(deepcopy(previous) if previous else {}, trends, config, shortlist)
         payload = json.dumps(state, ensure_ascii=False, indent=2)
         if json.dumps(config.key, ensure_ascii=False)[1:-1] in payload:
             _warn("归档内容未通过安全检查，已阻止写入。")
